@@ -4551,245 +4551,185 @@
         const tajukBmHeader = (tetapanHeaderLatihan.tajukBm || '').trim();
         const subtajukHeader = document.getElementById('out-latihan-subtajuk')?.textContent || (tema ? `TINGKATAN ${t} • ${tema.bm.toUpperCase()}` : '');
         const urlWebAppGuru = (tetapanSekolah.gdriveWebAppUrl || '').trim();
-        const dataSoalanJSON = JSON.stringify(senaraiSoalanSemasa).replace(/<\/script>/gi, '<\\/script>');
+        const pakejKuizAsas64 = btoa(unescape(encodeURIComponent(JSON.stringify({
+          soalan: senaraiSoalanSemasa,
+          urlWebApp: urlWebAppGuru,
+          tajukKuiz: subtajukHeader
+        }))));
 
-        const htmlKuizMurid = `<!DOCTYPE html>
-<html lang="ms">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${tajukBmHeader || 'Latihan Interaktif Bahasa Arab'}</title>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    * { box-sizing: border-box; }
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background: linear-gradient(135deg, #ecfeff, #f5f3ff, #fef3c7); color: #0f172a; margin: 0; padding: 16px; min-height: 100vh; }
-    .container { max-width: 780px; margin: 0 auto; background: #ffffff; border-radius: 24px; padding: 24px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08); border: 2px solid #99f6e4; }
-    .rtl { font-family: 'Amiri', 'Traditional Arabic', serif; direction: rtl; text-align: right; line-height: 1.75; }
-    .header { background: linear-gradient(90deg, #f0fdfa, #eff6ff); border: 1.5px solid #99f6e4; border-bottom: 4px solid #0f766e; border-radius: 16px; padding: 16px; text-align: center; margin-bottom: 16px; }
-    .header h1 { margin: 4px 0; font-size: 16px; font-weight: 800; color: #0f172a; text-transform: uppercase; }
-    .header .arab { font-size: 24px; font-weight: 700; color: #0f766e; margin: 0; text-align: center; }
-    .header .sub { font-size: 12px; font-weight: 700; color: #3730a3; margin: 4px 0 0; }
-    .info-box { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 14px; padding: 12px; margin-bottom: 18px; direction: rtl; }
-    .info-full { grid-column: 1 / -1; }
-    .info-field { display: flex; align-items: center; gap: 8px; }
-    .info-field label { font-weight: 700; color: #115e59; font-size: 16px; white-space: nowrap; }
-    .info-field input { flex: 1; padding: 7px 10px; border-radius: 10px; border: 1px solid #cbd5e1; font-family: inherit; font-size: 13px; font-weight: 600; background: #fff; }
-    .kad-soalan { border: 1.5px solid #e2e8f0; background: #f8fafc; border-radius: 16px; padding: 16px; margin-bottom: 14px; }
-    .kad-soalan.betul { border-color: #10b981; background: #ecfdf5; }
-    .kad-soalan.salah { border-color: #f43f5e; background: #fff1f2; }
-    .baris-atas { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-    .lencana { background: #e0e7ff; color: #312e81; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 8px; white-space: nowrap; }
-    .soalan-arab { font-size: 20px; font-weight: 700; color: #0f172a; margin: 0; flex: 1; }
-    .soalan-bm { font-size: 12.5px; color: #475569; margin: 6px 0 10px; }
-    .grid-pilihan { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    @media (max-width: 600px) { .grid-pilihan, .info-box { grid-template-columns: 1fr; } }
-    .btn-pilihan { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; cursor: pointer; font-family: inherit; font-size: 13px; text-align: left; transition: 0.15s; }
-    .btn-pilihan.aktif { border-color: #4f46e5; background: #eef2ff; font-weight: 700; color: #1e1b4b; }
-    .btn-pilihan.betul-pil { border-color: #059669; background: #d1fae5; font-weight: 800; color: #064e3b; }
-    .btn-pilihan.salah-pil { border-color: #e11d48; background: #ffe4e6; font-weight: 700; color: #881337; }
-    .huruf { width: 22px; height: 22px; border-radius: 50%; background: #e2e8f0; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; flex-shrink: 0; }
-    select.input-padan, input.input-susun { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1.5px solid #cbd5e1; font-size: 14px; background: #fff; }
-    input.input-susun { font-family: 'Amiri', serif; font-size: 20px; direction: rtl; text-align: right; font-weight: 700; }
-    .maklum-balas { margin-top: 8px; font-size: 12.5px; font-weight: 800; }
-    .bar-bawah { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 20px; }
-    .btn-utama { padding: 12px 22px; border-radius: 14px; border: none; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
-    .btn-semak { background: #0d9488; color: #fff; }
-    .btn-semula { background: #e2e8f0; color: #1e293b; }
-    .btn-cetak { background: #4f46e5; color: #fff; }
-    .btn-wa { background: #16a34a; color: #fff; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
-    .btn-salin { background: #f59e0b; color: #451a03; }
-    .kad-skor { display: none; background: linear-gradient(90deg, #ecfdf5, #f0fdfa); border: 2px solid #10b981; border-radius: 16px; padding: 16px; margin-bottom: 16px; text-align: center; }
-    .skor-besar { font-size: 28px; font-weight: 800; color: #065f46; margin: 4px 0; }
-    .tindakan-hantar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
-    @media print { .bar-bawah, .tindakan-hantar { display: none !important; } body { background: #fff; padding: 0; } .container { box-shadow: none; border: none; } }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <div class="header">
-      ${namaSekolah ? `<div style="font-size:11px;font-weight:800;color:#475569;text-transform:uppercase;">${namaSekolah}</div>` : ''}
-      ${tajukArabHeader ? `<p class="rtl arab">${tajukArabHeader}</p>` : ''}
-      ${tajukBmHeader ? `<h1>${tajukBmHeader}</h1>` : ''}
-      <p class="sub">${subtajukHeader}</p>
-    </div>
-
-    <div class="info-box">
-      <div class="info-field info-full">
-        <label class="rtl">الِاسْمُ :</label>
-        <input type="text" id="nama-murid" placeholder="اكتب اسمك الكامل هنا... (Tulis nama penuh anda)">
-      </div>
-      <div class="info-field">
-        <label class="rtl">الْفَصْلُ :</label>
-        <input type="text" id="kelas-murid" value="${kelasInput.replace(/"/g, '&quot;')}" placeholder="الفصل / Kelas">
-      </div>
-      <div class="info-field">
-        <label class="rtl">التَّارِيخُ :</label>
-        <input type="text" id="tarikh-murid" value="${tarikhVal.replace(/"/g, '&quot;')}" placeholder="التاريخ / Tarikh">
-      </div>
-    </div>
-
-    <div id="kad-skor" class="kad-skor">
-      <div style="font-size:12px;font-weight:800;color:#047857;text-transform:uppercase;">Keputusan Latihan Anda</div>
-      <div id="nilai-skor" class="skor-besar">0 / 0 (0%)</div>
-      <div id="ulasan-skor" style="font-size:13px;font-weight:600;color:#334155;"></div>
-      <div id="status-rekod-guru" style="font-size:11.5px;font-weight:700;color:#0f766e;margin-top:6px;"></div>
-      <div class="tindakan-hantar">
-        <a id="btn-hantar-wa" href="#" target="_blank" rel="noopener" class="btn-utama btn-wa">💬 Hantar Keputusan ke WhatsApp Guru</a>
-        <button type="button" class="btn-utama btn-salin" onclick="salinKeputusan()">📋 Salin Ringkasan Markah</button>
-      </div>
-    </div>
-
-    <div id="senarai-soalan"></div>
-
-    <div class="bar-bawah">
-      <button class="btn-utama btn-semak" onclick="semakSemua()">✓ Hantar &amp; Semak Jawapan</button>
-      <button class="btn-utama btn-semula" onclick="resetSemua()">↺ Cuba Semula</button>
-      <button class="btn-utama btn-cetak" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
-    </div>
-  </div>
-
-  <script>
-    const SOALAN = ${dataSoalanJSON};
-    const URL_WEB_APP_GURU = ${JSON.stringify(urlWebAppGuru)};
-    const TAJUK_KUIZ = ${JSON.stringify(subtajukHeader)};
-    let jawapan = {};
-    let sudahSemak = false;
-    let teksRingkasanTerakhir = '';
-
-    function normalisasi(t) {
-      return String(t || '').replace(/[\u064B-\u065F\u0670]/g, '').replace(/[؟!.,،؛:]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
-    }
-
-    function pilihJawapan(id, val) {
-      jawapan[id] = val;
-      papar();
-    }
-
-    function papar() {
-      const bekas = document.getElementById('senarai-soalan');
-      if (!bekas) return;
-      const huruf = ['A', 'B', 'C', 'D'];
-      bekas.innerHTML = SOALAN.map(s => {
-        const jwp = jawapan[s.id] || '';
-        const betul = normalisasi(jwp) === normalisasi(s.jawapanBetul);
-        const kelasKad = !sudahSemak ? '' : (betul ? 'betul' : 'salah');
-        let inputHTML = '';
-        if (s.jenis === 'objektif') {
-          inputHTML = '<div class="grid-pilihan">' + (s.pilihan || []).map((p, i) => {
-            let cls = 'btn-pilihan' + (jwp === p ? ' aktif' : '');
-            if (sudahSemak) {
-              if (p === s.jawapanBetul) cls = 'btn-pilihan betul-pil';
-              else if (jwp === p && !betul) cls = 'btn-pilihan salah-pil';
-            }
-            const selamatPil = String(p).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
-            return '<button type="button" class="' + cls + '" onclick="pilihJawapan(\\'' + s.id + '\\', \\'' + selamatPil + '\\')"><span class="huruf">' + (huruf[i] || (i + 1)) + '</span><span>' + p + '</span></button>';
-          }).join('') + '</div>';
-        } else if (s.jenis === 'padanan') {
-          inputHTML = '<select class="input-padan" onchange="pilihJawapan(\\'' + s.id + '\\', this.value)"><option value="">-- Pilih maksud yang sesuai --</option>' +
-            (s.pilihan || []).map(p => '<option value="' + String(p).replace(/"/g, '&quot;') + '" ' + (jwp === p ? 'selected' : '') + '>' + p + '</option>').join('') +
-            '</select>';
-        } else {
-          inputHTML = '<input type="text" class="input-susun" value="' + String(jwp).replace(/"/g, '&quot;') + '" oninput="jawapan[\\'' + s.id + '\\']=this.value" placeholder="اكتب الإجابة الصحيحة هنا...">';
-        }
-        const ulasan = sudahSemak
-          ? '<div class="maklum-balas" style="color:' + (betul ? '#047857' : '#be123c') + '">' + (betul ? '✓ Jawapan Tepat!' : '✕ Jawapan sebenar: ' + s.labelJawapan) + '</div>'
-          : '';
-        return '<div class="kad-soalan ' + kelasKad + '"><div class="baris-atas"><span class="lencana">Soalan ' + s.no + '</span><p class="rtl soalan-arab">' + s.soalanArab + '</p></div><p class="soalan-bm">' + s.soalanBm + '</p>' + inputHTML + ulasan + '</div>';
-      }).join('');
-    }
-
-    function semakSemua() {
-      const namaMurid = (document.getElementById('nama-murid').value || '').trim() || 'Murid Tanpa Nama';
-      const kelasMurid = (document.getElementById('kelas-murid').value || '').trim() || '-';
-      if (namaMurid === 'Murid Tanpa Nama') {
-        document.getElementById('nama-murid').focus();
-        document.getElementById('nama-murid').style.borderColor = '#e11d48';
-      }
-      sudahSemak = true;
-      let betul = 0;
-      const butiranList = [];
-      SOALAN.forEach(s => {
-        const jwp = jawapan[s.id] || '(Tiada jawapan)';
-        const tepat = normalisasi(jwp) === normalisasi(s.jawapanBetul);
-        if (tepat) betul++;
-        butiranList.push('S' + s.no + ': ' + jwp + (tepat ? ' ✓' : ' ✕'));
-      });
-      const peratus = Math.round((betul / SOALAN.length) * 100);
-      const kad = document.getElementById('kad-skor');
-      kad.style.display = 'block';
-      document.getElementById('nilai-skor').textContent = betul + ' / ' + SOALAN.length + ' (' + peratus + '%)';
-      document.getElementById('ulasan-skor').textContent = peratus >= 80 ? 'ممتاز! Cemerlang!' : (peratus >= 50 ? 'جيد! Baik, teruskan usaha.' : 'Sila semak semula jawapan di bawah dan cuba lagi.');
-
-      teksRingkasanTerakhir = [
-        '*KEPUTUSAN KUIZ DIGITAL BAHASA ARAB*',
-        'Nama: ' + namaMurid,
-        'Kelas: ' + kelasMurid,
-        'Tajuk: ' + TAJUK_KUIZ,
-        'Markah: ' + betul + ' / ' + SOALAN.length + ' (' + peratus + '%)',
-        'Jawapan: ' + butiranList.join(' | ')
-      ].join('\\n');
-
-      const btnWa = document.getElementById('btn-hantar-wa');
-      if (btnWa) {
-        btnWa.href = 'https://wa.me/?text=' + encodeURIComponent(teksRingkasanTerakhir);
-      }
-
-      const statusGuru = document.getElementById('status-rekod-guru');
-      if (URL_WEB_APP_GURU) {
-        if (statusGuru) statusGuru.textContent = '⏳ Menghantar keputusan ke rekod guru...';
-        fetch(URL_WEB_APP_GURU, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            jenisTindakan: 'rekod_kuiz_murid',
-            namaMurid: namaMurid,
-            kelasMurid: kelasMurid,
-            tajukKuiz: TAJUK_KUIZ,
-            skorBetul: betul,
-            jumlahSoalan: SOALAN.length,
-            peratus: peratus,
-            ringkasanJawapan: butiranList.join(' | ')
-          })
-        })
-        .then(r => r.json())
-        .then(res => {
-          if (statusGuru) statusGuru.textContent = (res && res.status === 'berjaya')
-            ? '✓ Rekod markah anda telah dihantar kepada guru!'
-            : 'ℹ️ Sila tekan butang WhatsApp di bawah untuk hantar markah kepada guru.';
-        })
-        .catch(() => {
-          if (statusGuru) statusGuru.textContent = 'ℹ️ Sila tekan butang WhatsApp di bawah untuk hantar markah kepada guru.';
-        });
-      } else if (statusGuru) {
-        statusGuru.textContent = 'Sila klik butang di bawah untuk menghantar markah kepada guru anda:';
-      }
-
-      papar();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function salinKeputusan() {
-      if (!teksRingkasanTerakhir) return;
-      const ta = document.createElement('textarea');
-      ta.value = teksRingkasanTerakhir;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      alert('Ringkasan markah berjaya disalin! Tampal di WhatsApp / Telegram guru.');
-    }
-
-    function resetSemua() {
-      jawapan = {};
-      sudahSemak = false;
-      document.getElementById('kad-skor').style.display = 'none';
-      papar();
-    }
-
-    papar();
-  <\/script>
-</body>
-</html>`;
+        const htmlKuizMurid = [
+          '<!DOCTYPE html>',
+          '<html lang="ms">',
+          '<head>',
+          '  <meta charset="UTF-8">',
+          '  <meta name="viewport" content="width=device-width, initial-scale=1.0">',
+          '  <title>' + (tajukBmHeader || 'Latihan Interaktif Bahasa Arab') + '</title>',
+          '  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">',
+          '  <style>',
+          '    * { box-sizing: border-box; }',
+          '    body { font-family: "Plus Jakarta Sans", sans-serif; background: linear-gradient(135deg, #ecfeff, #f5f3ff, #fef3c7); color: #0f172a; margin: 0; padding: 16px; min-height: 100vh; }',
+          '    .container { max-width: 780px; margin: 0 auto; background: #ffffff; border-radius: 24px; padding: 24px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08); border: 2px solid #99f6e4; }',
+          '    .rtl { font-family: "Amiri", "Traditional Arabic", serif; direction: rtl; text-align: right; line-height: 1.75; }',
+          '    .header { background: linear-gradient(90deg, #f0fdfa, #eff6ff); border: 1.5px solid #99f6e4; border-bottom: 4px solid #0f766e; border-radius: 16px; padding: 16px; text-align: center; margin-bottom: 16px; }',
+          '    .header h1 { margin: 4px 0; font-size: 16px; font-weight: 800; color: #0f172a; text-transform: uppercase; }',
+          '    .header .arab { font-size: 24px; font-weight: 700; color: #0f766e; margin: 0; text-align: center; }',
+          '    .header .sub { font-size: 12px; font-weight: 700; color: #3730a3; margin: 4px 0 0; }',
+          '    .info-box { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 14px; padding: 12px; margin-bottom: 18px; direction: rtl; }',
+          '    .info-full { grid-column: 1 / -1; }',
+          '    .info-field { display: flex; align-items: center; gap: 8px; }',
+          '    .info-field label { font-weight: 700; color: #115e59; font-size: 16px; white-space: nowrap; }',
+          '    .info-field input { flex: 1; padding: 7px 10px; border-radius: 10px; border: 1px solid #cbd5e1; font-family: inherit; font-size: 13px; font-weight: 600; background: #fff; }',
+          '    .kad-soalan { border: 1.5px solid #e2e8f0; background: #f8fafc; border-radius: 16px; padding: 16px; margin-bottom: 14px; }',
+          '    .kad-soalan.betul { border-color: #10b981; background: #ecfdf5; }',
+          '    .kad-soalan.salah { border-color: #f43f5e; background: #fff1f2; }',
+          '    .baris-atas { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }',
+          '    .lencana { background: #e0e7ff; color: #312e81; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 8px; white-space: nowrap; }',
+          '    .soalan-arab { font-size: 20px; font-weight: 700; color: #0f172a; margin: 0; flex: 1; }',
+          '    .soalan-bm { font-size: 12.5px; color: #475569; margin: 6px 0 10px; }',
+          '    .grid-pilihan { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }',
+          '    @media (max-width: 600px) { .grid-pilihan, .info-box { grid-template-columns: 1fr; } }',
+          '    .btn-pilihan { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; cursor: pointer; font-family: inherit; font-size: 13px; text-align: left; transition: 0.15s; }',
+          '    .btn-pilihan.aktif { border-color: #4f46e5; background: #eef2ff; font-weight: 700; color: #1e1b4b; }',
+          '    .btn-pilihan.betul-pil { border-color: #059669; background: #d1fae5; font-weight: 800; color: #064e3b; }',
+          '    .btn-pilihan.salah-pil { border-color: #e11d48; background: #ffe4e6; font-weight: 700; color: #881337; }',
+          '    .huruf { width: 22px; height: 22px; border-radius: 50%; background: #e2e8f0; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; flex-shrink: 0; }',
+          '    select.input-padan, input.input-susun { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1.5px solid #cbd5e1; font-size: 14px; background: #fff; }',
+          '    input.input-susun { font-family: "Amiri", serif; font-size: 20px; direction: rtl; text-align: right; font-weight: 700; }',
+          '    .maklum-balas { margin-top: 8px; font-size: 12.5px; font-weight: 800; }',
+          '    .bar-bawah { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 20px; }',
+          '    .btn-utama { padding: 12px 22px; border-radius: 14px; border: none; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }',
+          '    .btn-semak { background: #0d9488; color: #fff; }',
+          '    .btn-semula { background: #e2e8f0; color: #1e293b; }',
+          '    .btn-cetak { background: #4f46e5; color: #fff; }',
+          '    .btn-wa { background: #16a34a; color: #fff; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }',
+          '    .btn-salin { background: #f59e0b; color: #451a03; }',
+          '    .kad-skor { display: none; background: linear-gradient(90deg, #ecfdf5, #f0fdfa); border: 2px solid #10b981; border-radius: 16px; padding: 16px; margin-bottom: 16px; text-align: center; }',
+          '    .skor-besar { font-size: 28px; font-weight: 800; color: #065f46; margin: 4px 0; }',
+          '    .tindakan-hantar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }',
+          '    @media print { .bar-bawah, .tindakan-hantar { display: none !important; } body { background: #fff; padding: 0; } .container { box-shadow: none; border: none; } }',
+          '  </style>',
+          '</head>',
+          '<body>',
+          '  <div class="container">',
+          '    <div class="header">',
+          namaSekolah ? '      <div style="font-size:11px;font-weight:800;color:#475569;text-transform:uppercase;">' + namaSekolah + '</div>' : '',
+          tajukArabHeader ? '      <p class="rtl arab">' + tajukArabHeader + '</p>' : '',
+          tajukBmHeader ? '      <h1>' + tajukBmHeader + '</h1>' : '',
+          '      <p class="sub">' + subtajukHeader + '</p>',
+          '    </div>',
+          '    <div class="info-box">',
+          '      <div class="info-field info-full">',
+          '        <label class="rtl">الِاسْمُ :</label>',
+          '        <input type="text" id="nama-murid" placeholder="اكتب اسمك الكامل هنا... (Tulis nama penuh anda)">',
+          '      </div>',
+          '      <div class="info-field">',
+          '        <label class="rtl">الْفَصْلُ :</label>',
+          '        <input type="text" id="kelas-murid" value="' + kelasInput.replace(/"/g, '&quot;') + '" placeholder="الفصل / Kelas">',
+          '      </div>',
+          '      <div class="info-field">',
+          '        <label class="rtl">التَّارِيخُ :</label>',
+          '        <input type="text" id="tarikh-murid" value="' + tarikhVal.replace(/"/g, '&quot;') + '" placeholder="التاريخ / Tarikh">',
+          '      </div>',
+          '    </div>',
+          '    <div id="kad-skor" class="kad-skor">',
+          '      <div style="font-size:12px;font-weight:800;color:#047857;text-transform:uppercase;">Keputusan Latihan Anda</div>',
+          '      <div id="nilai-skor" class="skor-besar">0 / 0 (0%)</div>',
+          '      <div id="ulasan-skor" style="font-size:13px;font-weight:600;color:#334155;"></div>',
+          '      <div id="status-rekod-guru" style="font-size:11.5px;font-weight:700;color:#0f766e;margin-top:6px;"></div>',
+          '      <div class="tindakan-hantar">',
+          '        <a id="btn-hantar-wa" href="#" target="_blank" rel="noopener" class="btn-utama btn-wa">💬 Hantar Keputusan ke WhatsApp Guru</a>',
+          '        <button type="button" class="btn-utama btn-salin" onclick="salinKeputusan()">📋 Salin Ringkasan Markah</button>',
+          '      </div>',
+          '    </div>',
+          '    <div id="senarai-soalan"></div>',
+          '    <div class="bar-bawah">',
+          '      <button type="button" class="btn-utama btn-semak" onclick="semakSemua()">✓ Hantar &amp; Semak Jawapan</button>',
+          '      <button type="button" class="btn-utama btn-semula" onclick="resetSemua()">↺ Cuba Semula</button>',
+          '      <button type="button" class="btn-utama btn-cetak" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>',
+          '    </div>',
+          '  </div>',
+          '  <script>',
+          '    var PAKEJ = JSON.parse(decodeURIComponent(escape(atob("' + pakejKuizAsas64 + '"))));',
+          '    var SOALAN = PAKEJ.soalan || [];',
+          '    var URL_WEB_APP_GURU = PAKEJ.urlWebApp || "";',
+          '    var TAJUK_KUIZ = PAKEJ.tajukKuiz || "";',
+          '    var jawapan = {};',
+          '    var sudahSemak = false;',
+          '    var teksRingkasanTerakhir = "";',
+          '    function escHtml(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }',
+          '    function normalisasi(t) { return String(t || "").replace(/[\\u064B-\\u065F\\u0670]/g, "").replace(/[؟!.,،؛:]/g, "").replace(/\\s+/g, " ").trim().toLowerCase(); }',
+          '    function pilihJawapanByIdx(sIdx, pIdx) { var s = SOALAN[sIdx]; if (!s || !s.pilihan) return; jawapan[s.id] = s.pilihan[pIdx]; papar(); }',
+          '    function pilihPadananByIdx(sIdx, pIdx) { var s = SOALAN[sIdx]; if (!s) return; jawapan[s.id] = pIdx === "" ? "" : (s.pilihan[Number(pIdx)] || ""); papar(); }',
+          '    function papar() {',
+          '      var bekas = document.getElementById("senarai-soalan");',
+          '      if (!bekas) return;',
+          '      var huruf = ["A", "B", "C", "D"];',
+          '      bekas.innerHTML = SOALAN.map(function(s, sIdx) {',
+          '        var jwp = jawapan[s.id] || "";',
+          '        var betul = normalisasi(jwp) === normalisasi(s.jawapanBetul);',
+          '        var kelasKad = !sudahSemak ? "" : (betul ? "betul" : "salah");',
+          '        var inputHTML = "";',
+          '        if (s.jenis === "objektif") {',
+          '          inputHTML = "<div class=\\"grid-pilihan\\">" + (s.pilihan || []).map(function(p, i) {',
+          '            var cls = "btn-pilihan" + (jwp === p ? " aktif" : "");',
+          '            if (sudahSemak) { if (p === s.jawapanBetul) cls = "btn-pilihan betul-pil"; else if (jwp === p && !betul) cls = "btn-pilihan salah-pil"; }',
+          '            return "<button type=\\"button\\" class=\\"" + cls + "\\" onclick=\\"pilihJawapanByIdx(" + sIdx + "," + i + ")\\"><span class=\\"huruf\\">" + (huruf[i] || (i + 1)) + "</span><span>" + escHtml(p) + "</span></button>";',
+          '          }).join("") + "</div>";',
+          '        } else if (s.jenis === "padanan") {',
+          '          inputHTML = "<select class=\\"input-padan\\" onchange=\\"pilihPadananByIdx(" + sIdx + ", this.value)\\"><option value=\\"\\">-- Pilih maksud yang sesuai --</option>" + (s.pilihan || []).map(function(p, i) {',
+          '            return "<option value=\\"" + i + "\\" " + (jwp === p ? "selected" : "") + ">" + escHtml(p) + "</option>";',
+          '          }).join("") + "</select>";',
+          '        } else {',
+          '          inputHTML = "<input type=\\"text\\" class=\\"input-susun\\" value=\\"" + escHtml(jwp) + "\\" oninput=\\"jawapan[SOALAN[" + sIdx + "].id]=this.value\\" placeholder=\\"اكتب الإجابة الصحيحة هنا...\\">";',
+          '        }',
+          '        var ulasan = sudahSemak ? "<div class=\\"maklum-balas\\" style=\\"color:" + (betul ? "#047857" : "#be123c") + "\\">" + (betul ? "✓ Jawapan Tepat!" : "✕ Jawapan sebenar: " + escHtml(s.labelJawapan)) + "</div>" : "";',
+          '        return "<div class=\\"kad-soalan " + kelasKad + "\\"><div class=\\"baris-atas\\"><span class=\\"lencana\\">Soalan " + s.no + "</span><p class=\\"rtl soalan-arab\\">" + escHtml(s.soalanArab) + "</p></div><p class=\\"soalan-bm\\">" + escHtml(s.soalanBm) + "</p>" + inputHTML + ulasan + "</div>";',
+          '      }).join("");',
+          '    }',
+          '    function semakSemua() {',
+          '      var namaMurid = (document.getElementById("nama-murid").value || "").trim() || "Murid Tanpa Nama";',
+          '      var kelasMurid = (document.getElementById("kelas-murid").value || "").trim() || "-";',
+          '      if (namaMurid === "Murid Tanpa Nama") { document.getElementById("nama-murid").focus(); document.getElementById("nama-murid").style.borderColor = "#e11d48"; }',
+          '      sudahSemak = true;',
+          '      var betul = 0;',
+          '      var butiranList = [];',
+          '      SOALAN.forEach(function(s) {',
+          '        var jwp = jawapan[s.id] || "(Tiada jawapan)";',
+          '        var tepat = normalisasi(jwp) === normalisasi(s.jawapanBetul);',
+          '        if (tepat) betul++;',
+          '        butiranList.push("S" + s.no + ": " + jwp + (tepat ? " ✓" : " ✕"));',
+          '      });',
+          '      var peratus = Math.round((betul / SOALAN.length) * 100);',
+          '      var kad = document.getElementById("kad-skor");',
+          '      kad.style.display = "block";',
+          '      document.getElementById("nilai-skor").textContent = betul + " / " + SOALAN.length + " (" + peratus + "%)";',
+          '      document.getElementById("ulasan-skor").textContent = peratus >= 80 ? "ممتاز! Cemerlang!" : (peratus >= 50 ? "جيد! Baik, teruskan usaha." : "Sila semak semula jawapan di bawah dan cuba lagi.");',
+          '      teksRingkasanTerakhir = ["*KEPUTUSAN KUIZ DIGITAL BAHASA ARAB*", "Nama: " + namaMurid, "Kelas: " + kelasMurid, "Tajuk: " + TAJUK_KUIZ, "Markah: " + betul + " / " + SOALAN.length + " (" + peratus + "%)", "Jawapan: " + butiranList.join(" | ")].join("\\n");',
+          '      var btnWa = document.getElementById("btn-hantar-wa");',
+          '      if (btnWa) btnWa.href = "https://wa.me/?text=" + encodeURIComponent(teksRingkasanTerakhir);',
+          '      var statusGuru = document.getElementById("status-rekod-guru");',
+          '      if (URL_WEB_APP_GURU) {',
+          '        if (statusGuru) statusGuru.textContent = "⏳ Menghantar keputusan ke rekod guru...";',
+          '        fetch(URL_WEB_APP_GURU, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ jenisTindakan: "rekod_kuiz_murid", namaMurid: namaMurid, kelasMurid: kelasMurid, tajukKuiz: TAJUK_KUIZ, skorBetul: betul, jumlahSoalan: SOALAN.length, peratus: peratus, ringkasanJawapan: butiranList.join(" | ") }) })',
+          '          .then(function(r) { return r.json(); })',
+          '          .then(function(res) { if (statusGuru) statusGuru.textContent = (res && res.status === "berjaya") ? "✓ Rekod markah anda telah dihantar kepada guru!" : "ℹ️ Sila tekan butang WhatsApp di bawah untuk hantar markah kepada guru."; })',
+          '          .catch(function() { if (statusGuru) statusGuru.textContent = "ℹ️ Sila tekan butang WhatsApp di bawah untuk hantar markah kepada guru."; });',
+          '      } else if (statusGuru) { statusGuru.textContent = "Sila klik butang di bawah untuk menghantar markah kepada guru anda:"; }',
+          '      papar();',
+          '      window.scrollTo({ top: 0, behavior: "smooth" });',
+          '    }',
+          '    function salinKeputusan() {',
+          '      if (!teksRingkasanTerakhir) return;',
+          '      var ta = document.createElement("textarea"); ta.value = teksRingkasanTerakhir; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);',
+          '      var st = document.getElementById("status-rekod-guru"); if (st) st.textContent = "✓ Ringkasan markah berjaya disalin! Tampal di WhatsApp / Telegram guru.";',
+          '    }',
+          '    function resetSemua() { jawapan = {}; sudahSemak = false; document.getElementById("kad-skor").style.display = "none"; papar(); }',
+          '    document.addEventListener("DOMContentLoaded", papar);',
+          '    papar();',
+          '  <' + '/script>',
+          '</body>',
+          '</html>'
+        ].filter(Boolean).join('\n');
 
         const blob = new Blob([htmlKuizMurid], { type: 'text/html;charset=utf-8' });
         const url = URL.createObjectURL(blob);
