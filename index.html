@@ -258,15 +258,19 @@
   <header class="no-print bg-gradient-to-r from-teal-600 via-sky-600 via-indigo-600 to-fuchsia-600 text-white sticky top-0 z-30 shadow-lg border-b-4 border-amber-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div id="header-logo-wrap" class="w-11 h-11 rounded-2xl bg-amber-300 text-amber-950 flex items-center justify-center shadow-md ring-2 ring-white/50 shrink-0 overflow-hidden">
-          <span class="rtl-arabic text-2xl font-bold leading-none">ض</span>
+        <div id="header-guru-avatar" class="w-12 h-12 rounded-full bg-amber-300 text-amber-950 flex items-center justify-center shadow-md ring-2 ring-white/70 shrink-0 overflow-hidden">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-amber-950" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
             <h1 id="header-nama-dashboard" class="text-base sm:text-lg font-extrabold tracking-tight text-white drop-shadow-xs truncate">Dashboard Bahasa Arab Komunikasi T1</h1>
-            <span id="badge-tingkatan-header" class="px-2.5 py-0.5 rounded-full bg-amber-300 text-amber-950 text-[11px] font-extrabold shadow-xs">Tingkatan 1 • KP2027</span>
           </div>
-          <p id="header-nama-sekolah" class="text-xs text-sky-100 font-medium truncate">Pangkalan Data RPT Rasmi &amp; Penjana RPH Automatik</p>
+          <div class="flex flex-col mt-0.5 leading-tight">
+            <p id="header-nama-sekolah" class="hidden text-xs text-sky-100 font-semibold truncate"></p>
+            <span id="header-nama-guru" class="hidden text-xs text-amber-200 font-bold truncate mt-0.5"></span>
+          </div>
         </div>
       </div>
 
@@ -544,14 +548,21 @@
 
           <!-- KERTAS RPH RASMI FORMAT A4 -->
           <article id="kertas-rph" class="bg-white rounded-3xl p-5 sm:p-7 shadow-lg border-2 border-indigo-200 text-slate-900 print-bg">
-            <!-- Header Sekolah & Tajuk Dokumen RPH -->
-            <div class="bg-gradient-to-r from-teal-50 via-sky-50 to-indigo-50 border-2 border-indigo-200 rounded-2xl p-4 mb-4 text-center">
-              <div id="rph-header-sekolah" class="hidden flex flex-col items-center justify-center mb-2 pb-2 border-b border-indigo-200/80">
-                <img id="out-rph-logo" src="" alt="Logo Sekolah" class="hidden h-14 w-14 object-contain mb-1.5">
-                <p id="out-rph-sekolah-bm" class="text-xs sm:text-sm font-extrabold text-slate-900 uppercase tracking-wide"></p>
-                <p id="out-rph-sekolah-arab" class="rtl-arabic text-sm sm:text-base font-bold text-teal-800"></p>
+            <!-- Header Sekolah & Tajuk Dokumen RPH (Susunan Rasmi & Standard) -->
+            <div class="bg-gradient-to-r from-teal-50/90 via-white to-indigo-50/90 border border-slate-400 border-b-2 border-b-teal-700 rounded-t-xl px-4 py-3.5 mb-3 text-center">
+              <div id="rph-header-sekolah" class="hidden flex flex-col items-center justify-center mb-2">
+                <div id="rph-header-logos" class="hidden flex items-center justify-center gap-4 mb-1.5">
+                  <img id="out-rph-logo-kpm" src="" alt="Logo KPM" class="hidden h-12 w-auto max-w-[110px] object-contain">
+                  <img id="out-rph-logo" src="" alt="Logo Sekolah" class="hidden h-12 w-12 object-contain">
+                </div>
+                <p id="out-rph-sekolah-bm" class="text-xs sm:text-sm font-extrabold text-slate-900 uppercase tracking-wide leading-tight"></p>
+                <p id="out-rph-sekolah-arab" class="rtl-arabic text-sm sm:text-base font-bold text-teal-800 leading-snug"></p>
               </div>
-              <p id="out-rph-tajuk-arab" class="rtl-arabic text-lg sm:text-xl font-bold text-teal-800">خطة التدريس اليومية — اللغة العربية الاتصالية</p>
+              <p id="out-rph-tajuk-arab" class="rtl-arabic text-lg sm:text-xl font-bold text-teal-900 leading-snug">خطة التدريس اليومية — اللغة العربية الاتصالية</p>
+              <h2 id="out-rph-tajuk-bm" class="text-xs sm:text-sm font-extrabold text-slate-900 uppercase tracking-wider mt-0.5">RANCANGAN PENGAJARAN HARIAN (RPH)</h2>
+              <p id="out-rph-subtajuk" class="text-[11px] font-bold text-indigo-800 uppercase tracking-wide mt-0.5">BAHASA ARAB KOMUNIKASI TINGKATAN 1 • KURIKULUM PERSEKOLAHAN 2027 (KP2027)</p>
+            </div>
+
             <!-- Baris Maklumat Minggu, Tarikh, Masa & Kelas (Format Standard Bahasa Arab Kanan-ke-Kiri / RTL) -->
             <div class="flex flex-wrap sm:flex-nowrap border border-slate-400 border-b-0 text-xs" dir="rtl">
               <div class="w-1/2 sm:w-[27%] px-3 py-2 bg-slate-100 border-l border-b sm:border-b-0 border-slate-400 flex items-center justify-start gap-1.5 shrink-0">
@@ -837,6 +848,10 @@
               </button>
             </div>
             <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="eksportLatihanKeHTMLInteraktif()"
+                class="px-3.5 py-2 rounded-xl bg-fuchsia-300 hover:bg-fuchsia-200 text-fuchsia-950 text-xs font-extrabold shadow-xs cursor-pointer">
+                📲 Kuiz Digital Murid (.html)
+              </button>
               <button type="button" onclick="eksportLatihanKePDF()"
                 class="px-3.5 py-2 rounded-xl bg-white hover:bg-teal-50 text-teal-950 text-xs font-extrabold shadow-xs cursor-pointer">
                 📄 Eksport PDF (A4)
@@ -873,26 +888,19 @@
               <p id="out-latihan-subtajuk" class="text-xs font-bold text-indigo-800 mt-1">TINGKATAN 1 • BAHASA ARAB KOMUNIKASI</p>
             </div>
 
-            <!-- Jadual Maklumat Murid Standard (Tanpa Garisan Titik) -->
-            <div class="mb-5 rounded-xl border border-slate-300 bg-slate-50/80 overflow-hidden text-xs">
-              <div class="px-3.5 py-2.5 border-b border-slate-300 flex items-center justify-between gap-2">
-                <span class="font-extrabold text-slate-800">Nama Murid:</span>
-                <span class="rtl-arabic font-bold text-teal-800">(الاسم)</span>
+            <!-- Jadual Maklumat Murid Standard (Tulisan Bahasa Arab Sahaja - RTL) -->
+            <div class="mb-5 rounded-xl border border-slate-300 bg-slate-50/80 overflow-hidden text-xs" dir="rtl">
+              <div class="px-3.5 py-2.5 border-b border-slate-300 flex items-center justify-start gap-2">
+                <span class="rtl-arabic text-sm font-bold text-teal-900 shrink-0">الِاسْمُ :</span>
               </div>
-              <div class="grid grid-cols-2 divide-x divide-slate-300">
-                <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
-                  <div>
-                    <span class="font-extrabold text-slate-800">Kelas:</span>
-                    <span id="out-latihan-kelas" class="font-semibold text-slate-900 ml-1"></span>
-                  </div>
-                  <span class="rtl-arabic font-bold text-teal-800">(الفصل)</span>
+              <div class="grid grid-cols-2">
+                <div class="px-3.5 py-2.5 border-l border-slate-300 flex items-center justify-start gap-2">
+                  <span class="rtl-arabic text-sm font-bold text-teal-900 shrink-0">الْفَصْلُ :</span>
+                  <span id="out-latihan-kelas" class="font-semibold text-slate-900 text-right" dir="ltr"></span>
                 </div>
-                <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
-                  <div>
-                    <span class="font-extrabold text-slate-800">Tarikh:</span>
-                    <span id="out-latihan-tarikh" class="font-semibold text-slate-900 ml-1"></span>
-                  </div>
-                  <span class="rtl-arabic font-bold text-teal-800">(التاريخ)</span>
+                <div class="px-3.5 py-2.5 flex items-center justify-start gap-2">
+                  <span class="rtl-arabic text-sm font-bold text-teal-900 shrink-0">التَّارِيخُ :</span>
+                  <span id="out-latihan-tarikh" class="font-semibold text-slate-900 text-right" dir="ltr"></span>
                 </div>
               </div>
             </div>
@@ -1234,6 +1242,32 @@
             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500 focus:bg-white">
         </div>
 
+        <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-3">
+          <p class="text-xs font-extrabold text-indigo-900 uppercase tracking-wide">Profil Guru (Paparan Header Dashboard)</p>
+          <div>
+            <label for="in-tetapan-nama-guru" class="block text-xs font-bold text-slate-600 mb-1">Nama Guru</label>
+            <input type="text" id="in-tetapan-nama-guru" placeholder="Contoh: Ustaz Ahmad bin Ali / Ustazah Fatimah"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-indigo-200 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">Gambar Profil Guru (PNG / JPG / WebP)</label>
+            <div class="flex flex-col sm:flex-row items-center gap-4 p-3 rounded-2xl bg-white border border-dashed border-indigo-300">
+              <div id="pratonton-gambar-guru-modal" class="w-16 h-16 rounded-full bg-indigo-100 border-2 border-indigo-300 flex items-center justify-center overflow-hidden shrink-0 shadow-xs">
+                <span class="text-xs font-extrabold text-indigo-700">GURU</span>
+              </div>
+              <div class="flex-1 w-full text-center sm:text-left">
+                <input type="file" id="in-tetapan-gambar-guru" accept="image/*" onchange="prosesMuatNaikLogo(this, 'guru')"
+                  class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-indigo-600 file:text-white hover:file:bg-indigo-700 cursor-pointer">
+                <p class="text-[11px] text-slate-500 mt-1">Gambar guru akan dipaparkan di bawah nama dashboard pada bar atas.</p>
+                <button type="button" id="btn-buang-gambar-guru" onclick="buangLogoSekolah('guru')"
+                  class="hidden mt-1.5 px-3 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold cursor-pointer">
+                  Buang Gambar Guru
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div>
           <label for="in-tetapan-sekolah-bm" class="block text-xs font-bold text-slate-600 mb-1">Nama Sekolah (Bahasa Melayu / Rasmi)</label>
           <input type="text" id="in-tetapan-sekolah-bm" placeholder="Contoh: SMK BANDAR BARU BANGI"
@@ -1253,12 +1287,30 @@
               <span class="rtl-arabic text-3xl font-bold text-teal-700">ض</span>
             </div>
             <div class="flex-1 w-full text-center sm:text-left">
-              <input type="file" id="in-tetapan-logo" accept="image/*" onchange="prosesMuatNaikLogo(this)"
+              <input type="file" id="in-tetapan-logo" accept="image/*" onchange="prosesMuatNaikLogo(this, 'sekolah')"
                 class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-teal-600 file:text-white hover:file:bg-teal-700 cursor-pointer">
               <p class="text-[11px] text-slate-500 mt-1.5">Logo akan dilaraskan secara automatik supaya kemas pada cetakan A4 dan fail Word.</p>
-              <button type="button" id="btn-buang-logo" onclick="buangLogoSekolah()"
+              <button type="button" id="btn-buang-logo" onclick="buangLogoSekolah('sekolah')"
                 class="hidden mt-2 px-3 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold cursor-pointer">
                 Buang Logo Semasa
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1.5">Logo KPM / Kementerian Pendidikan Malaysia (PNG / JPG / WebP)</label>
+          <div class="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-2xl bg-slate-50 border-2 border-dashed border-slate-300">
+            <div id="pratonton-logo-kpm-modal" class="w-24 h-20 rounded-2xl bg-white border border-slate-200 flex items-center justify-center overflow-hidden shrink-0 shadow-xs">
+              <span class="text-xs font-extrabold text-slate-400">LOGO KPM</span>
+            </div>
+            <div class="flex-1 w-full text-center sm:text-left">
+              <input type="file" id="in-tetapan-logo-kpm" accept="image/*" onchange="prosesMuatNaikLogo(this, 'kpm')"
+                class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-indigo-600 file:text-white hover:file:bg-indigo-700 cursor-pointer">
+              <p class="text-[11px] text-slate-500 mt-1.5">Muat naik logo rasmi KPM untuk dipaparkan bersebelahan logo sekolah di bahagian atas jadual RPH.</p>
+              <button type="button" id="btn-buang-logo-kpm" onclick="buangLogoSekolah('kpm')"
+                class="hidden mt-2 px-3 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold cursor-pointer">
+                Buang Logo KPM
               </button>
             </div>
           </div>
@@ -1344,6 +1396,13 @@
   <!-- LOGIK JAVASCRIPT & PANGKALAN DATA RASMI KP2027            -->
   <!-- ========================================================= -->
   <script>
+    window.addEventListener('unhandledrejection', function(event) {
+      if (event && typeof event.preventDefault === 'function') {
+        event.preventDefault();
+      }
+      console.warn('Pengecualian janji tak segerak ditangani dengan selamat:', event?.reason);
+    });
+
     const SENARAI_KEMAHIRAN = [
       {
         id: 'istima',
@@ -1952,6 +2011,37 @@
         localStorage.setItem(dapatkanKunciStorage(tingkatanAktif), JSON.stringify(muatan));
       } catch (err) {
         console.error('Gagal menyimpan data tingkatan:', err);
+      }
+    }
+
+    function tukarTingkatan(t, tunjukNotifikasi = true) {
+      const ting = parseInt(t, 10) || 1;
+      tingkatanAktif = ting;
+
+      try {
+        localStorage.setItem(KUNCI_TINGKATAN_AKTIF, String(ting));
+      } catch (err) {}
+
+      const selTing = document.getElementById('sel-tingkatan-aktif');
+      if (selTing) selTing.value = String(ting);
+
+      const selLatTing = document.getElementById('sel-latihan-tingkatan');
+      if (selLatTing) selLatTing.value = String(ting);
+
+      muatDataDariStorage(ting);
+      binaPangkalanData();
+      inisialisasiDropdownRPH();
+      paparTetapanSekolah();
+
+      if (typeof inisialisasiModulLatihan === 'function') {
+        inisialisasiModulLatihan();
+      }
+      if (typeof inisialisasiSmartCalendar === 'function') {
+        inisialisasiSmartCalendar();
+      }
+
+      if (tunjukNotifikasi) {
+        paparToast(`Paparan ditukar ke Bahasa Arab Tingkatan ${ting}.`);
       }
     }
 
@@ -4415,11 +4505,11 @@
               </tr>
             </table>
 
-            <table style="width:100%; border-collapse:collapse; margin-bottom:14px; font-size:9.5pt; background-color:#f8fafc;">
+            <table style="width:100%; border-collapse:collapse; margin-bottom:14px; font-size:10.5pt; background-color:#f8fafc;" dir="rtl">
               <tr>
-                <td style="border:1px solid #cbd5e1; padding:7px 10px; width:46%;"><strong>Nama Murid:</strong></td>
-                <td style="border:1px solid #cbd5e1; padding:7px 10px; width:27%;"><strong>Kelas:</strong> ${kelasInput}</td>
-                <td style="border:1px solid #cbd5e1; padding:7px 10px; width:27%;"><strong>Tarikh:</strong> ${tarikhVal}</td>
+                <td class="rtl-arabic" style="border:1px solid #cbd5e1; padding:7px 10px; width:46%; text-align:right; color:#115e59;"><strong>الِاسْمُ :</strong></td>
+                <td class="rtl-arabic" style="border:1px solid #cbd5e1; padding:7px 10px; width:27%; text-align:right; color:#115e59;"><strong>الْفَصْلُ :</strong> <span dir="ltr" style="font-family:'Calibri',Arial,sans-serif; font-size:9.5pt; color:#0f172a;">${kelasInput}</span></td>
+                <td class="rtl-arabic" style="border:1px solid #cbd5e1; padding:7px 10px; width:27%; text-align:right; color:#115e59;"><strong>التَّارِيخُ :</strong> <span dir="ltr" style="font-family:'Calibri',Arial,sans-serif; font-size:9.5pt; color:#0f172a;">${tarikhVal}</span></td>
               </tr>
             </table>
 
@@ -4446,29 +4536,236 @@
       }
     }
 
-    function tukarTingkatan(tingkatanBaru, tunjukNotifikasi = true) {
-      const t = Math.min(5, Math.max(1, parseInt(tingkatanBaru, 10) || 1));
-      tingkatanAktif = t;
-
+    function eksportLatihanKeHTMLInteraktif() {
       try {
-        localStorage.setItem(KUNCI_TINGKATAN_AKTIF, String(t));
-      } catch (err) {}
+        if (!senaraiSoalanSemasa.length) {
+          paparToast('Tiada soalan latihan untuk dikongsikan.');
+          return;
+        }
 
-      const selT = document.getElementById('sel-tingkatan-aktif');
-      if (selT) selT.value = String(t);
+        const { t, tema } = dapatkanKonteksLatihanAktif();
+        const kelasInput = (document.getElementById('in-latihan-kelas')?.value || '').trim();
+        const tarikhVal = document.getElementById('in-tarikh')?.value || '';
+        const namaSekolah = (tetapanHeaderLatihan.namaSekolah || '').trim() || tetapanSekolah.namaBm || '';
+        const tajukArabHeader = (tetapanHeaderLatihan.tajukArab || '').trim();
+        const tajukBmHeader = (tetapanHeaderLatihan.tajukBm || '').trim();
+        const subtajukHeader = document.getElementById('out-latihan-subtajuk')?.textContent || (tema ? `TINGKATAN ${t} • ${tema.bm.toUpperCase()}` : '');
+        const urlWebAppGuru = (tetapanSekolah.gdriveWebAppUrl || '').trim();
+        const dataSoalanJSON = JSON.stringify(senaraiSoalanSemasa).replace(/<\/script>/gi, '<\\/script>');
 
-      const inKelas = document.getElementById('in-kelas');
-      if (inKelas && /^\d\s+/.test(inKelas.value.trim())) {
-        inKelas.value = inKelas.value.trim().replace(/^\d/, String(t));
+        const htmlKuizMurid = `<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${tajukBmHeader || 'Latihan Interaktif Bahasa Arab'}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: linear-gradient(135deg, #ecfeff, #f5f3ff, #fef3c7); color: #0f172a; margin: 0; padding: 16px; min-height: 100vh; }
+    .container { max-width: 780px; margin: 0 auto; background: #ffffff; border-radius: 24px; padding: 24px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08); border: 2px solid #99f6e4; }
+    .rtl { font-family: 'Amiri', 'Traditional Arabic', serif; direction: rtl; text-align: right; line-height: 1.75; }
+    .header { background: linear-gradient(90deg, #f0fdfa, #eff6ff); border: 1.5px solid #99f6e4; border-bottom: 4px solid #0f766e; border-radius: 16px; padding: 16px; text-align: center; margin-bottom: 16px; }
+    .header h1 { margin: 4px 0; font-size: 16px; font-weight: 800; color: #0f172a; text-transform: uppercase; }
+    .header .arab { font-size: 24px; font-weight: 700; color: #0f766e; margin: 0; text-align: center; }
+    .header .sub { font-size: 12px; font-weight: 700; color: #3730a3; margin: 4px 0 0; }
+    .info-box { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 14px; padding: 12px; margin-bottom: 18px; direction: rtl; }
+    .info-full { grid-column: 1 / -1; }
+    .info-field { display: flex; align-items: center; gap: 8px; }
+    .info-field label { font-weight: 700; color: #115e59; font-size: 16px; white-space: nowrap; }
+    .info-field input { flex: 1; padding: 7px 10px; border-radius: 10px; border: 1px solid #cbd5e1; font-family: inherit; font-size: 13px; font-weight: 600; background: #fff; }
+    .kad-soalan { border: 1.5px solid #e2e8f0; background: #f8fafc; border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+    .kad-soalan.betul { border-color: #10b981; background: #ecfdf5; }
+    .kad-soalan.salah { border-color: #f43f5e; background: #fff1f2; }
+    .baris-atas { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .lencana { background: #e0e7ff; color: #312e81; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 8px; white-space: nowrap; }
+    .soalan-arab { font-size: 20px; font-weight: 700; color: #0f172a; margin: 0; flex: 1; }
+    .soalan-bm { font-size: 12.5px; color: #475569; margin: 6px 0 10px; }
+    .grid-pilihan { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 600px) { .grid-pilihan, .info-box { grid-template-columns: 1fr; } }
+    .btn-pilihan { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; cursor: pointer; font-family: inherit; font-size: 13px; text-align: left; transition: 0.15s; }
+    .btn-pilihan.aktif { border-color: #4f46e5; background: #eef2ff; font-weight: 700; color: #1e1b4b; }
+    .btn-pilihan.betul-pil { border-color: #059669; background: #d1fae5; font-weight: 800; color: #064e3b; }
+    .btn-pilihan.salah-pil { border-color: #e11d48; background: #ffe4e6; font-weight: 700; color: #881337; }
+    .huruf { width: 22px; height: 22px; border-radius: 50%; background: #e2e8f0; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; flex-shrink: 0; }
+    select.input-padan, input.input-susun { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1.5px solid #cbd5e1; font-size: 14px; background: #fff; }
+    input.input-susun { font-family: 'Amiri', serif; font-size: 20px; direction: rtl; text-align: right; font-weight: 700; }
+    .maklum-balas { margin-top: 8px; font-size: 12.5px; font-weight: 800; }
+    .bar-bawah { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 20px; }
+    .btn-utama { padding: 12px 22px; border-radius: 14px; border: none; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+    .btn-semak { background: #0d9488; color: #fff; }
+    .btn-semula { background: #e2e8f0; color: #1e293b; }
+    .btn-cetak { background: #4f46e5; color: #fff; }
+    .btn-wa { background: #16a34a; color: #fff; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-salin { background: #f59e0b; color: #451a03; }
+    .kad-skor { display: none; background: linear-gradient(90deg, #ecfdf5, #f0fdfa); border: 2px solid #10b981; border-radius: 16px; padding: 16px; margin-bottom: 16px; text-align: center; }
+    .skor-besar { font-size: 28px; font-weight: 800; color: #065f46; margin: 4px 0; }
+    .tindakan-hantar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
+    @media print { .bar-bawah, .tindakan-hantar { display: none !important; } body { background: #fff; padding: 0; } .container { box-shadow: none; border: none; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      ${namaSekolah ? `<div style="font-size:11px;font-weight:800;color:#475569;text-transform:uppercase;">${namaSekolah}</div>` : ''}
+      ${tajukArabHeader ? `<p class="rtl arab">${tajukArabHeader}</p>` : ''}
+      ${tajukBmHeader ? `<h1>${tajukBmHeader}</h1>` : ''}
+      <p class="sub">${subtajukHeader}</p>
+    </div>
+
+    <div class="info-box">
+      <div class="info-field info-full">
+        <label class="rtl">الِاسْمُ :</label>
+        <input type="text" id="nama-murid" placeholder="اكتب اسمك الكامل هنا... (Tulis nama penuh anda)">
+      </div>
+      <div class="info-field">
+        <label class="rtl">الْفَصْلُ :</label>
+        <input type="text" id="kelas-murid" value="${kelasInput.replace(/"/g, '&quot;')}" placeholder="الفصل / Kelas">
+      </div>
+      <div class="info-field">
+        <label class="rtl">التَّارِيخُ :</label>
+        <input type="text" id="tarikh-murid" value="${tarikhVal.replace(/"/g, '&quot;')}" placeholder="التاريخ / Tarikh">
+      </div>
+    </div>
+
+    <div id="kad-skor" class="kad-skor">
+      <div style="font-size:12px;font-weight:800;color:#047857;text-transform:uppercase;">Keputusan Latihan Anda</div>
+      <div id="nilai-skor" class="skor-besar">0 / 0 (0%)</div>
+      <div id="ulasan-skor" style="font-size:13px;font-weight:600;color:#334155;"></div>
+      <div id="status-rekod-guru" style="font-size:11.5px;font-weight:700;color:#0f766e;margin-top:6px;"></div>
+      <div class="tindakan-hantar">
+        <a id="btn-hantar-wa" href="#" target="_blank" rel="noopener" class="btn-utama btn-wa">💬 Hantar Keputusan ke WhatsApp Guru</a>
+        <button type="button" class="btn-utama btn-salin" onclick="salinKeputusan()">📋 Salin Ringkasan Markah</button>
+      </div>
+    </div>
+
+    <div id="senarai-soalan"></div>
+
+    <div class="bar-bawah">
+      <button class="btn-utama btn-semak" onclick="semakSemua()">✓ Hantar &amp; Semak Jawapan</button>
+      <button class="btn-utama btn-semula" onclick="resetSemua()">↺ Cuba Semula</button>
+      <button class="btn-utama btn-cetak" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+    </div>
+  </div>
+
+  <script>
+    const SOALAN = ${dataSoalanJSON};
+    const URL_WEB_APP_GURU = ${JSON.stringify(urlWebAppGuru)};
+    const TAJUK_KUIZ = ${JSON.stringify(subtajukHeader)};
+    let jawapan = {};
+    let sudahSemak = false;
+    let teksRingkasanTerakhir = '';
+
+    function normalisasi(t) {
+// ... existing code ... -->
+    function semakSemua() {
+      const namaMurid = (document.getElementById('nama-murid').value || '').trim() || 'Murid Tanpa Nama';
+      const kelasMurid = (document.getElementById('kelas-murid').value || '').trim() || '-';
+      if (namaMurid === 'Murid Tanpa Nama') {
+        document.getElementById('nama-murid').focus();
+        document.getElementById('nama-murid').style.borderColor = '#e11d48';
+      }
+      sudahSemak = true;
+      let betul = 0;
+      const butiranList = [];
+      SOALAN.forEach(s => {
+        const jwp = jawapan[s.id] || '(Tiada jawapan)';
+        const tepat = normalisasi(jwp) === normalisasi(s.jawapanBetul);
+        if (tepat) betul++;
+        butiranList.push('S' + s.no + ': ' + jwp + (tepat ? ' ✓' : ' ✕'));
+      });
+      const peratus = Math.round((betul / SOALAN.length) * 100);
+      const kad = document.getElementById('kad-skor');
+      kad.style.display = 'block';
+      document.getElementById('nilai-skor').textContent = betul + ' / ' + SOALAN.length + ' (' + peratus + '%)';
+      document.getElementById('ulasan-skor').textContent = peratus >= 80 ? 'ممتاز! Cemerlang!' : (peratus >= 50 ? 'جيد! Baik, teruskan usaha.' : 'Sila semak semula jawapan di bawah dan cuba lagi.');
+
+      teksRingkasanTerakhir = [
+        '*KEPUTUSAN KUIZ DIGITAL BAHASA ARAB*',
+        'Nama: ' + namaMurid,
+        'Kelas: ' + kelasMurid,
+        'Tajuk: ' + TAJUK_KUIZ,
+        'Markah: ' + betul + ' / ' + SOALAN.length + ' (' + peratus + '%)',
+        'Jawapan: ' + butiranList.join(' | ')
+      ].join('\\n');
+
+      const btnWa = document.getElementById('btn-hantar-wa');
+      if (btnWa) {
+        btnWa.href = 'https://wa.me/?text=' + encodeURIComponent(teksRingkasanTerakhir);
       }
 
-      muatDataDariStorage(t);
-      paparTetapanSekolah();
-      binaPangkalanData();
-      inisialisasiDropdownRPH();
+      const statusGuru = document.getElementById('status-rekod-guru');
+      if (URL_WEB_APP_GURU) {
+        if (statusGuru) statusGuru.textContent = '⏳ Menghantar keputusan ke rekod guru...';
+        fetch(URL_WEB_APP_GURU, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            jenisTindakan: 'rekod_kuiz_murid',
+            namaMurid: namaMurid,
+            kelasMurid: kelasMurid,
+            tajukKuiz: TAJUK_KUIZ,
+            skorBetul: betul,
+            jumlahSoalan: SOALAN.length,
+            peratus: peratus,
+            ringkasanJawapan: butiranList.join(' | ')
+          })
+        })
+        .then(r => r.json())
+        .then(res => {
+          if (statusGuru) statusGuru.textContent = (res && res.status === 'berjaya')
+            ? '✓ Rekod markah anda telah dihantar kepada guru!'
+            : 'ℹ️ Sila tekan butang WhatsApp di bawah untuk hantar markah kepada guru.';
+        })
+        .catch(() => {
+          if (statusGuru) statusGuru.textContent = 'ℹ️ Sila tekan butang WhatsApp di bawah untuk hantar markah kepada guru.';
+        });
+      } else if (statusGuru) {
+        statusGuru.textContent = 'Sila klik butang di bawah untuk menghantar markah kepada guru anda:';
+      }
 
-      if (tunjukNotifikasi) {
-        paparToast(`Dashboard ditukar ke Tingkatan ${t}. Data RPT & RPH diselaraskan!`);
+      papar();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function salinKeputusan() {
+      if (!teksRingkasanTerakhir) return;
+      const ta = document.createElement('textarea');
+      ta.value = teksRingkasanTerakhir;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      alert('Ringkasan markah berjaya disalin! Tampal di WhatsApp / Telegram guru.');
+    }
+
+    function resetSemua() {
+      jawapan = {};
+      sudahSemak = false;
+      document.getElementById('kad-skor').style.display = 'none';
+      papar();
+    }
+
+    papar();
+  <\/script>
+</body>
+</html>`;
+
+        const blob = new Blob([htmlKuizMurid], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const pautan = document.createElement('a');
+        const namaFail = `Kuiz_Interaktif_Murid_BA_T${t}.html`;
+        pautan.href = url;
+        pautan.download = namaFail;
+        document.body.appendChild(pautan);
+        pautan.click();
+        document.body.removeChild(pautan);
+        URL.revokeObjectURL(url);
+
+        paparToast(`Fail kuiz digital "${namaFail}" sedia dihantar kepada pelajar melalui WhatsApp / Telegram / Google Classroom!`);
+      } catch (err) {
+        console.error('Ralat eksport HTML interaktif murid:', err);
+        paparToast('Gagal menjana fail kuiz digital murid.');
       }
     }
 
@@ -5341,9 +5638,12 @@
     const RPH_SUBTAJUK_ASAL = 'BAHASA ARAB KOMUNIKASI TINGKATAN 1 • KURIKULUM PERSEKOLAHAN 2027 (KP2027)';
     let tetapanSekolah = {
       namaDashboard: NAMA_DASHBOARD_ASAL,
+      namaGuru: '',
+      gambarGuruDataUrl: '',
       namaBm: '',
       namaArab: '',
       logoDataUrl: '',
+      logoKpmDataUrl: '',
       rphTajukArab: RPH_HEADER_ARAB_ASAL,
       rphTajukBm: RPH_HEADER_BM_ASAL,
       rphSubtajuk: RPH_SUBTAJUK_ASAL,
@@ -5351,6 +5651,8 @@
       gdriveFolderId: ''
     };
     let logoSementara = '';
+    let logoKpmSementara = '';
+    let gambarGuruSementara = '';
 
     function muatTetapanSekolah() {
       try {
@@ -5359,9 +5661,12 @@
           const data = JSON.parse(simpanan);
           tetapanSekolah = {
             namaDashboard: data.namaDashboard || NAMA_DASHBOARD_ASAL,
+            namaGuru: data.namaGuru || '',
+            gambarGuruDataUrl: data.gambarGuruDataUrl || '',
             namaBm: data.namaBm || '',
             namaArab: data.namaArab || '',
             logoDataUrl: data.logoDataUrl || '',
+            logoKpmDataUrl: data.logoKpmDataUrl || '',
             rphTajukArab: data.rphTajukArab !== undefined ? data.rphTajukArab : RPH_HEADER_ARAB_ASAL,
             rphTajukBm: data.rphTajukBm !== undefined ? data.rphTajukBm : RPH_HEADER_BM_ASAL,
             rphSubtajuk: data.rphSubtajuk !== undefined ? data.rphSubtajuk : RPH_SUBTAJUK_ASAL,
@@ -5376,53 +5681,68 @@
     }
 
     function paparTetapanSekolah() {
-      const bekasLogoHeader = document.getElementById('header-logo-wrap');
-      const teksTajukDashboard = document.getElementById('header-nama-dashboard');
-      const teksSekolahHeader = document.getElementById('header-nama-sekolah');
-
       const namaDash = tetapanSekolah.namaDashboard || NAMA_DASHBOARD_ASAL;
-      if (teksTajukDashboard) teksTajukDashboard.textContent = namaDash;
-      document.title = `${namaDash} (Tingkatan ${tingkatanAktif} • 43 Minggu)`;
+      const elNamaDash = document.getElementById('header-nama-dashboard');
+      if (elNamaDash) elNamaDash.textContent = namaDash;
 
       const badgeT = document.getElementById('badge-tingkatan-header');
       if (badgeT) {
-        if (tingkatanAktif === 1) {
-          badgeT.textContent = 'Tingkatan 1 • KP2027';
-        } else if (tingkatanAktif === 2 || tingkatanAktif === 3) {
-          badgeT.textContent = `Tingkatan ${tingkatanAktif} • DSKP KSSM`;
-        } else {
-          badgeT.textContent = `Tingkatan ${tingkatanAktif} • 43 Minggu`;
-        }
+        badgeT.textContent = tingkatanAktif === 1
+          ? 'Tingkatan 1 • KP2027'
+          : (tingkatanAktif <= 3 ? `Tingkatan ${tingkatanAktif} • KSSM` : `Tingkatan ${tingkatanAktif}`);
       }
 
-      if (teksSekolahHeader) {
-        if (tetapanSekolah.namaBm && tetapanSekolah.namaArab) {
-          teksSekolahHeader.textContent = `${tetapanSekolah.namaBm} • ${tetapanSekolah.namaArab}`;
-        } else if (tetapanSekolah.namaBm) {
-          teksSekolahHeader.textContent = tetapanSekolah.namaBm;
-        } else if (tetapanSekolah.namaArab) {
-          teksSekolahHeader.textContent = tetapanSekolah.namaArab;
-        } else {
-          teksSekolahHeader.textContent = 'Pangkalan Data RPT Rasmi & Penjana RPH Automatik';
-        }
+      const elSekolahHeader = document.getElementById('header-nama-sekolah');
+      const teksSekolahHeader = (tetapanSekolah.namaBm && tetapanSekolah.namaArab)
+        ? `${tetapanSekolah.namaBm} (${tetapanSekolah.namaArab})`
+        : (tetapanSekolah.namaBm || tetapanSekolah.namaArab || '');
+      if (elSekolahHeader) {
+        elSekolahHeader.textContent = teksSekolahHeader;
+        elSekolahHeader.classList.toggle('hidden', !teksSekolahHeader);
       }
 
-      if (bekasLogoHeader) {
-        if (tetapanSekolah.logoDataUrl) {
-          bekasLogoHeader.innerHTML = `<img src="${tetapanSekolah.logoDataUrl}" alt="Logo Sekolah" class="w-full h-full object-contain p-1 bg-white">`;
+      const elNamaGuru = document.getElementById('header-nama-guru');
+      const elGuruAvatar = document.getElementById('header-guru-avatar');
+
+      if (elGuruAvatar) {
+        if (tetapanSekolah.gambarGuruDataUrl) {
+          elGuruAvatar.innerHTML = `<img src="${tetapanSekolah.gambarGuruDataUrl}" alt="Gambar Guru" class="w-full h-full object-cover bg-white">`;
         } else {
-          bekasLogoHeader.innerHTML = `<span class="rtl-arabic text-2xl font-bold leading-none">ض</span>`;
+          elGuruAvatar.innerHTML = `
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-amber-950" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+          `;
         }
+      }
+      if (elNamaGuru) {
+        elNamaGuru.textContent = tetapanSekolah.namaGuru || '';
+        elNamaGuru.classList.toggle('hidden', !tetapanSekolah.namaGuru);
       }
 
       const wrapSekolahRph = document.getElementById('rph-header-sekolah');
+      const wrapLogosRph = document.getElementById('rph-header-logos');
+      const imgLogoKpmRph = document.getElementById('out-rph-logo-kpm');
       const imgLogoRph = document.getElementById('out-rph-logo');
       const elSekolahBm = document.getElementById('out-rph-sekolah-bm');
       const elSekolahArab = document.getElementById('out-rph-sekolah-arab');
 
-      const adaInfoSekolah = Boolean(tetapanSekolah.namaBm || tetapanSekolah.namaArab || tetapanSekolah.logoDataUrl);
+      const adaLogoManaMana = Boolean(tetapanSekolah.logoDataUrl || tetapanSekolah.logoKpmDataUrl);
+      const adaInfoSekolah = Boolean(tetapanSekolah.namaBm || tetapanSekolah.namaArab || adaLogoManaMana);
       if (wrapSekolahRph) {
         wrapSekolahRph.classList.toggle('hidden', !adaInfoSekolah);
+      }
+      if (wrapLogosRph) {
+        wrapLogosRph.classList.toggle('hidden', !adaLogoManaMana);
+      }
+      if (imgLogoKpmRph) {
+        if (tetapanSekolah.logoKpmDataUrl) {
+          imgLogoKpmRph.src = tetapanSekolah.logoKpmDataUrl;
+          imgLogoKpmRph.classList.remove('hidden');
+        } else {
+          imgLogoKpmRph.src = '';
+          imgLogoKpmRph.classList.add('hidden');
+        }
       }
       if (imgLogoRph) {
         if (tetapanSekolah.logoDataUrl) {
@@ -5442,42 +5762,53 @@
         elSekolahArab.classList.toggle('hidden', !tetapanSekolah.namaArab);
       }
 
-      const elRphArab = document.getElementById('out-rph-tajuk-arab');
-      const elRphBm = document.getElementById('out-rph-tajuk-bm');
-      const elRphSub = document.getElementById('out-rph-subtajuk');
+      const elTajukArab = document.getElementById('out-rph-tajuk-arab');
+      if (elTajukArab) {
+        const tajukArab = tetapanSekolah.rphTajukArab !== undefined ? tetapanSekolah.rphTajukArab : RPH_HEADER_ARAB_ASAL;
+        elTajukArab.textContent = tajukArab;
+        elTajukArab.classList.toggle('hidden', !tajukArab);
+      }
+      const elTajukBm = document.getElementById('out-rph-tajuk-bm');
+      if (elTajukBm) {
+        const tajukBm = tetapanSekolah.rphTajukBm !== undefined ? tetapanSekolah.rphTajukBm : RPH_HEADER_BM_ASAL;
+        elTajukBm.textContent = tajukBm;
+        elTajukBm.classList.toggle('hidden', !tajukBm);
+      }
+      const elSubtajuk = document.getElementById('out-rph-subtajuk');
+      if (elSubtajuk) {
+        const subtajukSimpanan = tetapanSekolah.rphSubtajuk !== undefined ? tetapanSekolah.rphSubtajuk : RPH_SUBTAJUK_ASAL;
+        let subtajukPaparan = subtajukSimpanan;
 
-      if (elRphArab) {
-        const tajukArabAktif = tetapanSekolah.rphTajukArab || '';
-        elRphArab.textContent = tajukArabAktif;
-        elRphArab.classList.toggle('hidden', !tajukArabAktif);
-      }
-      if (elRphBm) {
-        const tajukBmAktif = tetapanSekolah.rphTajukBm || '';
-        elRphBm.textContent = tajukBmAktif;
-        elRphBm.classList.toggle('hidden', !tajukBmAktif);
-      }
-      if (elRphSub) {
-        let subtajukAktif = tetapanSekolah.rphSubtajuk || '';
-        if (subtajukAktif === RPH_SUBTAJUK_ASAL) {
-          if (tingkatanAktif === 2 || tingkatanAktif === 3) {
-            subtajukAktif = `BAHASA ARAB TINGKATAN ${tingkatanAktif} • KURIKULUM STANDARD SEKOLAH MENENGAH (KSSM)`;
-          } else if (tingkatanAktif > 3) {
-            subtajukAktif = `BAHASA ARAB TINGKATAN ${tingkatanAktif} • 43 MINGGU`;
+        // Jika masih menggunakan format lalai atau mengandungi "TINGKATAN X", selaraskan dengan tingkatan aktif
+        if (!subtajukSimpanan || subtajukSimpanan === RPH_SUBTAJUK_ASAL || /TINGKATAN\s+[1-5]/i.test(subtajukSimpanan)) {
+          if (tingkatanAktif === 1) {
+            subtajukPaparan = 'BAHASA ARAB KOMUNIKASI TINGKATAN 1 • KURIKULUM PERSEKOLAHAN 2027 (KP2027)';
+          } else if (tingkatanAktif === 2 || tingkatanAktif === 3) {
+            subtajukPaparan = `BAHASA ARAB KOMUNIKASI TINGKATAN ${tingkatanAktif} • KURIKULUM STANDARD SEKOLAH MENENGAH (KSSM)`;
+          } else {
+            subtajukPaparan = `BAHASA ARAB TINGKATAN ${tingkatanAktif} • KURIKULUM STANDARD SEKOLAH MENENGAH (KSSM)`;
           }
-        } else if (subtajukAktif) {
-          subtajukAktif = subtajukAktif.replace(/TINGKATAN\s+\d/gi, `TINGKATAN ${tingkatanAktif}`);
         }
-        elRphSub.textContent = subtajukAktif;
-        elRphSub.classList.toggle('hidden', !subtajukAktif);
+
+        elSubtajuk.textContent = subtajukPaparan;
+        elSubtajuk.classList.toggle('hidden', !subtajukPaparan);
       }
     }
 
     function bukaModalTetapan() {
       logoSementara = tetapanSekolah.logoDataUrl || '';
+      logoKpmSementara = tetapanSekolah.logoKpmDataUrl || '';
+      gambarGuruSementara = tetapanSekolah.gambarGuruDataUrl || '';
       document.getElementById('in-tetapan-nama-dashboard').value = tetapanSekolah.namaDashboard || NAMA_DASHBOARD_ASAL;
+      const inNamaGuru = document.getElementById('in-tetapan-nama-guru');
+      if (inNamaGuru) inNamaGuru.value = tetapanSekolah.namaGuru || '';
+      const inGambarGuru = document.getElementById('in-tetapan-gambar-guru');
+      if (inGambarGuru) inGambarGuru.value = '';
       document.getElementById('in-tetapan-sekolah-bm').value = tetapanSekolah.namaBm || '';
       document.getElementById('in-tetapan-sekolah-arab').value = tetapanSekolah.namaArab || '';
       document.getElementById('in-tetapan-logo').value = '';
+      const inLogoKpm = document.getElementById('in-tetapan-logo-kpm');
+      if (inLogoKpm) inLogoKpm.value = '';
       document.getElementById('in-tetapan-rph-arab').value = tetapanSekolah.rphTajukArab !== undefined ? tetapanSekolah.rphTajukArab : RPH_HEADER_ARAB_ASAL;
       document.getElementById('in-tetapan-rph-bm').value = tetapanSekolah.rphTajukBm !== undefined ? tetapanSekolah.rphTajukBm : RPH_HEADER_BM_ASAL;
       document.getElementById('in-tetapan-rph-subtajuk').value = tetapanSekolah.rphSubtajuk !== undefined ? tetapanSekolah.rphSubtajuk : RPH_SUBTAJUK_ASAL;
@@ -5495,23 +5826,49 @@
       modal.classList.add('hidden');
       modal.classList.remove('flex');
       logoSementara = '';
+      logoKpmSementara = '';
+      gambarGuruSementara = '';
     }
 
     function kemaskiniPratontonLogoModal() {
       const bekas = document.getElementById('pratonton-logo-modal');
       const btnBuang = document.getElementById('btn-buang-logo');
-      if (!bekas) return;
+      if (bekas) {
+        if (logoSementara) {
+          bekas.innerHTML = `<img src="${logoSementara}" alt="Pratonton Logo Sekolah" class="w-full h-full object-contain p-1">`;
+          if (btnBuang) btnBuang.classList.remove('hidden');
+        } else {
+          bekas.innerHTML = `<span class="rtl-arabic text-3xl font-bold text-teal-700">ض</span>`;
+          if (btnBuang) btnBuang.classList.add('hidden');
+        }
+      }
 
-      if (logoSementara) {
-        bekas.innerHTML = `<img src="${logoSementara}" alt="Pratonton Logo" class="w-full h-full object-contain p-1">`;
-        if (btnBuang) btnBuang.classList.remove('hidden');
-      } else {
-        bekas.innerHTML = `<span class="rtl-arabic text-3xl font-bold text-teal-700">ض</span>`;
-        if (btnBuang) btnBuang.classList.add('hidden');
+      const bekasKpm = document.getElementById('pratonton-logo-kpm-modal');
+      const btnBuangKpm = document.getElementById('btn-buang-logo-kpm');
+      if (bekasKpm) {
+        if (logoKpmSementara) {
+          bekasKpm.innerHTML = `<img src="${logoKpmSementara}" alt="Pratonton Logo KPM" class="w-full h-full object-contain p-1">`;
+          if (btnBuangKpm) btnBuangKpm.classList.remove('hidden');
+        } else {
+          bekasKpm.innerHTML = `<span class="text-xs font-extrabold text-slate-400">LOGO KPM</span>`;
+          if (btnBuangKpm) btnBuangKpm.classList.add('hidden');
+        }
+      }
+
+      const bekasGuru = document.getElementById('pratonton-gambar-guru-modal');
+      const btnBuangGuru = document.getElementById('btn-buang-gambar-guru');
+      if (bekasGuru) {
+        if (gambarGuruSementara) {
+          bekasGuru.innerHTML = `<img src="${gambarGuruSementara}" alt="Pratonton Gambar Guru" class="w-full h-full object-cover">`;
+          if (btnBuangGuru) btnBuangGuru.classList.remove('hidden');
+        } else {
+          bekasGuru.innerHTML = `<span class="text-xs font-extrabold text-indigo-700">GURU</span>`;
+          if (btnBuangGuru) btnBuangGuru.classList.add('hidden');
+        }
       }
     }
 
-    function prosesMuatNaikLogo(inputFail) {
+    function prosesMuatNaikLogo(inputFail, jenis = 'sekolah') {
       const fail = inputFail?.files?.[0];
       if (!fail) return;
 
@@ -5544,9 +5901,17 @@
           ctx.drawImage(img, 0, 0, kanvas.width, kanvas.height);
 
           const formatKeluaran = fail.type === 'image/png' ? 'image/png' : 'image/jpeg';
-          logoSementara = kanvas.toDataURL(formatKeluaran, 0.85);
+          const dataUrlHasil = kanvas.toDataURL(formatKeluaran, 0.85);
+          if (jenis === 'kpm') {
+            logoKpmSementara = dataUrlHasil;
+          } else if (jenis === 'guru') {
+            gambarGuruSementara = dataUrlHasil;
+          } else {
+            logoSementara = dataUrlHasil;
+          }
           kemaskiniPratontonLogoModal();
-          paparToast('Logo berjaya dimuat naik. Klik "Simpan Tetapan" untuk mengesahkan.');
+          const labelJenis = jenis === 'kpm' ? 'Logo KPM' : (jenis === 'guru' ? 'Gambar Guru' : 'Logo Sekolah');
+          paparToast(`${labelJenis} berjaya dimuat naik. Klik "Simpan Tetapan" untuk mengesahkan.`);
         };
         img.onerror = function() {
           paparToast('Gagal membaca fail gambar tersebut.');
@@ -5556,12 +5921,23 @@
       reader.readAsDataURL(fail);
     }
 
-    function buangLogoSekolah() {
-      logoSementara = '';
-      const inputFail = document.getElementById('in-tetapan-logo');
-      if (inputFail) inputFail.value = '';
+    function buangLogoSekolah(jenis = 'sekolah') {
+      if (jenis === 'kpm') {
+        logoKpmSementara = '';
+        const inputFailKpm = document.getElementById('in-tetapan-logo-kpm');
+        if (inputFailKpm) inputFailKpm.value = '';
+      } else if (jenis === 'guru') {
+        gambarGuruSementara = '';
+        const inputFailGuru = document.getElementById('in-tetapan-gambar-guru');
+        if (inputFailGuru) inputFailGuru.value = '';
+      } else {
+        logoSementara = '';
+        const inputFail = document.getElementById('in-tetapan-logo');
+        if (inputFail) inputFail.value = '';
+      }
       kemaskiniPratontonLogoModal();
-      paparToast('Logo ditandakan untuk dibuang. Klik "Simpan Tetapan" untuk mengesahkan.');
+      const labelJenis = jenis === 'kpm' ? 'Logo KPM' : (jenis === 'guru' ? 'Gambar Guru' : 'Logo Sekolah');
+      paparToast(`${labelJenis} ditandakan untuk dibuang. Klik "Simpan Tetapan" untuk mengesahkan.`);
     }
 
     function simpanTetapanSekolah(event) {
@@ -5569,9 +5945,12 @@
       const namaDashInput = document.getElementById('in-tetapan-nama-dashboard').value.trim();
       tetapanSekolah = {
         namaDashboard: namaDashInput || NAMA_DASHBOARD_ASAL,
+        namaGuru: (document.getElementById('in-tetapan-nama-guru')?.value || '').trim(),
+        gambarGuruDataUrl: gambarGuruSementara,
         namaBm: document.getElementById('in-tetapan-sekolah-bm').value.trim(),
         namaArab: document.getElementById('in-tetapan-sekolah-arab').value.trim(),
         logoDataUrl: logoSementara,
+        logoKpmDataUrl: logoKpmSementara,
         rphTajukArab: document.getElementById('in-tetapan-rph-arab').value.trim(),
         rphTajukBm: document.getElementById('in-tetapan-rph-bm').value.trim(),
         rphSubtajuk: document.getElementById('in-tetapan-rph-subtajuk').value.trim(),
