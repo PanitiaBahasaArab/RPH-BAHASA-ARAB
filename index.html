@@ -4657,7 +4657,47 @@
     let teksRingkasanTerakhir = '';
 
     function normalisasi(t) {
-// ... existing code ... -->
+      return String(t || '').replace(/[\u064B-\u065F\u0670]/g, '').replace(/[؟!.,،؛:]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+    }
+
+    function pilihJawapan(id, val) {
+      jawapan[id] = val;
+      papar();
+    }
+
+    function papar() {
+      const bekas = document.getElementById('senarai-soalan');
+      if (!bekas) return;
+      const huruf = ['A', 'B', 'C', 'D'];
+      bekas.innerHTML = SOALAN.map(s => {
+        const jwp = jawapan[s.id] || '';
+        const betul = normalisasi(jwp) === normalisasi(s.jawapanBetul);
+        const kelasKad = !sudahSemak ? '' : (betul ? 'betul' : 'salah');
+        let inputHTML = '';
+        if (s.jenis === 'objektif') {
+          inputHTML = '<div class="grid-pilihan">' + (s.pilihan || []).map((p, i) => {
+            let cls = 'btn-pilihan' + (jwp === p ? ' aktif' : '');
+            if (sudahSemak) {
+              if (p === s.jawapanBetul) cls = 'btn-pilihan betul-pil';
+              else if (jwp === p && !betul) cls = 'btn-pilihan salah-pil';
+            }
+            const selamatPil = String(p).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+            return '<button type="button" class="' + cls + '" onclick="pilihJawapan(\\'' + s.id + '\\', \\'' + selamatPil + '\\')"><span class="huruf">' + (huruf[i] || (i + 1)) + '</span><span>' + p + '</span></button>';
+          }).join('') + '</div>';
+        } else if (s.jenis === 'padanan') {
+          inputHTML = '<select class="input-padan" onchange="pilihJawapan(\\'' + s.id + '\\', this.value)"><option value="">-- Pilih maksud yang sesuai --</option>' +
+            (s.pilihan || []).map(p => '<option value="' + String(p).replace(/"/g, '&quot;') + '" ' + (jwp === p ? 'selected' : '') + '>' + p + '</option>').join('') +
+            '</select>';
+        } else {
+          inputHTML = '<input type="text" class="input-susun" value="' + String(jwp).replace(/"/g, '&quot;') + '" oninput="jawapan[\\'' + s.id + '\\']=this.value" placeholder="اكتب الإجابة الصحيحة هنا...">';
+        }
+        const ulasan = sudahSemak
+          ? '<div class="maklum-balas" style="color:' + (betul ? '#047857' : '#be123c') + '">' + (betul ? '✓ Jawapan Tepat!' : '✕ Jawapan sebenar: ' + s.labelJawapan) + '</div>'
+          : '';
+        return '<div class="kad-soalan ' + kelasKad + '"><div class="baris-atas"><span class="lencana">Soalan ' + s.no + '</span><p class="rtl soalan-arab">' + s.soalanArab + '</p></div><p class="soalan-bm">' + s.soalanBm + '</p>' + inputHTML + ulasan + '</div>';
+      }).join('');
+    }
+
     function semakSemua() {
       const namaMurid = (document.getElementById('nama-murid').value || '').trim() || 'Murid Tanpa Nama';
       const kelasMurid = (document.getElementById('kelas-murid').value || '').trim() || '-';
