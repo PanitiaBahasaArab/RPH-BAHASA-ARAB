@@ -3405,22 +3405,22 @@
         // 1. Pengepala Rasmi RPH (seiras kotak header di dashboard)
         const headerBox = klonKertas.firstElementChild;
         if (headerBox) {
-          headerBox.style.cssText = 'background-color:#f0fdfa; border:1px solid #64748b; border-bottom:2px solid #0f766e; padding:10px 14px; text-align:center; margin-bottom:6px;';
+          headerBox.style.cssText = 'background-color:#f0fdfa; border:1px solid #64748b; border-bottom:2px solid #0f766e; padding:8px 12px; text-align:center; margin-bottom:4px;';
           const tajukArab = headerBox.querySelector('#out-rph-tajuk-arab');
-          if (tajukArab) tajukArab.style.cssText = 'font-family:"Traditional Arabic",serif; font-size:18pt; font-weight:bold; color:#115e59; margin:0 0 2px 0; text-align:center; direction:rtl;';
+          if (tajukArab) tajukArab.style.cssText = 'font-family:"Amiri",serif; font-size:15pt; font-weight:bold; color:#115e59; margin:0 0 2px 0; text-align:center; direction:rtl;';
           const tajukBm = headerBox.querySelector('#out-rph-tajuk-bm');
-          if (tajukBm) tajukBm.style.cssText = 'font-size:10.5pt; font-weight:bold; color:#0f172a; margin:2px 0; text-transform:uppercase; letter-spacing:0.5px; text-align:center;';
+          if (tajukBm) tajukBm.style.cssText = 'font-family:"Plus Jakarta Sans",Arial,sans-serif; font-size:9.5pt; font-weight:bold; color:#0f172a; margin:1px 0; text-transform:uppercase; letter-spacing:0.4px; text-align:center;';
           const subtajuk = headerBox.querySelector('#out-rph-subtajuk');
-          if (subtajuk) subtajuk.style.cssText = 'font-size:8.5pt; font-weight:bold; color:#3730a3; margin:2px 0 0 0; text-transform:uppercase; text-align:center;';
+          if (subtajuk) subtajuk.style.cssText = 'font-family:"Plus Jakarta Sans",Arial,sans-serif; font-size:8pt; font-weight:bold; color:#3730a3; margin:1px 0 0 0; text-transform:uppercase; text-align:center;';
           const sekBm = headerBox.querySelector('#out-rph-sekolah-bm');
-          if (sekBm) sekBm.style.cssText = 'font-size:10pt; font-weight:bold; color:#0f172a; margin:2px 0; text-align:center;';
+          if (sekBm) sekBm.style.cssText = 'font-family:"Plus Jakarta Sans",Arial,sans-serif; font-size:9.5pt; font-weight:bold; color:#0f172a; margin:1px 0; text-align:center;';
           const sekArab = headerBox.querySelector('#out-rph-sekolah-arab');
-          if (sekArab) sekArab.style.cssText = 'font-family:"Traditional Arabic",serif; font-size:14pt; font-weight:bold; color:#115e59; margin:0 0 4px 0; text-align:center; direction:rtl;';
+          if (sekArab) sekArab.style.cssText = 'font-family:"Amiri",serif; font-size:11.5pt; font-weight:bold; color:#115e59; margin:0 0 3px 0; text-align:center; direction:rtl;';
           const logosWrap = headerBox.querySelector('#rph-header-logos');
           if (logosWrap) {
-            logosWrap.style.cssText = 'text-align:center; margin-bottom:4px;';
+            logosWrap.style.cssText = 'text-align:center; margin-bottom:3px;';
             logosWrap.querySelectorAll('img').forEach(img => {
-              img.style.cssText = 'height:40px; width:auto; display:inline-block; margin:0 6px; vertical-align:middle;';
+              img.style.cssText = 'height:36px; width:auto; display:inline-block; margin:0 6px; vertical-align:middle;';
             });
           }
         }
@@ -3462,12 +3462,12 @@
               const td = document.createElement('td');
               const ialahMinggu = idx === kotakMeta.length - 1;
               td.setAttribute('dir', 'rtl');
-              td.style.cssText = `border:1px solid #64748b; padding:6px 8px; text-align:right; vertical-align:middle; font-size:9.5pt; background-color:${ialahMinggu ? '#f1f5f9' : '#f8fafc'}; color:#0f172a;`;
+              td.style.cssText = `border:1px solid #64748b; padding:5px 7px; text-align:right; vertical-align:middle; font-family:"Plus Jakarta Sans",Arial,sans-serif; font-size:9pt; background-color:${ialahMinggu ? '#f1f5f9' : '#f8fafc'}; color:#0f172a;`;
               const spans = kotak.querySelectorAll('span');
               if (spans.length >= 2) {
                 const lbl = spans[0].textContent.trim();
                 const val = spans[1].textContent.trim();
-                td.innerHTML = `<span style="font-family:'Traditional Arabic',serif; font-weight:bold; font-size:13pt; color:#1e293b;">${lbl}</span> <span style="font-weight:${ialahMinggu ? 'bold' : '600'}; color:${ialahMinggu ? '#312e81' : '#0f172a'};">${val}</span>`;
+                td.innerHTML = `<span style="font-family:'Amiri',serif; font-weight:bold; font-size:11pt; color:#1e293b;">${lbl}</span> <span style="font-family:'Plus Jakarta Sans',Arial,sans-serif; font-weight:${ialahMinggu ? 'bold' : '600'}; color:${ialahMinggu ? '#312e81' : '#0f172a'};">${val}</span>`;
               } else {
                 td.innerHTML = kotak.innerHTML;
               }
@@ -3488,24 +3488,22 @@
               tdBaru.setAttribute('colspan', '3');
               tdBaru.setAttribute('dir', 'rtl');
               tdBaru.innerHTML = tdAsal.innerHTML;
-              tdBaru.style.cssText = "background-color:#ffffff; border:1px solid #64748b; padding:7px 10px; text-align:right; vertical-align:top; color:#0f172a; font-family:'Traditional Arabic',serif; font-size:14pt; line-height:1.55; direction:rtl;";
-              tdBaru.querySelectorAll('p, div, span').forEach(el => {
-                if (el.classList.contains('rtl-arabic') || /[\u0600-\u06FF]/.test(el.textContent || '')) {
-                  el.setAttribute('dir', 'rtl');
-                  el.style.fontFamily = "'Traditional Arabic', serif";
-                  el.style.direction = 'rtl';
-                  el.style.textAlign = 'right';
-                  el.style.lineHeight = '1.55';
-                  if (!el.style.fontSize) el.style.fontSize = '14pt';
-                } else {
-                  el.style.fontFamily = "'Plus Jakarta Sans', Arial, sans-serif";
-                  el.style.fontSize = '9.5pt';
-                }
+              tdBaru.style.cssText = 'background-color:#ffffff; border:1px solid #64748b; padding:5px 9px; text-align:right; vertical-align:top; color:#0f172a; font-family:"Plus Jakarta Sans",Arial,sans-serif; font-size:9.5pt; line-height:1.45;';
+              tdBaru.querySelectorAll('.rtl-arabic').forEach(elAr => {
+                elAr.setAttribute('dir', 'rtl');
+                elAr.style.fontFamily = "'Amiri', serif";
+                elAr.style.fontSize = '12pt';
+                elAr.style.lineHeight = '1.55';
+                elAr.style.textAlign = 'right';
+                elAr.style.direction = 'rtl';
               });
+              if (tdAsal.classList.contains('rtl-arabic')) {
+                tdBaru.style.fontFamily = "'Amiri', serif";
+                tdBaru.style.fontSize = '12pt';
+                tdBaru.style.lineHeight = '1.55';
+              }
               tdBaru.querySelectorAll('.border-dashed').forEach(divGaris => {
-                divGaris.style.marginTop = '5px';
-                divGaris.style.paddingTop = '5px';
-                divGaris.style.borderTop = '1px dashed #94a3b8';
+                divGaris.style.cssText = 'margin-top:4px; padding-top:4px; border-top:1px dashed #94a3b8;';
               });
               trBaru.appendChild(tdBaru);
             }
@@ -3514,18 +3512,14 @@
               const thBaru = document.createElement('th');
               thBaru.setAttribute('dir', 'rtl');
               thBaru.innerHTML = thAsal.innerHTML;
-              thBaru.style.cssText = "background-color:#f1f5f9; border:1px solid #64748b; padding:7px 10px; font-weight:bold; text-align:right; vertical-align:top; color:#1e293b; font-family:'Traditional Arabic',serif; font-size:13.5pt; line-height:1.45; direction:rtl;";
-              thBaru.querySelectorAll('.rtl-arabic').forEach(el => {
-                el.style.fontFamily = "'Traditional Arabic', serif";
-                el.style.fontSize = '14pt';
-                el.style.fontWeight = 'bold';
-                el.style.display = 'block';
-              });
-              thBaru.querySelectorAll('span:not(.rtl-arabic)').forEach(el => {
-                el.style.fontFamily = "'Plus Jakarta Sans', Arial, sans-serif";
-                el.style.fontSize = '8.5pt';
-                el.style.fontWeight = 'normal';
-                el.style.color = '#475569';
+              thBaru.style.cssText = 'background-color:#f1f5f9; border:1px solid #64748b; padding:5px 8px; font-weight:bold; text-align:right; vertical-align:top; color:#1e293b; font-family:"Plus Jakarta Sans",Arial,sans-serif; font-size:9pt; line-height:1.4;';
+              thBaru.querySelectorAll('.rtl-arabic').forEach(elAr => {
+                elAr.setAttribute('dir', 'rtl');
+                elAr.style.fontFamily = "'Amiri', serif";
+                elAr.style.fontSize = '11.5pt';
+                elAr.style.lineHeight = '1.45';
+                elAr.style.textAlign = 'right';
+                elAr.style.direction = 'rtl';
               });
               trBaru.appendChild(thBaru);
             }
@@ -3538,16 +3532,16 @@
         }
 
         const htmlDokumenRPH = `<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar">
 <head>
   <meta charset="UTF-8">
   <style>
-    @page { size: A4 portrait; margin: 9mm; }
-    body { font-family: 'Traditional Arabic', serif; font-size: 13.5pt; color: #0f172a; margin: 0; padding: 0; }
+    @page { size: A4 portrait; margin: 8mm; }
+    body { font-family: 'Plus Jakarta Sans', Arial, sans-serif; font-size: 9.5pt; color: #0f172a; margin: 0; padding: 0; }
     p { margin: 1px 0; }
-    .rtl-arabic { font-family: 'Traditional Arabic', serif !important; direction: rtl; text-align: right; font-size: 14pt; line-height: 1.55; }
+    .rtl-arabic { font-family: 'Amiri', serif; direction: rtl; text-align: right; font-size: 12pt; line-height: 1.55; }
     table { width: 100%; border-collapse: collapse; }
-    th, td { border: 1px solid #64748b; padding: 7px 10px; vertical-align: top; }
+    th, td { border: 1px solid #64748b; padding: 5px 8px; vertical-align: top; }
   </style>
 </head>
 <body>
