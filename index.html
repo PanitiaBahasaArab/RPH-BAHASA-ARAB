@@ -3405,7 +3405,7 @@
         // 1. Pengepala Rasmi RPH (seiras kotak header di dashboard)
         const headerBox = klonKertas.firstElementChild;
         if (headerBox) {
-          headerBox.style.cssText = 'background-color:#f0fdfa; border:1px solid #64748b; border-bottom:2px solid #0f766e; padding:12px 14px; text-align:center; margin-bottom:8px;';
+          headerBox.style.cssText = 'background-color:#f0fdfa; border:1px solid #64748b; border-bottom:2px solid #0f766e; padding:10px 14px; text-align:center; margin-bottom:6px;';
           const tajukArab = headerBox.querySelector('#out-rph-tajuk-arab');
           if (tajukArab) tajukArab.style.cssText = 'font-family:"Amiri","Traditional Arabic",serif; font-size:16pt; font-weight:bold; color:#115e59; margin:0 0 2px 0; text-align:center; direction:rtl;';
           const tajukBm = headerBox.querySelector('#out-rph-tajuk-bm');
@@ -3420,45 +3420,12 @@
           if (logosWrap) {
             logosWrap.style.cssText = 'text-align:center; margin-bottom:4px;';
             logosWrap.querySelectorAll('img').forEach(img => {
-              img.style.cssText = 'height:42px; width:auto; display:inline-block; margin:0 6px; vertical-align:middle;';
+              img.style.cssText = 'height:40px; width:auto; display:inline-block; margin:0 6px; vertical-align:middle;';
             });
           }
         }
 
-        // 2. Baris Maklumat Minggu, Tarikh, Masa & Kelas (Susunan RTL Kanan-ke-Kiri: Minggu | Tarikh | Masa | Kelas)
-        const barisFlexMeta = klonKertas.querySelector('div[dir="rtl"]');
-        if (barisFlexMeta) {
-          const kotakMeta = Array.from(barisFlexMeta.children);
-          const jadualMeta = document.createElement('table');
-          jadualMeta.setAttribute('dir', 'rtl');
-          jadualMeta.style.cssText = 'width:100%; table-layout:fixed; border-collapse:collapse; margin-top:0; margin-bottom:0; direction:rtl; border:1px solid #64748b; border-bottom:none;';
-          const tr = document.createElement('tr');
-          const lebarLajur = ['27%', '24%', '26%', '23%'];
-
-          // Susun dalam jadual LTR dari kiri ke kanan [Kelas | Masa | Tarikh | Minggu] supaya Google Docs memaparkannya tepat kanan-ke-kiri seperti dashboard
-          const susunanKiriKeKanan = kotakMeta.slice().reverse();
-          const lebarKiriKeKanan = lebarLajur.slice().reverse();
-
-          susunanKiriKeKanan.forEach((kotak, idx) => {
-            const td = document.createElement('td');
-            const ialahMinggu = idx === susunanKiriKeKanan.length - 1;
-            td.setAttribute('dir', 'rtl');
-            td.style.cssText = `border:1px solid #64748b; border-bottom:none; padding:6px 8px; text-align:right; vertical-align:middle; font-size:9.5pt; width:${lebarKiriKeKanan[idx]}; background-color:${ialahMinggu ? '#f1f5f9' : '#f8fafc'}; color:#0f172a;`;
-            const spans = kotak.querySelectorAll('span');
-            if (spans.length >= 2) {
-              const lbl = spans[0].textContent.trim();
-              const val = spans[1].textContent.trim();
-              td.innerHTML = `<span style="font-family:'Amiri','Traditional Arabic',serif; font-weight:bold; font-size:11pt; color:#1e293b;">${lbl}</span> <span style="font-weight:${ialahMinggu ? 'bold' : '600'}; color:${ialahMinggu ? '#312e81' : '#0f172a'};">${val}</span>`;
-            } else {
-              td.innerHTML = kotak.innerHTML;
-            }
-            tr.appendChild(td);
-          });
-          jadualMeta.appendChild(tr);
-          barisFlexMeta.replaceWith(jadualMeta);
-        }
-
-        // 3. Bersihkan pembungkus span LTR di tengah ayat Arab refleksi supaya enjin Google Docs mengekalkan susunan RTL 100% tepat
+        // 2. Bersihkan pembungkus span LTR di tengah ayat Arab refleksi supaya enjin Google Docs mengekalkan susunan RTL 100% tepat
         const klonRefleksi = klonKertas.querySelector('#out-refleksi');
         if (klonRefleksi) {
           const teksBersih = klonRefleksi.innerHTML
@@ -3468,25 +3435,79 @@
           klonRefleksi.setAttribute('dir', 'rtl');
         }
 
-        // 4. Laraskan Jadual Utama Kandungan RPH (Lajur Kiri 73% Kandungan, Lajur Kanan 27% Label Tajuk)
-        const jadualUtama = klonKertas.querySelector('table:last-of-type');
+        // 3. Gabungkan Baris Maklumat (Minggu | Tarikh | Masa | Kelas) & Jadual Kandungan RPH menjadi SATU jadual bersepadu
+        const barisFlexMeta = klonKertas.querySelector('div[dir="rtl"]');
+        const jadualUtama = klonKertas.querySelector('table');
+
         if (jadualUtama) {
-          jadualUtama.style.cssText = 'width:100%; table-layout:fixed; border-collapse:collapse; margin-top:0; border:1px solid #64748b;';
-          jadualUtama.querySelectorAll('tr').forEach(tr => {
-            const td = tr.querySelector('td');
-            const th = tr.querySelector('th');
-            if (td) {
-              td.setAttribute('dir', 'rtl');
-              td.style.cssText = 'width:73%; background-color:#ffffff; border:1px solid #64748b; padding:7px 10px; text-align:right; vertical-align:top; color:#0f172a; font-size:10pt; line-height:1.55;';
-              td.querySelectorAll('.border-dashed').forEach(divGaris => {
-                divGaris.style.cssText = 'margin-top:6px; padding-top:6px; border-top:1px dashed #94a3b8;';
-              });
-            }
-            if (th) {
-              th.setAttribute('dir', 'rtl');
-              th.style.cssText = 'width:27%; background-color:#f1f5f9; border:1px solid #64748b; padding:7px 10px; font-weight:bold; text-align:right; vertical-align:top; color:#1e293b; font-size:9.5pt; line-height:1.45;';
-            }
+          // Bina jadual bersepadu 4 kolum: [Kelas 23% | Masa 26% | Tarikh 24% | Minggu/Label 27%] = 100%
+          const jadualBersepadu = document.createElement('table');
+          jadualBersepadu.style.cssText = 'width:100%; table-layout:fixed; border-collapse:collapse; margin-top:0; border:1px solid #64748b;';
+
+          const colgroup = document.createElement('colgroup');
+          ['23%', '26%', '24%', '27%'].forEach(w => {
+            const col = document.createElement('col');
+            col.style.width = w;
+            colgroup.appendChild(col);
           });
+          jadualBersepadu.appendChild(colgroup);
+
+          const tbody = document.createElement('tbody');
+
+          // Baris 1: Maklumat Kelas | Masa | Tarikh | Minggu (susunan kiri-ke-kanan supaya paparan RTL tepat seperti dashboard)
+          if (barisFlexMeta) {
+            const kotakMeta = Array.from(barisFlexMeta.children).reverse();
+            const trMeta = document.createElement('tr');
+            kotakMeta.forEach((kotak, idx) => {
+              const td = document.createElement('td');
+              const ialahMinggu = idx === kotakMeta.length - 1;
+              td.setAttribute('dir', 'rtl');
+              td.style.cssText = `border:1px solid #64748b; padding:6px 8px; text-align:right; vertical-align:middle; font-size:9.5pt; background-color:${ialahMinggu ? '#f1f5f9' : '#f8fafc'}; color:#0f172a;`;
+              const spans = kotak.querySelectorAll('span');
+              if (spans.length >= 2) {
+                const lbl = spans[0].textContent.trim();
+                const val = spans[1].textContent.trim();
+                td.innerHTML = `<span style="font-family:'Amiri','Traditional Arabic',serif; font-weight:bold; font-size:11pt; color:#1e293b;">${lbl}</span> <span style="font-weight:${ialahMinggu ? 'bold' : '600'}; color:${ialahMinggu ? '#312e81' : '#0f172a'};">${val}</span>`;
+              } else {
+                td.innerHTML = kotak.innerHTML;
+              }
+              trMeta.appendChild(td);
+            });
+            tbody.appendChild(trMeta);
+            barisFlexMeta.remove();
+          }
+
+          // Baris 2 hingga akhir: Kandungan RPH (colspan="3" = 73%) dan Label Tajuk Kanan (1 kolum = 27%)
+          jadualUtama.querySelectorAll('tr').forEach(trAsal => {
+            const tdAsal = trAsal.querySelector('td');
+            const thAsal = trAsal.querySelector('th');
+            const trBaru = document.createElement('tr');
+
+            if (tdAsal) {
+              const tdBaru = document.createElement('td');
+              tdBaru.setAttribute('colspan', '3');
+              tdBaru.setAttribute('dir', 'rtl');
+              tdBaru.innerHTML = tdAsal.innerHTML;
+              tdBaru.style.cssText = 'background-color:#ffffff; border:1px solid #64748b; padding:6px 10px; text-align:right; vertical-align:top; color:#0f172a; font-size:10pt; line-height:1.5;';
+              tdBaru.querySelectorAll('.border-dashed').forEach(divGaris => {
+                divGaris.style.cssText = 'margin-top:5px; padding-top:5px; border-top:1px dashed #94a3b8;';
+              });
+              trBaru.appendChild(tdBaru);
+            }
+
+            if (thAsal) {
+              const thBaru = document.createElement('th');
+              thBaru.setAttribute('dir', 'rtl');
+              thBaru.innerHTML = thAsal.innerHTML;
+              thBaru.style.cssText = 'background-color:#f1f5f9; border:1px solid #64748b; padding:6px 10px; font-weight:bold; text-align:right; vertical-align:top; color:#1e293b; font-size:9.5pt; line-height:1.45;';
+              trBaru.appendChild(thBaru);
+            }
+
+            tbody.appendChild(trBaru);
+          });
+
+          jadualBersepadu.appendChild(tbody);
+          jadualUtama.replaceWith(jadualBersepadu);
         }
 
         const htmlDokumenRPH = `<!DOCTYPE html>
