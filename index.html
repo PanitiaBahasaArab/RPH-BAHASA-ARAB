@@ -3467,7 +3467,7 @@
               if (spans.length >= 2) {
                 const lbl = spans[0].textContent.trim();
                 const val = spans[1].textContent.trim();
-                td.innerHTML = `<div dir="rtl" style="direction:rtl; text-align:right; unicode-bidi:embed;"><span style="font-family:'Amiri',serif; font-weight:bold; font-size:11pt; color:#1e293b;">${lbl}</span> <span dir="ltr" style="display:inline-block; direction:ltr; unicode-bidi:isolate; font-family:'Plus Jakarta Sans',Arial,sans-serif; font-weight:${ialahMinggu ? 'bold' : '600'}; color:${ialahMinggu ? '#312e81' : '#0f172a'};">${val}</span></div>`;
+                td.innerHTML = `<span style="font-family:'Amiri',serif; font-weight:bold; font-size:11pt; color:#1e293b;">${lbl}</span> <span style="font-family:'Plus Jakarta Sans',Arial,sans-serif; font-weight:${ialahMinggu ? 'bold' : '600'}; color:${ialahMinggu ? '#312e81' : '#0f172a'};">${val}</span>`;
               } else {
                 td.innerHTML = kotak.innerHTML;
               }
@@ -3487,132 +3487,24 @@
               const tdBaru = document.createElement('td');
               tdBaru.setAttribute('colspan', '3');
               tdBaru.setAttribute('dir', 'rtl');
+              tdBaru.innerHTML = tdAsal.innerHTML;
               tdBaru.style.cssText = 'background-color:#ffffff; border:1px solid #64748b; padding:5px 9px; text-align:right; vertical-align:top; color:#0f172a; font-family:"Plus Jakarta Sans",Arial,sans-serif; font-size:9.5pt; line-height:1.45;';
-
-              const gayaArab = 'direction:rtl; text-align:right; font-family:"Amiri",serif; font-size:12pt; line-height:1.55; color:#0f172a;';
-              const gayaBmBawah = 'direction:ltr; text-align:right; font-family:"Plus Jakarta Sans",Arial,sans-serif; font-size:8.5pt; line-height:1.35; color:#475569; margin-top:2px;';
-
-              const binaBarisDwiKurungan = (teksArab, teksBm, boldArab = true) => {
-                const arBersih = (teksArab || '').trim();
-                const bmBersih = (teksBm || '').trim();
-                if (!arBersih && !bmBersih) return '';
-                return `
-                  <div dir="rtl" style="${gayaArab} ${boldArab ? 'font-weight:bold;' : ''}">${arBersih}</div>
-                  ${bmBersih ? `<div dir="ltr" style="${gayaBmBawah}">(${bmBersih})</div>` : ''}
-                `;
-              };
-
-              const kemIdAktif = document.getElementById('sel-kemahiran')?.value;
-              const temaIdAktif = document.getElementById('sel-tema')?.value;
-              const spKodAktif = document.getElementById('sel-sp')?.value;
-              const noMingguAktif = document.getElementById('sel-minggu')?.value;
-              const dataMingguSemasa = TABURAN_43_MINGGU.find(m => String(m.minggu) === String(noMingguAktif));
-              const kemSemasa = SENARAI_KEMAHIRAN.find(k => k.id === kemIdAktif);
-              const temaSemasa = SENARAI_TEMA.find(t => t.id === temaIdAktif);
-              const rekodSemasa = DATA_KURIKULUM.find(d => d.spKod === spKodAktif);
-              const senaraiTPSemasa = STANDARD_PRESTASI_KEMAHIRAN[kemIdAktif] || STANDARD_PRESTASI_KEMAHIRAN.istima;
-              const tpSemasa = senaraiTPSemasa.find(t => t.tp === document.getElementById('sel-tp')?.value) || senaraiTPSemasa[2];
-
-              const gabung2Aktif = Boolean(document.getElementById('chk-kemahiran-2')?.checked);
-              const kemId2Aktif = gabung2Aktif ? document.getElementById('sel-kemahiran-2')?.value : '';
-              const spKod2Aktif = gabung2Aktif ? document.getElementById('sel-sp-2')?.value : '';
-              const kem2Semasa = gabung2Aktif ? SENARAI_KEMAHIRAN.find(k => k.id === kemId2Aktif) : null;
-              const rekod2Semasa = gabung2Aktif ? DATA_KURIKULUM.find(d => d.spKod === spKod2Aktif) : null;
-              const senaraiTP2Semasa = gabung2Aktif ? (STANDARD_PRESTASI_KEMAHIRAN[kemId2Aktif] || STANDARD_PRESTASI_KEMAHIRAN.kalam) : [];
-              const tp2Semasa = gabung2Aktif ? (senaraiTP2Semasa.find(t => t.tp === document.getElementById('sel-tp-2')?.value) || senaraiTP2Semasa[2]) : null;
-
-              if (tdAsal.id === 'td-rph-tema') {
-                const arTema = (tdAsal.querySelector('#out-tema-arab')?.textContent || (dataMingguSemasa?.temaKhasArab || '').trim() || temaSemasa?.arab || '-').trim();
-                const bmTema = (dataMingguSemasa?.temaKhasBm || '').trim() || temaSemasa?.bm || '';
-                const arTajuk = (tdAsal.querySelector('#out-tajuk-arab')?.textContent || temaSemasa?.tajukArab || '').trim();
-                const bmTajuk = temaSemasa?.tajukBm || '';
-                tdBaru.innerHTML = binaBarisDwiKurungan(arTema, bmTema, true) +
-                  (arTajuk ? `<div style="margin-top:4px; padding-top:4px; border-top:1px dashed #94a3b8;">${binaBarisDwiKurungan(arTajuk, bmTajuk, true)}</div>` : '');
-              } else if (tdAsal.id === 'td-rph-kemahiran') {
-                const arKem1 = (tdAsal.querySelector('#out-kem-arab')?.textContent || (dataMingguSemasa?.kemKhasArab || '').trim() || (kemSemasa ? `${kemSemasa.kod} ${kemSemasa.arab}` : '-')).trim();
-                const bmKem1 = (dataMingguSemasa?.kemKhasBm || '').trim() || (kemSemasa ? kemSemasa.bm : '');
-                let htmlKem = binaBarisDwiKurungan(arKem1, bmKem1, true);
-                if (gabung2Aktif && kem2Semasa) {
-                  const arKem2 = (tdAsal.querySelector('#out-kem2-arab')?.textContent || `${kem2Semasa.kod} ${kem2Semasa.arab}`).trim();
-                  htmlKem += `<div style="margin-top:4px; padding-top:4px; border-top:1px dashed #94a3b8;">${binaBarisDwiKurungan(arKem2, kem2Semasa.bm, true)}</div>`;
-                }
-                tdBaru.innerHTML = htmlKem;
-              } else if (tdAsal.id === 'td-rph-sk') {
-                const arSk1 = (tdAsal.querySelector('#out-sk-arab')?.textContent || (rekodSemasa ? `${rekodSemasa.skKod} ${rekodSemasa.skArab}` : '-')).trim();
-                const bmSk1 = rekodSemasa ? rekodSemasa.skBm : '';
-                let htmlSk = binaBarisDwiKurungan(arSk1, bmSk1, true);
-                if (gabung2Aktif && rekod2Semasa) {
-                  const arSk2 = (tdAsal.querySelector('#out-sk2-arab')?.textContent || `${rekod2Semasa.skKod} ${rekod2Semasa.skArab}`).trim();
-                  htmlSk += `<div style="margin-top:4px; padding-top:4px; border-top:1px dashed #94a3b8;">${binaBarisDwiKurungan(arSk2, rekod2Semasa.skBm, true)}</div>`;
-                }
-                tdBaru.innerHTML = htmlSk;
-              } else if (tdAsal.id === 'td-rph-sp') {
-                const arSp1 = (tdAsal.querySelector('#out-sp-arab')?.textContent || (rekodSemasa ? `${rekodSemasa.spKod} ${rekodSemasa.spArab}` : '-')).trim();
-                const bmSp1 = rekodSemasa ? rekodSemasa.spBm : '';
-                let htmlSp = binaBarisDwiKurungan(arSp1, bmSp1, true);
-                if (gabung2Aktif && rekod2Semasa) {
-                  const arSp2 = (tdAsal.querySelector('#out-sp2-arab')?.textContent || `${rekod2Semasa.spKod} ${rekod2Semasa.spArab}`).trim();
-                  htmlSp += `<div style="margin-top:4px; padding-top:4px; border-top:1px dashed #94a3b8;">${binaBarisDwiKurungan(arSp2, rekod2Semasa.spBm, true)}</div>`;
-                }
-                tdBaru.innerHTML = htmlSp;
-              } else if (tdAsal.id === 'out-kosakata') {
-                const teksKosaKata = tdAsal.textContent.replace(/[\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, '').trim();
-                tdBaru.innerHTML = `<div dir="rtl" style="direction:rtl; text-align:right; font-family:'Amiri',serif; font-size:12pt; font-weight:bold; color:#1e1b4b; line-height:1.6;">${teksKosaKata || '-'}</div>`;
-              } else if (tdAsal.id === 'td-rph-karakter') {
-                const karArrBm = [...karakterDipilih];
-                const emkArrBm = [...emkDipilih];
-                const karArabStr = karArrBm.length ? karArrBm.map(k => KAMUS_KARAKTER_ARAB[k] || k).join(' ، ') : '-';
-                const emkArabStr = emkArrBm.length ? emkArrBm.map(e => KAMUS_EMK_ARAB[e] || e).join(' ، ') : '-';
-                tdBaru.innerHTML = `
-                  <div dir="rtl" style="${gayaArab}"><strong style="color:#065f46;">بِنَاءُ الشَّخْصِيَّةِ :</strong> ${karArabStr}</div>
-                  ${karArrBm.length ? `<div dir="ltr" style="${gayaBmBawah}">(Karakter KP2027: ${karArrBm.join(', ')})</div>` : ''}
-                  <div dir="rtl" style="${gayaArab} margin-top:4px;"><strong style="color:#115e59;">الْعَنَاصِرُ الْمُتَدَاخِلَةُ (EMK) :</strong> ${emkArabStr}</div>
-                  ${emkArrBm.length ? `<div dir="ltr" style="${gayaBmBawah}">(EMK: ${emkArrBm.join(', ')})</div>` : ''}
-                `;
-              } else if (tdAsal.id === 'td-rph-pbd') {
-                const arTpKod = (tdAsal.querySelector('#out-tp-kod')?.textContent || (tpSemasa ? `مُسْتَوَى الْإِنْجَازِ (${tpSemasa.tp})` : '')).trim();
-                const arTpDesc = (tdAsal.querySelector('#out-tp-arab')?.textContent || tpSemasa?.arab || '').trim();
-                const bmTpDesc = tpSemasa ? `${tpSemasa.tp}: ${tpSemasa.bm}` : '';
-                let htmlPbd = `
-                  <div dir="rtl" style="${gayaArab} font-weight:bold; color:#312e81;">${arTpKod}</div>
-                  ${binaBarisDwiKurungan(arTpDesc, bmTpDesc, false)}
-                `;
-                if (gabung2Aktif && tp2Semasa) {
-                  const arTp2Kod = (tdAsal.querySelector('#out-tp2-kod')?.textContent || `مُسْتَوَى الْإِنْجَازِ ٢ (${tp2Semasa.tp})`).trim();
-                  const arTp2Desc = (tdAsal.querySelector('#out-tp2-arab')?.textContent || tp2Semasa.arab).trim();
-                  const bmTp2Desc = `${tp2Semasa.tp}: ${tp2Semasa.bm}`;
-                  htmlPbd += `
-                    <div style="margin-top:4px; padding-top:4px; border-top:1px dashed #94a3b8;">
-                      <div dir="rtl" style="${gayaArab} font-weight:bold; color:#312e81;">${arTp2Kod}</div>
-                      ${binaBarisDwiKurungan(arTp2Desc, bmTp2Desc, false)}
-                    </div>
-                  `;
-                }
-                tdBaru.innerHTML = htmlPbd;
-              } else if (tdAsal.id === 'out-refleksi') {
-                const refleksiHTML = tdAsal.innerHTML;
-                const adaTeksArabRef = /[\u0600-\u06FF]/.test(tdAsal.textContent || '');
-                const refBmBawah = REFLEKSI_BM_DEFAULT.replace(/\n/g, '<br>');
-                tdBaru.innerHTML = `
-                  <div dir="rtl" style="${gayaArab}">${refleksiHTML}</div>
-                  ${adaTeksArabRef ? `<div dir="ltr" style="${gayaBmBawah} margin-top:4px; padding-top:3px; border-top:1px dashed #cbd5e1;">(${refBmBawah})</div>` : ''}
-                `;
-              } else {
-                tdBaru.innerHTML = tdAsal.innerHTML;
-                tdBaru.querySelectorAll('.rtl-arabic').forEach(elAr => {
-                  elAr.setAttribute('dir', 'rtl');
-                  elAr.style.fontFamily = "'Amiri', serif";
-                  elAr.style.fontSize = '12pt';
-                  elAr.style.lineHeight = '1.55';
-                  elAr.style.textAlign = 'right';
-                  elAr.style.direction = 'rtl';
-                });
-                if (tdAsal.classList.contains('rtl-arabic')) {
-                  tdBaru.style.fontFamily = "'Amiri', serif";
-                  tdBaru.style.fontSize = '12pt';
-                  tdBaru.style.lineHeight = '1.55';
-                }
+              tdBaru.querySelectorAll('.rtl-arabic').forEach(elAr => {
+                elAr.setAttribute('dir', 'rtl');
+                elAr.style.fontFamily = "'Amiri', serif";
+                elAr.style.fontSize = '12pt';
+                elAr.style.lineHeight = '1.55';
+                elAr.style.textAlign = 'right';
+                elAr.style.direction = 'rtl';
+              });
+              if (tdAsal.classList.contains('rtl-arabic')) {
+                tdBaru.style.fontFamily = "'Amiri', serif";
+                tdBaru.style.fontSize = '12pt';
+                tdBaru.style.lineHeight = '1.55';
               }
+              tdBaru.querySelectorAll('.border-dashed').forEach(divGaris => {
+                divGaris.style.cssText = 'margin-top:4px; padding-top:4px; border-top:1px dashed #94a3b8;';
+              });
               trBaru.appendChild(tdBaru);
             }
 
