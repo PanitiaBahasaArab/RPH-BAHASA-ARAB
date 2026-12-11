@@ -3399,6 +3399,28 @@
         const kertasEl = document.getElementById('kertas-rph');
         const klonKertas = kertasEl.cloneNode(true);
 
+        // Tukar baris metadata flex (Minggu, Tarikh, Masa, Kelas) kepada jadual HTML klasik supaya Google Drive merender 4 kotak sejajar 1 baris
+        const barisFlexMeta = klonKertas.querySelector('div[dir="rtl"]');
+        if (barisFlexMeta) {
+          const kotakMeta = Array.from(barisFlexMeta.children);
+          const jadualMeta = document.createElement('table');
+          jadualMeta.setAttribute('dir', 'rtl');
+          jadualMeta.style.cssText = 'width:100%; border-collapse:collapse; margin-top:8px; margin-bottom:0; direction:rtl; border:1px solid #64748b; border-bottom:none;';
+          const tr = document.createElement('tr');
+          kotakMeta.forEach((kotak, idx) => {
+            const td = document.createElement('td');
+            td.setAttribute('dir', 'rtl');
+            td.style.cssText = `border:1px solid #64748b; border-bottom:none; padding:6px 8px; text-align:right; font-size:9.5pt; width:25%; background-color:${idx === 0 ? '#f1f5f9' : '#f8fafc'};`;
+            td.innerHTML = kotak.innerHTML;
+            tr.appendChild(td);
+          });
+          jadualMeta.appendChild(tr);
+          barisFlexMeta.replaceWith(jadualMeta);
+        }
+
+        // Buang semua elemen tersembunyi (class="hidden") secara fizikal sebelum ditukar ke PDF oleh Google Drive
+        klonKertas.querySelectorAll('.hidden').forEach(el => el.remove());
+
         // Bersihkan pembungkus span LTR di tengah ayat Arab refleksi supaya enjin Google Docs mengekalkan susunan RTL 100% tepat
         const klonRefleksi = klonKertas.querySelector('#out-refleksi');
         if (klonRefleksi) {
@@ -3409,21 +3431,34 @@
           klonRefleksi.setAttribute('dir', 'rtl');
         }
 
+        // Laraskan gaya jadual utama dan pengepala supaya kemas pada PDF Google Drive
+        const headerBox = klonKertas.firstElementChild;
+        if (headerBox) {
+          headerBox.style.cssText = 'background-color:#f0fdfa; border:1px solid #64748b; border-bottom:2px solid #0f766e; padding:10px 12px; text-align:center; margin-bottom:6px;';
+        }
+
+        const jadualUtama = klonKertas.querySelector('table:last-of-type');
+        if (jadualUtama) {
+          jadualUtama.style.cssText = 'width:100%; border-collapse:collapse; margin-top:0; border:1px solid #64748b;';
+          jadualUtama.querySelectorAll('th').forEach(th => {
+            th.style.cssText = 'background-color:#f1f5f9; border:1px solid #64748b; padding:6px 8px; width:27%; font-weight:bold; text-align:right; vertical-align:top; color:#0f172a;';
+          });
+          jadualUtama.querySelectorAll('td').forEach(td => {
+            td.style.cssText = 'background-color:#ffffff; border:1px solid #64748b; padding:6px 8px; text-align:right; vertical-align:top; color:#0f172a;';
+          });
+        }
+
         const htmlDokumenRPH = `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <style>
-    @page { size: A4 portrait; margin: 12mm; }
-    body { font-family: 'Amiri', 'Traditional Arabic', 'Arial', sans-serif; font-size: 10.5pt; color: #0f172a; margin: 0; padding: 0; }
-    .rtl-arabic { font-family: 'Amiri', 'Traditional Arabic', 'Simplified Arabic', serif; direction: rtl; text-align: right; font-size: 13pt; line-height: 1.7; }
-    .hidden { display: none !important; }
-    table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+    @page { size: A4 portrait; margin: 10mm; }
+    body { font-family: 'Amiri', 'Traditional Arabic', 'Arial', sans-serif; font-size: 10pt; color: #0f172a; margin: 0; padding: 0; }
+    p { margin: 2px 0; }
+    .rtl-arabic { font-family: 'Amiri', 'Traditional Arabic', 'Simplified Arabic', serif; direction: rtl; text-align: right; font-size: 12.5pt; line-height: 1.65; }
+    table { width: 100%; border-collapse: collapse; }
     th, td { border: 1px solid #64748b; padding: 6px 8px; vertical-align: top; }
-    th { background-color: #f1f5f9; width: 27%; font-weight: bold; text-align: right; }
-    td { text-align: right; }
-    .baris-meta { width: 100%; border-collapse: collapse; margin-top: 8px; direction: rtl; }
-    .baris-meta td { background-color: #f8fafc; font-weight: bold; text-align: right; width: 25%; }
   </style>
 </head>
 <body>
