@@ -7339,7 +7339,7 @@
 
     function binaHTMLSatuHalamanRPHDariRekod(rekod) {
       const bekasTemp = document.createElement('div');
-      if (rekod.kertasRphHTML) {
+      if (rekod && rekod.kertasRphHTML) {
         bekasTemp.innerHTML = rekod.kertasRphHTML;
       } else {
         bekasTemp.innerHTML = document.getElementById('kertas-rph')?.innerHTML || '';
@@ -7348,7 +7348,7 @@
 
       const headerBox = bekasTemp.firstElementChild;
       if (headerBox) {
-        headerBox.style.cssText = 'background-color:#f0fdfa; border:1px solid #64748b; border-bottom:2px solid #0f766e; padding:8px 12px; text-align:center; margin-bottom:4px;';
+        headerBox.style.cssText = 'background-color:#f0fdfa; border:1px solid #64748b; border-bottom:2px solid #0f766e; padding:8px 12px; text-align:center; margin-bottom:0; border-radius:10px 10px 0 0;';
         const tajukArab = headerBox.querySelector('#out-rph-tajuk-arab');
         if (tajukArab) tajukArab.style.cssText = 'font-family:"Amiri",serif; font-size:15pt; font-weight:bold; color:#115e59; margin:0 0 2px 0; text-align:center; direction:rtl;';
         const tajukBm = headerBox.querySelector('#out-rph-tajuk-bm');
@@ -7379,66 +7379,116 @@
       const barisFlexMeta = bekasTemp.querySelector('div[dir="rtl"]');
       const jadualUtama = bekasTemp.querySelector('table');
 
-      if (jadualUtama) {
-        const jadualBersepadu = document.createElement('table');
-        jadualBersepadu.style.cssText = 'width:100%; table-layout:fixed; border-collapse:collapse; margin-top:0; border:1px solid #64748b;';
-
-        const colgroup = document.createElement('colgroup');
-        ['18%', '21%', '19%', '15%', '27%'].forEach(w => {
-          const col = document.createElement('col');
-          col.style.width = w;
-          colgroup.appendChild(col);
-        });
-        jadualBersepadu.appendChild(colgroup);
-
-        const tbody = document.createElement('tbody');
-
-        if (barisFlexMeta) {
-          const trMeta = document.createElement('tr');
-          const kotakMeta = Array.from(barisFlexMeta.children).reverse();
-          kotakMeta.forEach(kotak => {
-            const td = document.createElement('td');
-            td.setAttribute('dir', 'rtl');
-            const ialahMinggu = Boolean(kotak.querySelector('#out-minggu'));
-            td.style.cssText = `background-color:${ialahMinggu ? '#f1f5f9' : '#f8fafc'}; border:1px solid #64748b; padding:4px 5px; text-align:right; vertical-align:middle; color:#0f172a; white-space:nowrap;`;
-            const spans = kotak.querySelectorAll(':scope > span');
-            if (spans.length >= 2) {
-              const lbl = spans[0].textContent.trim();
-              const val = spans[1].textContent.trim();
-              const ialahHari = spans[1].id === 'out-hari';
-              const ialahArab = /[\u0600-\u06FF]/.test(val);
-              if (ialahHari) {
-                const [hAr, hBm] = (rekod.hariVal || document.getElementById('sel-hari')?.value || 'الإثنين|Isnin').split('|');
-                td.innerHTML = `<span style="font-family:'Amiri',serif; font-weight:bold; font-size:9.5pt; color:#1e293b;">${lbl}</span> <span style="font-family:'Plus Jakarta Sans',Arial,sans-serif; font-size:7.5pt; font-weight:600; color:#0f172a;">${hBm}</span>`;
-              } else {
-                td.innerHTML = `<span style="font-family:'Amiri',serif; font-weight:bold; font-size:9.5pt; color:#1e293b;">${lbl}</span> <span style="font-family:${ialahArab ? "'Amiri',serif" : "'Plus Jakarta Sans',Arial,sans-serif"}; font-size:${ialahArab ? '9.5pt' : '7.5pt'}; font-weight:${ialahMinggu ? 'bold' : '600'}; color:${ialahMinggu ? '#312e81' : '#0f172a'};">${val}</span>`;
-              }
+      if (barisFlexMeta) {
+        const lebarKotak = ['27%', '15%', '19%', '21%', '18%'];
+        barisFlexMeta.style.cssText = 'display:table; width:100%; table-layout:fixed; border-collapse:collapse; border:1px solid #64748b; border-bottom:none; direction:rtl;';
+        Array.from(barisFlexMeta.children).forEach((kotak, idx) => {
+          const w = lebarKotak[idx] || '20%';
+          const ialahMinggu = Boolean(kotak.querySelector('#out-minggu'));
+          kotak.style.cssText = `display:table-cell; width:${w}; padding:5px 6px; background-color:${ialahMinggu ? '#f1f5f9' : '#f8fafc'}; border-left:1px solid #64748b; text-align:right; vertical-align:middle; color:#0f172a; box-sizing:border-box; white-space:nowrap;`;
+          if (idx === barisFlexMeta.children.length - 1) {
+            kotak.style.borderLeft = 'none';
+          }
+          const spans = kotak.querySelectorAll(':scope > span');
+          if (spans.length >= 2) {
+            const lbl = spans[0].textContent.trim();
+            const val = spans[1].textContent.trim();
+            const ialahHari = spans[1].id === 'out-hari';
+            const ialahArab = /[\u0600-\u06FF]/.test(val);
+            if (ialahHari) {
+              const [hAr, hBm] = ((rekod && rekod.hariVal) || document.getElementById('sel-hari')?.value || 'الإثنين|Isnin').split('|');
+              kotak.innerHTML = `<span style="font-family:'Amiri',serif; font-weight:bold; font-size:9.5pt; color:#1e293b;">${lbl}</span> <span style="font-family:'Plus Jakarta Sans',Arial,sans-serif; font-size:7.5pt; font-weight:600; color:#0f172a;">${hBm}</span>`;
             } else {
-              td.innerHTML = kotak.innerHTML;
+              kotak.innerHTML = `<span style="font-family:'Amiri',serif; font-weight:bold; font-size:9.5pt; color:#1e293b;">${lbl}</span> <span style="font-family:${ialahArab ? "'Amiri',serif" : "'Plus Jakarta Sans',Arial,sans-serif"}; font-size:${ialahArab ? '9.5pt' : '7.5pt'}; font-weight:${ialahMinggu ? 'bold' : '600'}; color:${ialahMinggu ? '#312e81' : '#0f172a'};">${val}</span>`;
             }
-            trMeta.appendChild(td);
-          });
-          tbody.appendChild(trMeta);
-          barisFlexMeta.remove();
+          }
+        });
+      }
+
+      if (jadualUtama) {
+        jadualUtama.style.cssText = 'width:100%; table-layout:fixed; border-collapse:collapse; margin-top:0; border:1px solid #64748b;';
+        const cols = jadualUtama.querySelectorAll('col');
+        if (cols.length >= 2) {
+          cols[0].style.width = '73%';
+          cols[1].style.width = '27%';
         }
 
-        jadualUtama.querySelectorAll('tr').forEach(trAsal => {
-          const tdAsal = trAsal.querySelector('td');
-          const thAsal = trAsal.querySelector('th');
-          const trBaru = document.createElement('tr');
+        // Fungsi pembantu untuk menapis keluar teks/bahagian Bahasa Melayu
+        // dan mengekalkan aksara Arab (\u0600-\u06FF) serta tanda baca/kosong sahaja.
+        const kekalkanArabSahajaDalamHTML = (htmlStr) => {
+          const temp = document.createElement('div');
+          temp.innerHTML = htmlStr || '';
 
-          if (tdAsal) {
-            const tdBaru = document.createElement('td');
-            tdBaru.setAttribute('colspan', '4');
-            tdBaru.setAttribute('dir', 'rtl');
-            tdBaru.style.cssText = 'background-color:#ffffff; border:1px solid #64748b; padding:5px 9px; text-align:right; vertical-align:top; color:#0f172a; font-family:"Amiri",serif; font-size:12pt; line-height:1.55;';
+          // 1. Buang elemen anak daun yang tidak mengandungi aksara Arab
+          const semuaAnak = Array.from(temp.querySelectorAll('p, div, span, li'));
+          semuaAnak.reverse().forEach(el => {
+            if (!el.parentNode || !temp.contains(el)) return;
+            if (el.children.length > 0) return;
+            const teksBersih = (el.textContent || '')
+              .replace(/[\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, '')
+              .trim();
+            if (!teksBersih) return;
+            if (!/[\u0600-\u06FF]/.test(teksBersih)) {
+              el.remove();
+            }
+          });
 
-            if (tdAsal.id === 'out-kosakata') {
-              const teksKosa = (tdAsal.textContent || '').replace(/[\u200E\u200F]/g, '').replace(/\s*،\s*/g, ' ، ').trim();
-              tdBaru.innerHTML = `<span class="rtl-arabic" style="font-family:'Amiri',serif; font-size:12pt; font-weight:bold; color:#1e1b4b;">${teksKosa || '-'}</span>`;
+          // 2. Buang nod teks biasa (textNode) yang berada terus di bawah elemen
+          //    dan hanya mengandungi perkataan Latin/BM (bukan nombor/tanda baca/Arab)
+          const bersihkanTextNode = (node) => {
+            const anak = Array.from(node.childNodes || []);
+            anak.forEach(c => {
+              if (c.nodeType === Node.TEXT_NODE) {
+                const raw = (c.nodeValue || '')
+                  .replace(/[\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, '')
+                  .trim();
+                if (!raw) return;
+                const adaArab = /[\u0600-\u06FF]/.test(raw);
+                const adaHurufLatin = /[A-Za-zÀ-ÿ]/.test(raw);
+                if (!adaArab && adaHurufLatin) {
+                  c.nodeValue = '';
+                }
+              } else if (c.nodeType === Node.ELEMENT_NODE) {
+                bersihkanTextNode(c);
+              }
+            });
+          };
+          bersihkanTextNode(temp);
+
+          // 3. Jika kandungan dipisahkan oleh <br>, buang segmen baris yang hanya teks BM
+          const htmlTerkini = temp.innerHTML;
+          if (/<br\s*\/?>/i.test(htmlTerkini)) {
+            const bahagian = htmlTerkini.split(/<br\s*\/?>/i);
+            const ditapis = bahagian.filter(seg => {
+              const bersihSeg = seg
+                .replace(/<[^>]*>/g, ' ')
+                .replace(/[\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, '')
+                .trim();
+              if (!bersihSeg) return true;
+              const adaArab = /[\u0600-\u06FF]/.test(bersihSeg);
+              const adaLatin = /[A-Za-zÀ-ÿ]/.test(bersihSeg);
+              return adaArab || !adaLatin;
+            });
+            if (ditapis.length) {
+              temp.innerHTML = ditapis.join('<br>');
+            }
+          }
+
+          return temp.innerHTML.trim() || '-';
+        };
+
+        jadualUtama.querySelectorAll('tr').forEach(tr => {
+          const td = tr.querySelector('td');
+          const th = tr.querySelector('th');
+
+          if (td) {
+            td.style.cssText = 'width:73%; background-color:#ffffff; border:1px solid #64748b; padding:6px 9px; text-align:right; vertical-align:top; color:#0f172a; font-family:"Amiri",serif; font-size:12pt; line-height:1.55;';
+            if (td.id === 'out-kosakata') {
+              const teksKosa = (td.textContent || '').replace(/[\u200E\u200F]/g, '').replace(/\s*،\s*/g, ' ، ').trim();
+              td.innerHTML = `<span class="rtl-arabic" style="font-family:'Amiri',serif; font-size:12pt; font-weight:bold; color:#1e1b4b;">${teksKosa || '-'}</span>`;
             } else {
-              tdBaru.innerHTML = tdAsal.innerHTML;
-              tdBaru.querySelectorAll('.rtl-arabic').forEach(elAr => {
+              td.innerHTML = kekalkanArabSahajaDalamHTML(td.innerHTML);
+              td.querySelectorAll('.rtl-arabic').forEach(elAr => {
                 elAr.setAttribute('dir', 'rtl');
                 elAr.style.fontFamily = "'Amiri', serif";
                 elAr.style.fontSize = '12pt';
@@ -7447,15 +7497,11 @@
                 elAr.style.direction = 'rtl';
               });
             }
-            trBaru.appendChild(tdBaru);
           }
 
-          if (thAsal) {
-            const thBaru = document.createElement('th');
-            thBaru.setAttribute('dir', 'rtl');
-            thBaru.innerHTML = thAsal.innerHTML;
-            thBaru.style.cssText = 'background-color:#f1f5f9; border:1px solid #64748b; padding:5px 8px; font-weight:bold; text-align:right; vertical-align:top; color:#1e293b; font-family:"Plus Jakarta Sans",Arial,sans-serif; font-size:9pt; line-height:1.4;';
-            thBaru.querySelectorAll('.rtl-arabic').forEach(elAr => {
+          if (th) {
+            th.style.cssText = 'width:27%; background-color:#f1f5f9; border:1px solid #64748b; padding:6px 8px; font-weight:bold; text-align:right; vertical-align:top; color:#1e293b; font-family:"Plus Jakarta Sans",Arial,sans-serif; font-size:9pt; line-height:1.4;';
+            th.querySelectorAll('.rtl-arabic').forEach(elAr => {
               elAr.setAttribute('dir', 'rtl');
               elAr.style.fontFamily = "'Amiri', serif";
               elAr.style.fontSize = '11.5pt';
@@ -7463,57 +7509,28 @@
               elAr.style.textAlign = 'right';
               elAr.style.direction = 'rtl';
             });
-            trBaru.appendChild(thBaru);
           }
-
-          tbody.appendChild(trBaru);
         });
-
-        jadualBersepadu.appendChild(tbody);
-        jadualUtama.replaceWith(jadualBersepadu);
       }
 
       return bekasTemp.innerHTML;
     }
 
-    async function gabungRekodRPHKeGoogleDrive() {
-      const senaraiDipilih = rekodRPHDijana
-        .filter(r => rekodRPHDipilih.has(r.id))
-        .sort((a, b) => (a.tarikh || '').localeCompare(b.tarikh || ''));
-
-      if (!senaraiDipilih.length) {
-        paparToast('Sila tandakan sekurang-kurangnya satu rekod RPH (Isnin–Jumaat) untuk digabungkan.');
-        return;
-      }
-
-      const urlWebApp = (tetapanSekolah.gdriveWebAppUrl || '').trim();
-      if (!urlWebApp) {
-        paparToast('Sila tetapkan URL Web App Google Apps Script di menu Tetapan dahulu.');
-        return;
-      }
-
-      const btn = document.getElementById('btn-gabung-gdrive');
-      const htmlAsal = btn ? btn.innerHTML : '';
+    async function eksportKeGoogleDrive() {
+      const btn = document.getElementById('btn-simpan-gdrive');
+      const teksAsal = btn ? btn.textContent : 'Ke Google Drive';
       if (btn) {
         btn.disabled = true;
-        btn.textContent = '⏳ Menggabung PDF...';
+        btn.textContent = 'Menghantar...';
       }
 
       try {
-        const mingguSet = [...new Set(senaraiDipilih.map(r => r.minggu))].join('_');
-        const tingSet = [...new Set(senaraiDipilih.map(r => r.tingkatan || 1))].join('_');
-        const namaFail = `RPH_Mingguan_T${tingSet}_Minggu_${mingguSet}_Gabungan.pdf`;
+        const namaFail = dapatkanNamaFailRPH('pdf');
+        const kertasEl = document.getElementById('kertas-rph');
+        const klonKertas = kertasEl.cloneNode(true);
+        const isiSelaras = binaHTMLSatuHalamanRPHDariRekod({ kertasRphHTML: klonKertas.innerHTML });
 
-        const mukaSuratHTML = senaraiDipilih
-          .map((rekod, idx) => {
-            const pemisahHalaman = idx < senaraiDipilih.length - 1
-              ? '<div style="page-break-after:always; break-after:page; height:1px;"></div>'
-              : '';
-            return `<div>${binaHTMLSatuHalamanRPHDariRekod(rekod)}</div>${pemisahHalaman}`;
-          })
-          .join('\n');
-
-        const htmlGabungan = `<!DOCTYPE html>
+        const htmlDokumenRPH = `<!DOCTYPE html>
 <html lang="ar">
 <head>
   <meta charset="UTF-8">
@@ -7523,63 +7540,96 @@
     p { margin: 1px 0; }
     .rtl-arabic { font-family: 'Amiri', serif; direction: rtl; text-align: right; font-size: 12pt; line-height: 1.55; }
     table { width: 100%; border-collapse: collapse; }
-    th, td { border: 1px solid #64748b; padding: 5px 8px; vertical-align: top; }
+    th, td { border: 1px solid #64748b; padding: 6px 8px; vertical-align: top; }
   </style>
 </head>
 <body>
-  ${mukaSuratHTML}
+  ${isiSelaras}
 </body>
 </html>`;
 
         const muatan = {
           namaFail,
-          htmlRPH: htmlGabungan,
+          htmlRPH: htmlDokumenRPH,
           folderId: (tetapanSekolah.gdriveFolderId || '').trim(),
           maklumatRPH: {
-            tingkatan: tingSet,
-            minggu: mingguSet,
-            tarikh: `${senaraiDipilih[0].tarikh} hingga ${senaraiDipilih[senaraiDipilih.length - 1].tarikh}`,
-            kelas: [...new Set(senaraiDipilih.map(r => r.kelas))].join(', '),
-            tema: `Gabungan ${senaraiDipilih.length} RPH Mingguan`,
-            sp: '-'
+            tingkatan: tingkatanAktif,
+            minggu: document.getElementById('sel-minggu')?.value || '1',
+            tarikh: document.getElementById('in-tarikh')?.value || '-',
+            kelas: document.getElementById('in-kelas')?.value || '-',
+            tema: (document.getElementById('out-tema-arab')?.textContent || document.getElementById('td-rph-tema')?.innerText || '-').trim(),
+            sp: (document.getElementById('out-sp-arab')?.textContent || document.getElementById('td-rph-sp')?.innerText || '-').trim()
           }
         };
 
-        try {
-          const respon = await fetch(urlWebApp, {
-            method: 'POST',
-            redirect: 'follow',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(muatan)
-          });
-          const hasil = await respon.json().catch(() => null);
-          if (respon.ok && hasil && hasil.status === 'berjaya') {
-            paparToast(`✅ ${senaraiDipilih.length} RPH digabung menjadi "${namaFail}" di Google Drive!`);
-          } else {
+        if (window.google && window.google.script && typeof window.google.script.run?.simpanPDFKeGoogleDrive === 'function') {
+          window.google.script.run
+            .withSuccessHandler(function(res) {
+              paparToast(res?.mesej || `Fail "${namaFail}" berjaya disimpan ke Google Drive!`);
+              if (btn) {
+                btn.disabled = false;
+                btn.textContent = teksAsal;
+              }
+            })
+            .withFailureHandler(function(err) {
+              console.error('Ralat Apps Script Google Drive:', err);
+              paparToast('Gagal menghantar ke Google Drive. Sila semak kebenaran Google Apps Script.');
+              if (btn) {
+                btn.disabled = false;
+                btn.textContent = teksAsal;
+              }
+            })
+            .simpanPDFKeGoogleDrive(muatan);
+          return;
+        }
+
+        const urlWebApp = (tetapanSekolah.gdriveWebAppUrl || '').trim();
+        if (urlWebApp) {
+          if (!urlWebApp.startsWith('https://script.google.com/') || !urlWebApp.endsWith('/exec')) {
+            paparToast('Format URL Web App tidak sah. URL mesti bermula dengan https://script.google.com/ dan berakhir dengan /exec');
+            return;
+          }
+
+          try {
+            const respon = await fetch(urlWebApp, {
+              method: 'POST',
+              redirect: 'follow',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(muatan)
+            });
+            const hasil = await respon.json().catch(() => null);
+            if (respon.ok && hasil && hasil.status === 'berjaya') {
+              paparToast(hasil.mesej || `Fail "${namaFail}" berjaya dimuat naik ke Google Drive!`);
+            } else if (hasil && hasil.status === 'ralat') {
+              throw new Error(hasil.mesej);
+            } else {
+              await fetch(urlWebApp, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(muatan)
+              });
+              paparToast(`Permintaan simpan "${namaFail}" telah dihantar ke Google Drive! Sila semak folder RPH_Bahasa_Arab_PDF anda.`);
+            }
+          } catch (errFetch) {
             await fetch(urlWebApp, {
               method: 'POST',
               mode: 'no-cors',
               headers: { 'Content-Type': 'text/plain;charset=utf-8' },
               body: JSON.stringify(muatan)
             });
-            paparToast(`✅ ${senaraiDipilih.length} RPH dihantar sebagai satu PDF "${namaFail}" ke Google Drive!`);
+            paparToast(`Fail "${namaFail}" dihantar ke Google Drive! Sila semak folder RPH_Bahasa_Arab_PDF anda.`);
           }
-        } catch (errFetch) {
-          await fetch(urlWebApp, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(muatan)
-          });
-          paparToast(`✅ ${senaraiDipilih.length} RPH dihantar sebagai satu PDF "${namaFail}" ke Google Drive!`);
+        } else {
+          paparToast('Sila tetapkan URL Web App Google Apps Script di menu Tetapan dahulu, kemudian tekan Ke Google Drive.');
         }
       } catch (err) {
-        console.error('Ralat gabung RPH mingguan:', err);
-        paparToast('Gagal menggabungkan RPH ke Google Drive.');
+        console.error('Ralat eksport Google Drive:', err);
+        paparToast('Ralat memproses dokumen RPH untuk Google Drive.');
       } finally {
-        if (btn) {
+        if (btn && btn.textContent === 'Menghantar...') {
           btn.disabled = false;
-          btn.innerHTML = htmlAsal;
+          btn.textContent = teksAsal;
         }
       }
     }
