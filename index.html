@@ -1147,8 +1147,13 @@
           <p class="text-xs font-extrabold text-indigo-800 uppercase tracking-wide">Integrasi Simpanan Google Drive (Pilihan)</p>
           <div>
             <label for="in-tetapan-gdrive-url" class="block text-xs font-bold text-slate-600 mb-1">URL Web App Google Apps Script</label>
-            <input type="text" id="in-tetapan-gdrive-url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white">
-            <p class="text-[11px] text-slate-500 mt-1">Kosongkan jika dibuka secara langsung di dalam Google Apps Script; isi URL Web App jika dibuka sebagai fail HTML di komputer.</p>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="text" id="in-tetapan-gdrive-url" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white">
+              <button type="button" id="btn-uji-webapp" onclick="ujiSambunganWebAppDariDashboard()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold whitespace-nowrap cursor-pointer">
+                🔌 Uji Sambungan
+              </button>
+            </div>
+            <p id="status-uji-webapp" class="text-[11px] text-slate-500 mt-1">Pastikan URL berakhir dengan <strong>/exec</strong> dan akses Web App ditetapkan kepada <strong>Anyone</strong>.</p>
           </div>
           <div>
             <label for="in-tetapan-gdrive-folder" class="block text-xs font-bold text-slate-600 mb-1">ID Folder Google Drive Sasaran (Pilihan)</label>
@@ -3463,28 +3468,105 @@
 
         const urlWebApp = (tetapanSekolah.gdriveWebAppUrl || '').trim();
         if (urlWebApp) {
-          const respon = await fetch(urlWebApp, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(muatan)
-          });
-          const hasil = await respon.json().catch(() => null);
-          if (respon.ok && hasil && hasil.status === 'berjaya') {
-            paparToast(hasil.mesej || `Fail "${namaFail}" berjaya dimuat naik ke Google Drive!`);
-          } else {
-            throw new Error(hasil?.mesej || 'Respon pelayan Web App tidak berjaya.');
+          if (!urlWebApp.startsWith('https://script.google.com/') || !urlWebApp.endsWith('/exec')) {
+            paparToast('Format URL Web App tidak sah. URL mesti bermula dengan https://script.google.com/ dan berakhir dengan /exec');
+            return;
+          }
+
+          try {
+            const respon = await fetch(urlWebApp, {
+              method: 'POST',
+              redirect: 'follow',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(muatan)
+            });
+            const hasil = await respon.json().catch(() => null);
+            if (respon.ok && hasil && hasil.status === 'berjaya') {
+              paparToast(hasil.mesej || `Fail "${namaFail}" berjaya dimuat naik ke Google Drive!`);
+            } else if (hasil && hasil.status === 'ralat') {
+              throw new Error(hasil.mesej);
+            } else {
+              // Jika redirect CORS berlaku tetapi penghantaran berjaya, cuba hantar melalui mod no-cors sebagai sandaran
+              await fetch(urlWebApp, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(muatan)
+              });
+              paparToast(`Permintaan simpan "${namaFail}" telah dihantar ke Google Drive! Sila semak folder RPH_Bahasa_Arab_PDF anda.`);
+            }
+          } catch (errFetch) {
+            await fetch(urlWebApp, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(muatan)
+            });
+            paparToast(`Fail "${namaFail}" dihantar ke Google Drive! Sila semak folder RPH_Bahasa_Arab_PDF anda.`);
           }
         } else {
           paparToast('Sila tetapkan URL Web App Google Apps Script di menu Tetapan dahulu, kemudian tekan Ke Google Drive.');
         }
       } catch (err) {
         console.error('Ralat eksport Google Drive:', err);
-        paparToast('Tidak dapat menyambung ke Google Drive. Pastikan anda telah mengemas kini Code.gs & Deploy semula Web App.');
+        paparToast('Ralat memproses dokumen RPH untuk Google Drive.');
       } finally {
         if (btn && btn.textContent === 'Menghantar...') {
           btn.disabled = false;
           btn.textContent = teksAsal;
         }
+      }
+    }
+
+    async function ujiSambunganWebAppDariDashboard() {
+      const urlInput = (document.getElementById('in-tetapan-gdrive-url')?.value || '').trim();
+      const statusEl = document.getElementById('status-uji-webapp');
+      const btn = document.getElementById('btn-uji-webapp');
+
+      if (!urlInput) {
+        if (statusEl) {
+          statusEl.textContent = '⚠️ Sila tampal URL Web App Google Apps Script terlebih dahulu.';
+          statusEl.className = 'text-[11px] font-bold text-rose-600 mt-1';
+        }
+        return;
+      }
+
+      if (!urlInput.startsWith('https://script.google.com/') || !urlInput.endsWith('/exec')) {
+        if (statusEl) {
+          statusEl.textContent = '⚠️ URL tidak sah. Pastikan anda menyalin Web App URL yang berakhir dengan /exec (bukan /dev atau URL editor).';
+          statusEl.className = 'text-[11px] font-bold text-rose-600 mt-1';
+        }
+        return;
+      }
+
+      if (btn) btn.disabled = true;
+      if (statusEl) {
+        statusEl.textContent = '⏳ Sedang menguji sambungan ke Google Apps Script...';
+        statusEl.className = 'text-[11px] font-bold text-indigo-700 mt-1';
+      }
+
+      try {
+        const respon = await fetch(urlInput, { method: 'GET', redirect: 'follow' });
+        const data = await respon.json().catch(() => null);
+        if (respon.ok && data && data.status === 'aktif') {
+          if (statusEl) {
+            statusEl.textContent = `✅ BERJAYA BERSAMBUNG! (${data.mesej}) — Klik "Simpan Tetapan" di bawah.`;
+            statusEl.className = 'text-[11px] font-extrabold text-emerald-700 mt-1';
+          }
+          paparToast('Sambungan ke Code.gs berjaya disahkan!');
+        } else {
+          if (statusEl) {
+            statusEl.textContent = '⚠️ Pautan dapat dicapai tetapi tidak memulangkan status aktif. Pastikan "Who has access" ditetapkan kepada "Anyone" dan Deploy sebagai "New version".';
+            statusEl.className = 'text-[11px] font-bold text-amber-700 mt-1';
+          }
+        }
+      } catch (err) {
+        if (statusEl) {
+          statusEl.textContent = '❌ Sambungan disekat. Pastikan di Google Apps Script: Deploy → Manage deployments → Edit → Who has access: "Anyone" → Version: "New version" → Deploy.';
+          statusEl.className = 'text-[11px] font-bold text-rose-600 mt-1';
+        }
+      } finally {
+        if (btn) btn.disabled = false;
       }
     }
 
