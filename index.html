@@ -3488,17 +3488,17 @@
               tdBaru.setAttribute('colspan', '3');
               tdBaru.setAttribute('dir', 'rtl');
               tdBaru.innerHTML = tdAsal.innerHTML;
-              tdBaru.style.cssText = "background-color:#ffffff; border:1px solid #64748b; padding:7px 10px; text-align:right; vertical-align:top; color:#0f172a; font-family:'Amiri','Traditional Arabic','Simplified Arabic',serif; font-size:12pt; line-height:1.65; direction:rtl;";
+              tdBaru.style.cssText = "background-color:#ffffff; border:1px solid #64748b; padding:7px 10px; text-align:right; vertical-align:top; color:#0f172a; font-family:'Amiri','Scheherazade New','Traditional Arabic','Arabic Typesetting',serif; font-size:12.5pt; line-height:1.75; direction:rtl;";
               tdBaru.querySelectorAll('p, div, span').forEach(el => {
                 if (el.classList.contains('rtl-arabic') || /[\u0600-\u06FF]/.test(el.textContent || '')) {
                   el.setAttribute('dir', 'rtl');
-                  el.style.fontFamily = "'Amiri', 'Traditional Arabic', 'Simplified Arabic', serif";
+                  el.style.fontFamily = "'Amiri', 'Scheherazade New', 'Traditional Arabic', 'Arabic Typesetting', serif";
                   el.style.direction = 'rtl';
                   el.style.textAlign = 'right';
-                  el.style.lineHeight = '1.65';
-                  if (!el.style.fontSize) el.style.fontSize = '12pt';
+                  el.style.lineHeight = '1.75';
+                  if (!el.style.fontSize) el.style.fontSize = '12.5pt';
                 } else {
-                  el.style.fontFamily = "'Plus Jakarta Sans', Arial, sans-serif";
+                  el.style.fontFamily = "'Plus Jakarta Sans', 'Noto Sans', Arial, sans-serif";
                   el.style.fontSize = '9.5pt';
                 }
               });
@@ -3514,15 +3514,15 @@
               const thBaru = document.createElement('th');
               thBaru.setAttribute('dir', 'rtl');
               thBaru.innerHTML = thAsal.innerHTML;
-              thBaru.style.cssText = "background-color:#f1f5f9; border:1px solid #64748b; padding:7px 10px; font-weight:bold; text-align:right; vertical-align:top; color:#1e293b; font-family:'Amiri','Traditional Arabic','Simplified Arabic',serif; font-size:11.5pt; line-height:1.5; direction:rtl;";
+              thBaru.style.cssText = "background-color:#f1f5f9; border:1px solid #64748b; padding:7px 10px; font-weight:bold; text-align:right; vertical-align:top; color:#1e293b; font-family:'Amiri','Scheherazade New','Traditional Arabic','Arabic Typesetting',serif; font-size:12pt; line-height:1.6; direction:rtl;";
               thBaru.querySelectorAll('.rtl-arabic').forEach(el => {
-                el.style.fontFamily = "'Amiri', 'Traditional Arabic', 'Simplified Arabic', serif";
-                el.style.fontSize = '12pt';
+                el.style.fontFamily = "'Amiri', 'Scheherazade New', 'Traditional Arabic', 'Arabic Typesetting', serif";
+                el.style.fontSize = '12.5pt';
                 el.style.fontWeight = 'bold';
                 el.style.display = 'block';
               });
               thBaru.querySelectorAll('span:not(.rtl-arabic)').forEach(el => {
-                el.style.fontFamily = "'Plus Jakarta Sans', Arial, sans-serif";
+                el.style.fontFamily = "'Plus Jakarta Sans', 'Noto Sans', Arial, sans-serif";
                 el.style.fontSize = '8.5pt';
                 el.style.fontWeight = 'normal';
                 el.style.color = '#475569';
@@ -3541,12 +3541,11 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     @page { size: A4 portrait; margin: 9mm; }
-    body { font-family: 'Amiri', 'Traditional Arabic', 'Simplified Arabic', serif; font-size: 11.5pt; color: #0f172a; margin: 0; padding: 0; }
+    body { font-family: 'Amiri', 'Scheherazade New', 'Traditional Arabic', 'Arabic Typesetting', serif; font-size: 12pt; color: #0f172a; margin: 0; padding: 0; }
     p { margin: 1px 0; }
-    .rtl-arabic { font-family: 'Amiri', 'Traditional Arabic', 'Simplified Arabic', serif !important; direction: rtl; text-align: right; font-size: 12pt; line-height: 1.65; }
+    .rtl-arabic { font-family: 'Amiri', 'Scheherazade New', 'Traditional Arabic', 'Arabic Typesetting', serif !important; direction: rtl; text-align: right; font-size: 12.5pt; line-height: 1.75; }
     table { width: 100%; border-collapse: collapse; }
     th, td { border: 1px solid #64748b; padding: 7px 10px; vertical-align: top; }
   </style>
