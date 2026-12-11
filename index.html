@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="ms">
-<head>
+<html lang="ms"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard Digital Bahasa Arab Komunikasi Tingkatan 1 (KP2027 — 43 Minggu)</title>
@@ -9,7 +8,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
 
   <!-- Google Fonts: Plus Jakarta Sans (BM/UI) & Amiri (Fon Arab Standard yang jelas & kemas) -->
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 
   <!-- html2pdf.js untuk mengeksport kertas RPH & Lembaran Latihan terus kepada fail PDF (.pdf) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" crossorigin="anonymous"></script>
@@ -226,8 +225,9 @@
           </div>
           <div class="min-w-0 flex-1">
             <h1 id="header-nama-dashboard" class="text-sm sm:text-lg font-extrabold tracking-tight text-white drop-shadow-sm leading-snug break-words">Dashboard Bahasa Arab Komunikasi T1</h1>
-            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 mt-0.5 leading-snug">
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5 leading-snug">
               <p id="header-nama-sekolah" class="hidden text-xs text-teal-50 font-semibold"></p>
+              <span id="header-pembahagi-profil" class="hidden text-xs text-white/60 font-bold select-none">|</span>
               <span id="header-nama-guru" class="hidden text-xs text-amber-200 font-extrabold"></span>
             </div>
           </div>
@@ -271,9 +271,6 @@
           <button id="btn-nav-pangkalan" onclick="bukaModul('modul-pangkalan')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition text-white hover:bg-white/20 cursor-pointer whitespace-nowrap">
             Pangkalan Data
           </button>
-          <button id="btn-nav-admin" onclick="bukaModul('modul-admin')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition text-white hover:bg-white/20 cursor-pointer whitespace-nowrap">
-            🛡️ Admin Panitia
-          </button>
         </nav>
       </div>
     </div>
@@ -295,9 +292,12 @@
               <h2 class="text-base sm:text-lg font-black text-slate-950 tracking-tight">
                 Tetapan Mingguan &amp; Kurikulum
               </h2>
-              <div class="flex items-center gap-1.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" onclick="kosongkanKertasRPH('kosong')" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-xs transition cursor-pointer">
+                  🧹 Reset Kosong
+                </button>
                 <button type="button" onclick="resetBorangRPH()" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-extrabold shadow-xs transition cursor-pointer">
-                  ↺ Reset RPH
+                  ↺ Reset RPT
                 </button>
                 <button type="button" onclick="janaDrafRPHAutomatik(true)" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-700 hover:to-fuchsia-700 text-white text-xs font-extrabold shadow-xs transition cursor-pointer">
                   Jana Semula Draf
@@ -305,21 +305,38 @@
               </div>
             </div>
 
+            <!-- Pilihan Pantas Mod Khas (Hari Orientasi / Hari Sukan / Kosong) -->
+            <div class="mb-4 p-3 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] font-extrabold text-slate-700">📌 Mod Khas / Luar PdPc:</span>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="kosongkanKertasRPH('kosong')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-bold cursor-pointer">Kosongkan Semua</button>
+                <button type="button" onclick="kosongkanKertasRPH('orientasi')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-teal-50 text-teal-800 border border-teal-200 text-[11px] font-bold cursor-pointer">Hari Orientasi</button>
+                <button type="button" onclick="kosongkanKertasRPH('sukan')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-indigo-50 text-indigo-800 border border-indigo-200 text-[11px] font-bold cursor-pointer">Hari Sukan</button>
+              </div>
+            </div>
+
             <!-- Pilihan Pantas Minggu 1 hingga Minggu 43 -->
             <div class="mb-4 p-3.5 rounded-2xl bg-amber-50/90 border border-amber-200 shadow-xs">
-              <div class="flex items-center justify-between gap-2 mb-1.5">
+              <div class="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
                 <label for="sel-minggu" class="block text-xs font-extrabold text-amber-950">
                   Pilih Taburan Minggu RPT (<span id="label-bil-minggu">43</span> Minggu)
                 </label>
-                <button type="button" onclick="bukaModalSuntingMinggu(parseInt(document.getElementById('sel-minggu').value, 10))" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 text-[11px] font-extrabold transition cursor-pointer">
-                  Sunting Minggu Ini
-                </button>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <button type="button" onclick="bukaModalSuntingTemaAktifDariRPH()" class="px-2.5 py-1 rounded-lg bg-amber-300 hover:bg-amber-400 text-amber-950 border border-amber-400 text-[11px] font-extrabold transition cursor-pointer">
+                    ✏️ Sunting Tema &amp; Tajuk
+                  </button>
+                  <button type="button" onclick="bukaModalSuntingMinggu(parseInt(document.getElementById('sel-minggu').value, 10))" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 text-[11px] font-extrabold transition cursor-pointer">
+                    Sunting Minggu Ini
+                  </button>
+                  <button type="button" onclick="padamMingguRPT(parseInt(document.getElementById('sel-minggu').value, 10))" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-extrabold transition cursor-pointer">
+                    🗑️ Padam
+                  </button>
+                </div>
               </div>
               <select id="sel-minggu" onchange="pilihMingguRPT()" class="w-full px-3.5 py-2.5 rounded-xl border border-amber-300 bg-white text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-400"></select>
-              <p id="nota-minggu-semasa" class="text-xs text-amber-900 mt-1.5 font-semibold">-</p>
+              <p id="nota-minggu-semasa" class="text-xs text-amber-900 mt-1.5 font-semibold">Fokus RPT: -</p>
             </div>
 
-            <!-- Pilihan Bahasa Janaan RPH (Bahasa Arab Standard / Bahasa Melayu) -->
             <!-- Tarikh, Hari, Masa & Kelas -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
               <div class="min-w-0">
@@ -421,7 +438,12 @@
 
             <!-- Kosa Kata Sasaran (Cip Interaktif) -->
             <div class="mb-4">
-              <label class="block text-xs font-bold text-slate-700 mb-1.5">Kosa Kata Sasaran (<span class="rtl-arabic text-base font-bold text-teal-900">المفردات</span>) — Klik untuk pilih:</label>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <label class="block text-xs font-bold text-slate-700">Kosa Kata Sasaran (<span class="rtl-arabic text-base font-bold text-teal-900">المفردات</span>) — Klik untuk pilih:</label>
+                <button type="button" onclick="bukaModalSuntingKosaKataTemaAktif()" class="px-2.5 py-0.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-200 text-[10px] font-extrabold cursor-pointer">
+                  ✏️ Edit Bank Kosa Kata
+                </button>
+              </div>
               <div id="bekas-cip-kosakata" class="flex flex-wrap gap-2"></div>
             </div>
 
@@ -438,7 +460,12 @@
 
             <!-- Pentaksiran TP1 - TP4 / TP1 - TP6 -->
             <div class="mb-4">
-              <label for="sel-tp" class="block text-xs font-bold text-slate-700 mb-1">Sasaran Pentaksiran Bilik Darjah (<span id="label-julat-tp">TP1–TP4</span>)</label>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <label for="sel-tp" class="block text-xs font-bold text-slate-700">Sasaran Pentaksiran Bilik Darjah (<span id="label-julat-tp">TP1–TP4</span>)</label>
+                <button type="button" onclick="bukaModalSuntingTPAktifDariRPH()" class="px-2.5 py-0.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-200 text-[10px] font-extrabold cursor-pointer">
+                  ✏️ Edit Tahap Penguasaan
+                </button>
+              </div>
               <select id="sel-tp" onchange="kemaskiniPratonton()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500 rtl-arabic text-right"></select>
             </div>
 
@@ -460,8 +487,8 @@
                 Pratonton Langsung RPH (Klik mana-mana ruang untuk isi terus)
               </span>
               <div class="flex flex-wrap gap-2">
-                <button type="button" onclick="resetBorangRPH()" class="px-3 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-xs font-extrabold shadow-sm transition cursor-pointer">
-                  ↺ Reset RPH
+                <button type="button" onclick="kosongkanKertasRPH('kosong')" class="px-3 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-xs font-extrabold shadow-sm transition cursor-pointer">
+                  🧹 Reset Kosong
                 </button>
                 <button onclick="simpanRekodRPH()" class="px-3.5 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-emerald-950 text-xs font-extrabold shadow-sm transition cursor-pointer">
                   + Simpan Rekod RPH
@@ -497,28 +524,39 @@
             </div>
 
             <!-- Baris Maklumat Minggu, Hari, Tarikh, Masa & Kelas (Kotak Minggu 27% Selari dengan Lajur Tajuk Kanan) -->
-            <div class="flex flex-wrap sm:flex-nowrap border border-slate-400 border-b-0 text-xs" dir="rtl">
-              <div class="w-1/2 sm:w-[27%] px-2 py-1.5 bg-slate-100 border-l border-b sm:border-b-0 border-slate-400 flex items-center justify-start gap-1 shrink-0 box-border">
-                <span id="lbl-rph-minggu" class="rtl-arabic text-xs sm:text-sm font-bold text-slate-800 shrink-0 text-right">الأُسْبُوعُ :</span>
-                <span id="out-minggu" contenteditable="true" class="text-xs font-extrabold text-indigo-900 text-right outline-none focus:bg-amber-50 px-1 rounded min-w-[18px] whitespace-nowrap">1</span>
-              </div>
-              <div class="w-1/2 sm:w-[15%] px-2 py-1.5 bg-slate-50 border-b sm:border-b-0 sm:border-l border-slate-400 flex items-center justify-start gap-1 shrink-0 box-border overflow-hidden">
-                <span id="lbl-rph-hari" class="rtl-arabic text-xs font-bold text-slate-800 shrink-0 text-right">الْيَوْمُ:</span>
-                <span id="out-hari" contenteditable="true" class="text-[10.5px] font-semibold text-slate-900 text-right outline-none focus:bg-amber-50 px-0.5 rounded whitespace-nowrap" dir="ltr">Isnin</span>
-              </div>
-              <div class="w-1/3 sm:w-[19%] px-2 py-1.5 bg-slate-50 border-l border-slate-400 flex items-center justify-start gap-1 box-border overflow-hidden">
-                <span id="lbl-rph-tarikh" class="rtl-arabic text-xs font-bold text-slate-800 shrink-0 text-right">التَّارِيخُ:</span>
-                <span id="out-tarikh" contenteditable="true" class="text-[10.5px] font-semibold text-slate-900 text-right outline-none focus:bg-amber-50 px-0.5 rounded whitespace-nowrap" dir="ltr">-</span>
-              </div>
-              <div class="w-1/3 sm:w-[21%] px-2 py-1.5 bg-slate-50 border-l border-slate-400 flex items-center justify-start gap-1 box-border overflow-hidden">
-                <span id="lbl-rph-masa" class="rtl-arabic text-xs font-bold text-slate-800 shrink-0 text-right">الْوَقْتُ:</span>
-                <span id="out-masa" contenteditable="true" class="text-[10px] font-semibold text-slate-900 text-right outline-none focus:bg-amber-50 px-0.5 rounded whitespace-nowrap" dir="ltr">8.00 - 9.00 pagi</span>
-              </div>
-              <div class="w-1/3 sm:w-[18%] px-2 py-1.5 bg-slate-50 flex items-center justify-start gap-1 box-border overflow-hidden">
-                <span id="lbl-rph-kelas" class="rtl-arabic text-xs font-bold text-slate-800 shrink-0 text-right">الْفَصْلُ:</span>
-                <span id="out-kelas" contenteditable="true" class="text-[10.5px] font-semibold text-slate-900 text-right outline-none focus:bg-amber-50 px-0.5 rounded whitespace-nowrap" dir="ltr">1 Alfarabi</span>
-              </div>
-            </div>
+            <table class="w-full table-fixed border-collapse border border-slate-400 border-b-0 text-xs" dir="rtl">
+              <colgroup>
+                <col class="w-[27%]">
+                <col class="w-[15%]">
+                <col class="w-[19%]">
+                <col class="w-[21%]">
+                <col class="w-[18%]">
+              </colgroup>
+              <tbody>
+                <tr>
+                  <td class="px-2.5 py-1.5 bg-slate-100 border-l border-slate-400 text-right align-middle">
+                    <span id="lbl-rph-minggu" class="rtl-arabic text-xs sm:text-sm font-bold text-slate-800">الأُسْبُوعُ :</span>
+                    <span id="out-minggu" contenteditable="true" class="text-xs font-extrabold text-indigo-900 outline-none focus:bg-amber-50 px-1 rounded min-w-[18px] whitespace-nowrap">1</span>
+                  </td>
+                  <td class="px-2 py-1.5 bg-slate-50 border-l border-slate-400 text-right align-middle overflow-hidden">
+                    <span id="lbl-rph-hari" class="rtl-arabic text-xs font-bold text-slate-800">الْيَوْمُ:</span>
+                    <span id="out-hari" contenteditable="true" class="text-[10.5px] font-semibold text-slate-900 outline-none focus:bg-amber-50 px-0.5 rounded whitespace-nowrap" dir="ltr">Isnin</span>
+                  </td>
+                  <td class="px-2 py-1.5 bg-slate-50 border-l border-slate-400 text-right align-middle overflow-hidden">
+                    <span id="lbl-rph-tarikh" class="rtl-arabic text-xs font-bold text-slate-800">التَّارِيخُ:</span>
+                    <span id="out-tarikh" contenteditable="true" class="text-[10.5px] font-semibold text-slate-900 outline-none focus:bg-amber-50 px-0.5 rounded whitespace-nowrap" dir="ltr">-</span>
+                  </td>
+                  <td class="px-2 py-1.5 bg-slate-50 border-l border-slate-400 text-right align-middle overflow-hidden">
+                    <span id="lbl-rph-masa" class="rtl-arabic text-xs font-bold text-slate-800">الْوَقْتُ:</span>
+                    <span id="out-masa" contenteditable="true" class="text-[10px] font-semibold text-slate-900 outline-none focus:bg-amber-50 px-0.5 rounded whitespace-nowrap" dir="ltr">8.00 - 9.00 pagi</span>
+                  </td>
+                  <td class="px-2 py-1.5 bg-slate-50 text-right align-middle overflow-hidden">
+                    <span id="lbl-rph-kelas" class="rtl-arabic text-xs font-bold text-slate-800">الْفَصْلُ:</span>
+                    <span id="out-kelas" contenteditable="true" class="text-[10.5px] font-semibold text-slate-900 outline-none focus:bg-amber-50 px-0.5 rounded whitespace-nowrap" dir="ltr">1 Alfarabi</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
 
             <!-- Jadual Utama Kandungan RPH (Lajur Label Tajuk 27% di Bahagian Kanan Jadual) -->
             <table class="w-full table-fixed border-collapse border border-slate-400 text-xs sm:text-sm">
@@ -689,7 +727,7 @@
                 <label for="sel-latihan-bil" class="block text-xs font-bold text-slate-700 mb-1">Bil. Soalan</label>
                 <select id="sel-latihan-bil" onchange="janaSetLatihan()" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold">
                   <option value="5">5 Soalan</option>
-                  <option value="8" selected>8 Soalan</option>
+                  <option value="8" selected="">8 Soalan</option>
                   <option value="10">10 Soalan</option>
                   <option value="12">12 Soalan</option>
                 </select>
@@ -815,7 +853,7 @@
               <p id="out-latihan-sekolah" class="hidden text-xs font-extrabold text-slate-800 uppercase tracking-wide"></p>
               <p id="out-latihan-tajuk-arab" class="rtl-arabic text-xl font-bold text-teal-900 text-center">ورقة العمل التفاعلية — اللغة العربية</p>
               <h3 id="out-latihan-tajuk-bm" class="text-sm sm:text-base font-extrabold text-slate-900 uppercase tracking-wide">LEMBARAN KERJA &amp; LATIHAN PENGUKUHAN BAHASA ARAB</h3>
-              <p id="out-latihan-subtajuk" class="text-xs font-bold text-indigo-800 mt-0.5">-</p>
+              <p id="out-latihan-subtajuk" class="text-xs font-bold text-indigo-800 mt-0.5">BAHASA ARAB TINGKATAN 1</p>
             </div>
 
             <!-- Baris Maklumat Murid -->
@@ -887,7 +925,7 @@
                 </div>
                 <div>
                   <label for="in-buku-tarikh" class="block text-xs font-bold text-slate-700 mb-1">Tarikh Semakan</label>
-                  <input type="date" id="in-buku-tarikh" required class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-semibold">
+                  <input type="date" id="in-buku-tarikh" required="" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-semibold">
                 </div>
               </div>
 
@@ -904,13 +942,13 @@
                 </div>
                 <div>
                   <label for="in-buku-kelas" class="block text-xs font-bold text-slate-700 mb-1">Kelas</label>
-                  <input type="text" id="in-buku-kelas" value="1 Alfarabi" placeholder="Contoh: 1 Alfarabi" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-semibold">
+                  <input type="text" id="in-buku-kelas" value="1 Alfarabi" placeholder="Contoh: 1 Alfarabi" required="" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-semibold">
                 </div>
               </div>
 
               <div>
                 <label for="in-buku-tajuk" class="block text-xs font-bold text-slate-700 mb-1">Tajuk Tugasan / Latihan / Muka Surat</label>
-                <input type="text" id="in-buku-tajuk" placeholder="Contoh: Latihan Kosa Kata التعارف (m/s 12–14)" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm font-semibold">
+                <input type="text" id="in-buku-tajuk" placeholder="Contoh: Latihan Kosa Kata التعارف (m/s 12–14)" required="" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm font-semibold">
               </div>
 
               <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-teal-600 to-indigo-600 hover:from-teal-700 hover:to-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer">
@@ -1189,6 +1227,9 @@
 
           <div class="flex flex-wrap items-center gap-2">
             <input type="text" id="cari-kurikulum" oninput="paparJadual43Minggu(); paparJadualSKSP();" placeholder="Cari minggu, tema, kod SK/SP..." class="px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <button type="button" onclick="bukaModalSuntingTema(-1)" class="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-amber-950 text-xs font-extrabold cursor-pointer">
+              + Tema / Tajuk
+            </button>
             <button type="button" onclick="bukaModalSuntingMinggu(-1)" class="px-3 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold cursor-pointer">
               + Minggu
             </button>
@@ -1202,33 +1243,46 @@
         </div>
 
         <!-- Panel 1: Taburan 43 Minggu -->
-        <div id="sub-minggu43" class="sub-panel block overflow-x-auto rounded-2xl border border-slate-200">
-          <table class="w-full text-left border-collapse">
-            <thead class="bg-slate-100 text-slate-700 text-xs font-extrabold">
-              <tr>
-                <th class="p-3">Minggu</th>
-                <th class="p-3">Tema &amp; Fokus Mingguan</th>
-                <th class="p-3">Kemahiran</th>
-                <th class="p-3 text-right">Standard Kandungan &amp; Pembelajaran</th>
-                <th class="p-3 text-center">Tindakan</th>
-              </tr>
-            </thead>
-            <tbody id="badan-jadual-minggu43" class="divide-y divide-slate-200 text-xs"></tbody>
-          </table>
+        <div id="sub-minggu43" class="sub-panel block space-y-2.5">
+          <!-- Bar Penapis Pantas Tema & Lompat Minggu -->
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 p-2.5 rounded-2xl border border-slate-200">
+            <div class="flex flex-wrap items-center gap-1.5" id="bar-tapis-tema-minggu">
+              <button type="button" onclick="tapisTemaTaburanMinggu('', this)" class="btn-tapis-tema-minggu px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-teal-600 text-white cursor-pointer">Semua (43)</button>
+            </div>
+            <span id="info-paparan-minggu" class="text-[11px] font-bold text-slate-600">Menunjukkan 43 minggu</span>
+          </div>
+
+          <!-- Bekas Jadual dengan Tatalan Dalaman & Pengepala Melekat -->
+          <div class="max-h-[480px] overflow-y-auto overflow-x-auto rounded-2xl border border-slate-200 shadow-inner">
+            <table class="w-full text-left border-collapse">
+              <thead class="sticky top-0 z-10 bg-slate-100/95 backdrop-blur-xs text-slate-700 text-xs font-extrabold shadow-2xs">
+                <tr>
+                  <th class="py-2.5 px-3 whitespace-nowrap">Minggu</th>
+                  <th class="py-2.5 px-3">Tema &amp; Fokus Mingguan</th>
+                  <th class="py-2.5 px-3 whitespace-nowrap">Kemahiran</th>
+                  <th class="py-2.5 px-3 text-right">Standard Kandungan (SK) &amp; Pembelajaran (SP)</th>
+                  <th class="py-2.5 px-3 text-center whitespace-nowrap">Tindakan</th>
+                </tr>
+              </thead>
+              <tbody id="badan-jadual-minggu43" class="divide-y divide-slate-200 text-xs bg-white">
+                <!-- Diisi secara dinamik oleh paparJadual43Minggu() -->
+              </tbody>
+            </table>
+          </div>
         </div>
 
         <!-- Panel 2: Jadual SK & SP -->
-        <div id="sub-sksp" class="sub-panel hidden overflow-x-auto rounded-2xl border border-slate-200">
+        <div id="sub-sksp" class="sub-panel hidden max-h-[480px] overflow-y-auto overflow-x-auto rounded-2xl border border-slate-200 shadow-inner">
           <table class="w-full text-left border-collapse">
-            <thead class="bg-slate-100 text-slate-700 text-xs font-extrabold">
+            <thead class="sticky top-0 z-10 bg-slate-100/95 backdrop-blur-xs text-slate-700 text-xs font-extrabold shadow-2xs">
               <tr>
-                <th class="p-3">Kemahiran</th>
-                <th class="p-3 text-right">Standard Kandungan (SK)</th>
-                <th class="p-3 text-right">Standard Pembelajaran (SP)</th>
-                <th class="p-3 text-center">Tindakan</th>
+                <th class="py-2.5 px-3">Kemahiran</th>
+                <th class="py-2.5 px-3 text-right">Standard Kandungan (SK)</th>
+                <th class="py-2.5 px-3 text-right">Standard Pembelajaran (SP)</th>
+                <th class="py-2.5 px-3 text-center">Tindakan</th>
               </tr>
             </thead>
-            <tbody id="badan-jadual-sksp" class="divide-y divide-slate-200 text-xs"></tbody>
+            <tbody id="badan-jadual-sksp" class="divide-y divide-slate-200 text-xs bg-white"></tbody>
           </table>
         </div>
 
@@ -1237,89 +1291,6 @@
 
         <!-- Panel 4: Standard Prestasi -->
         <div id="sub-tp" class="sub-panel hidden space-y-4"></div>
-      </div>
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- MODUL 5: PANEL PEMANTAUAN ADMIN / KETUA PANITIA           -->
-    <!-- ========================================================= -->
-    <section id="modul-admin" class="space-y-6 hidden">
-      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-indigo-200 space-y-5">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-slate-200">
-          <div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <h2 class="text-base sm:text-lg font-extrabold text-indigo-950">🛡️ Panel Pemantauan Admin &amp; Ketua Panitia</h2>
-              <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-900 text-xs font-extrabold">Berpusat Google Drive</span>
-            </div>
-            <p class="text-xs text-slate-600 mt-1">Pantau penghantaran RPH semua guru panitia mengikut subfolder nama guru secara automatik.</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <a id="link-folder-induk-admin" href="#" target="_blank" rel="noopener" class="hidden px-3.5 py-2 rounded-xl bg-amber-300 hover:bg-amber-200 text-amber-950 text-xs font-extrabold shadow-xs cursor-pointer">
-              📂 Buka Folder Induk Drive
-            </a>
-            <button type="button" onclick="kongsikanPautanUntukGuru()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-xs cursor-pointer">
-              🔗 Salin Pautan Guru Panitia
-            </button>
-            <button type="button" id="btn-segerak-admin" onclick="muatLogRPHAdminDariGoogleSheets()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-xs cursor-pointer">
-              🔄 Segerak Rekod Guru
-            </button>
-          </div>
-        </div>
-
-        <!-- Kad Ringkasan Statistik Panitia -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200">
-            <p class="text-xs font-extrabold text-indigo-800 uppercase">👨‍🏫 Guru Aktif Menghantar</p>
-            <p id="stat-admin-bil-guru" class="text-2xl font-extrabold text-indigo-950 mt-1">0 Guru</p>
-          </div>
-          <div class="p-4 rounded-2xl bg-teal-50 border border-teal-200">
-            <p class="text-xs font-extrabold text-teal-800 uppercase">📄 Jumlah RPH Diterima</p>
-            <p id="stat-admin-bil-rph" class="text-2xl font-extrabold text-teal-950 mt-1">0 Fail PDF</p>
-          </div>
-          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
-            <p class="text-xs font-extrabold text-amber-800 uppercase">⚙️ Status Sambungan Admin</p>
-            <p id="stat-admin-status" class="text-xs font-extrabold text-amber-950 mt-1.5">Sedia disegerakkan</p>
-          </div>
-        </div>
-
-        <!-- Panduan Ringkas Kongsi Kepada Guru Lain -->
-        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-1.5">
-          <p class="font-extrabold text-slate-900">📌 Cara Berkongsi Dashboard Ini Kepada Guru Panitia:</p>
-          <p>1. Klik butang <strong>🔗 Salin Pautan Guru Panitia</strong> di atas dan hantarkan pautan tersebut ke kumpulan WhatsApp / Telegram Panitia.</p>
-          <p>2. Minta setiap guru membuka pautan tersebut, klik <strong>Tetapan</strong>, isikan <strong>Nama Guru</strong> mereka, dan klik <strong>Simpan Tetapan</strong> (URL Web App Admin telah dipautkan secara automatik dalam pautan kongsi!).</p>
-          <p>3. Setiap kali guru menekan <strong>Ke Google Drive</strong>, fail PDF mereka akan terus masuk ke subfolder nama guru masing-masing dan dipaparkan dalam jadual di bawah.</p>
-        </div>
-
-        <!-- Penapis & Carian Rekod Guru -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <select id="tapis-admin-guru" onchange="paparJadualLogAdmin()" class="px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold text-slate-800">
-            <option value="">Semua Guru Panitia</option>
-          </select>
-          <input type="text" id="cari-admin-log" oninput="paparJadualLogAdmin()" placeholder="Cari nama guru, minggu, kelas atau tema..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
-        </div>
-
-        <!-- Jadual Log Penghantaran RPH Guru -->
-        <div class="max-h-[440px] overflow-y-auto overflow-x-auto rounded-2xl border border-slate-200">
-          <table class="w-full text-left border-collapse">
-            <thead class="sticky top-0 z-10 bg-slate-100 text-slate-700 text-[11px] font-extrabold">
-              <tr>
-                <th class="py-2.5 px-3">Masa Hantar</th>
-                <th class="py-2.5 px-3">Nama Guru</th>
-                <th class="py-2.5 px-3">Tingkatan &amp; Minggu</th>
-                <th class="py-2.5 px-3">Kelas &amp; Tarikh PdPc</th>
-                <th class="py-2.5 px-3">Tema &amp; SP</th>
-                <th class="py-2.5 px-3 text-center">Fail PDF</th>
-              </tr>
-            </thead>
-            <tbody id="badan-log-admin" class="divide-y divide-slate-200 text-xs bg-white">
-              <tr>
-                <td colspan="6" class="p-6 text-center text-xs text-slate-500">
-                  Klik butang <strong>🔄 Segerak Rekod Guru</strong> di atas untuk memaparkan senarai RPH yang telah dihantar oleh guru-guru panitia.
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
       </div>
     </section>
 
@@ -1333,7 +1304,7 @@
       <div class="bg-gradient-to-r from-teal-600 to-cyan-600 text-white px-6 py-4 flex items-center justify-between">
         <div>
           <h3 id="modal-sunting-tajuk" class="text-base font-extrabold">Sunting Data</h3>
-          <p id="modal-sunting-subtajuk" class="text-xs text-teal-50 opacity-90">-</p>
+          <p id="modal-sunting-subtajuk" class="text-xs text-teal-50 opacity-90">Pangkalan Data Kurikulum</p>
         </div>
         <button type="button" onclick="tutupModalSunting()" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white font-bold flex items-center justify-center cursor-pointer">
           ✕
@@ -1526,7 +1497,7 @@
   <div id="toast-box" class="no-print fixed bottom-5 right-5 z-50 max-w-sm toast-anim hidden">
     <div class="bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-teal-500/40 flex items-center gap-2.5 text-xs sm:text-sm font-semibold">
       <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
-      <span id="toast-msg">-</span>
+      <span id="toast-msg"></span>
     </div>
   </div>
 
@@ -1889,8 +1860,7 @@
     let karakterDipilih = new Set(['Penyayang', 'Berdaya Tahan', 'Beradab & Berakhlak Mulia']);
     let emkDipilih = new Set(['Bahasa', 'Nilai Murni']);
     let timerToast = null;
-
-    // Pengurusan Keadaan Tingkatan Aktif & Penyimpanan Data Mengikut Tingkatan
+    let temaTapisMingguAktif = '';
     const KUNCI_TINGKATAN_AKTIF = 'kp2027_ba_tingkatan_aktif_v1';
     let tingkatanAktif = 1;
     let konteksSunting = null;
@@ -1902,158 +1872,403 @@
       tp: JSON.parse(JSON.stringify(STANDARD_PRESTASI_KEMAHIRAN))
     };
 
-    const DATA_TEMA_T2_T3 = {
-      2: [
+    const DATA_DSKP_T2 = {
+      tema: [
         {
-          id: 't2_t1', arab: 'تَعَالَوْا نَتَعَرَّفْ', bm: 'Mari Berkenalan', tajukArab: 'الوحدة الأولى', tajukBm: 'Tajuk 1 (Tingkatan 2)', warnaKad: 'from-sky-600 to-cyan-600', mingguRange: 'Minggu 1 – 5',
+          id: 't2_s1',
+          arab: 'الْأَنْشِطَةُ فِي الْمَكْتَبَةِ (التَّعْلِيمِيُّ)',
+          bm: 'Aktiviti di Perpustakaan (Domain Pendidikan)',
+          tajukArab: 'الْمَوْقِفُ ١: الْأَنْشِطَةُ فِي الْمَكْتَبَةِ',
+          tajukBm: 'Situasi 1: Aktiviti di Perpustakaan',
+          warnaKad: 'from-sky-600 to-cyan-600',
+          mingguRange: 'Minggu 1 – 6',
           kosakata: [
-            { arab: 'تَعَالَوْا نَتَعَرَّفْ', bm: 'Mari kita berkenalan' },
-            { arab: 'صَدِيقٌ جَدِيدٌ', bm: 'Kawan baharu' },
-            { arab: 'مِنْ أَيْنَ أَنْتَ؟', bm: 'Dari manakah kamu?' },
-            { arab: 'أَنَا مِنْ مَالِيزِيَا', bm: 'Saya dari Malaysia' },
-            { arab: 'هِيَايَتِي الْمُفَضَّلَةُ', bm: 'Hobi kegemaran saya' },
-            { arab: 'سُرِرْتُ بِلِقَائِكَ', bm: 'Gembira bertemu denganmu' }
+            { arab: 'يَسْتَعِيرُ / يُرْجِعُ الْكُتُبَ', bm: 'Meminjam / Memulangkan buku' },
+            { arab: 'بِطَاقَةُ إِعَارَةِ الْكُتُبِ', bm: 'Kad pinjaman buku' },
+            { arab: 'الْمَرَاجِعُ وَالْمَجَلَّاتُ', bm: 'Buku rujukan & majalah' },
+            { arab: 'نِظَامُ الْمَكْتَبَةِ', bm: 'Peraturan perpustakaan' },
+            { arab: 'الْهُدُوءُ / مَمْنُوعُ الضَّوْضَاءِ', bm: 'Ketenangan / Dilarang bising' },
+            { arab: 'الْمُسْتَعِيرُ / الْغَرَامَةُ', bm: 'Peminjam / Denda' }
           ]
         },
         {
-          id: 't2_t2', arab: 'فِي أَيِّ فِرْقَةٍ تَشْتَرِكُ؟', bm: 'Unit Beruniform / Persatuan', tajukArab: 'الوحدة الثانية', tajukBm: 'Tajuk 2 (Tingkatan 2)', warnaKad: 'from-emerald-600 to-teal-600', mingguRange: 'Minggu 6 – 10',
+          id: 't2_s2',
+          arab: 'الِاحْتِفَالُ بِعِيدِ الْأَضْحَى (الشَّخْصِيُّ)',
+          bm: 'Sambutan Hari Raya Aidiladha (Domain Personal)',
+          tajukArab: 'الْمَوْقِفُ ٢: الِاحْتِفَالُ بِعِيدِ الْأَضْحَى',
+          tajukBm: 'Situasi 2: Sambutan Hari Raya Aidiladha',
+          warnaKad: 'from-emerald-600 to-teal-600',
+          mingguRange: 'Minggu 7 – 12',
           kosakata: [
-            { arab: 'فِرْقَةُ الْكَشَّافَةِ', bm: 'Pasukan Pengakap' },
-            { arab: 'الْهِلَالُ الْأَحْمَرُ', bm: 'Bulan Sabit Merah' },
-            { arab: 'فِرْقَةُ الْمُرْشِدَاتِ', bm: 'Pandu Puteri' },
-            { arab: 'فِرْقَةُ الشُّرْطَةِ', bm: 'Kadet Polis' },
-            { arab: 'نَشَاطٌ لَاصَفِّيٌّ', bm: 'Aktiviti kokurikulum' },
-            { arab: 'مُعَسْكَرٌ تَدْرِيبِيٌّ', bm: 'Kem latihan' }
+            { arab: 'الْأُضْحِيَةُ / الْأَنْعَامُ', bm: 'Korban / Haiwan ternakan' },
+            { arab: 'صَلَاةُ الْعِيدِ / يُكَبِّرُ', bm: 'Solat sunat Aidiladha / Bertakbir' },
+            { arab: 'صِلَةُ الرَّحِمِ', bm: 'Silaturahim' },
+            { arab: 'الْفُقَرَاءُ وَالْمَسَاكِينُ', bm: 'Fakir dan miskin' },
+            { arab: 'يَذْبَحُ / يُوَزِّعُ اللُّحُومَ', bm: 'Menyembelih / Mengagihkan daging' },
+            { arab: 'يَتَبَادَلُ التَّهَانِي', bm: 'Saling bertukar ucapan tahniah' }
           ]
         },
         {
-          id: 't2_t3', arab: 'هَذَا هُوَ الْعَالَمُ', bm: 'Inilah Dunia (Alam & Geografi)', tajukArab: 'الوحدة الثالثة', tajukBm: 'Tajuk 3 (Tingkatan 2)', warnaKad: 'from-amber-600 to-orange-600', mingguRange: 'Minggu 11 – 15',
+          id: 't2_s3',
+          arab: 'الرِّحْلَةُ الْعِلْمِيَّةُ إِلَى حَدِيقَةِ الْحَيَوَانَاتِ (التَّعْلِيمِيُّ)',
+          bm: 'Lawatan Sambil Belajar ke Zoo (Domain Pendidikan)',
+          tajukArab: 'الْمَوْقِفُ ٣: الرِّحْلَةُ الْعِلْمِيَّةُ إِلَى حَدِيقَةِ الْحَيَوَانَاتِ',
+          tajukBm: 'Situasi 3: Lawatan Sambil Belajar ke Zoo',
+          warnaKad: 'from-amber-600 to-orange-600',
+          mingguRange: 'Minggu 13 – 18',
           kosakata: [
-            { arab: 'جَبَلٌ مُرْتَفِعٌ', bm: 'Gunung yang tinggi' },
-            { arab: 'نَهْرٌ طَوِيلٌ', bm: 'Sungai yang panjang' },
-            { arab: 'بَحْرٌ وَاسِعٌ', bm: 'Laut yang luas' },
-            { arab: 'غَابَةٌ كَثِيفَةٌ', bm: 'Hutan yang tebal' },
-            { arab: 'الْكُرَةُ الْأَرْضِيَّةُ', bm: 'Bumi' },
-            { arab: 'طَبِيعَةٌ جَمِيلَةٌ', bm: 'Alam semula jadi yang indah' }
+            { arab: 'حَدِيقَةُ الْحَيَوَانَاتِ', bm: 'Taman haiwan / Zoo' },
+            { arab: 'الْحَيَوَانَاتُ الْأَلِيفَةُ وَالْمُفْتَرِسَةُ', bm: 'Haiwan jinak & buas' },
+            { arab: 'الثَّدْيِيَّاتُ وَالزَّوَاحِفُ', bm: 'Mamalia & reptilia' },
+            { arab: 'الزَّرَافَةُ / الْأَسَدُ / الْفِيلُ', bm: 'Zirafah / Singa / Gajah' },
+            { arab: 'حَارِسُ الْحَدِيقَةِ / مُشْرِفُ الرِّحْلَةِ', bm: 'Penjaga zoo / Penyelia lawatan' },
+            { arab: 'أَكْبَرُ مِنْ / أَطْوَلُ مِنْ', bm: 'Lebih besar daripada / Lebih tinggi daripada' }
           ]
         },
         {
-          id: 't2_t4', arab: 'عَلَى مَائِدَةِ الطَّعَامِ', bm: 'Di Meja Makan', tajukArab: 'الوحدة الرابعة', tajukBm: 'Tajuk 4 (Tingkatan 2)', warnaKad: 'from-violet-600 to-purple-700', mingguRange: 'Minggu 16 – 20',
+          id: 't2_s4',
+          arab: 'التَّجَوُّلُ عَبْرَ الْإِنْتَرْنِت (الشَّخْصِيُّ)',
+          bm: 'Melayari Internet (Domain Personal)',
+          tajukArab: 'الْمَوْقِفُ ٤: التَّجَوُّلُ عَبْرَ الْإِنْتَرْنِت',
+          tajukBm: 'Situasi 4: Melayari Internet',
+          warnaKad: 'from-violet-600 to-purple-700',
+          mingguRange: 'Minggu 19 – 24',
           kosakata: [
-            { arab: 'مَائِدَةُ الطَّعَامِ', bm: 'Meja makan' },
-            { arab: 'أَرُزٌّ مَقْلِيٌّ', bm: 'Nasi goreng' },
-            { arab: 'دَجَاجٌ مَشْوِيٌّ', bm: 'Ayam panggang' },
-            { arab: 'فَوَاكِهُ طَازَجَةٌ', bm: 'Buah-buahan segar' },
-            { arab: 'عَصِيرُ الْبُرْتُقَالِ', bm: 'Jus oren' },
-            { arab: 'بِالْهَنَاءِ وَالشِّفَاءِ', bm: 'Selamat menjamu selera' }
+            { arab: 'شَبَكَةُ الْإِنْتَرْنِت / الْمَوْقِعُ', bm: 'Rangkaian internet / Laman web' },
+            { arab: 'الْبَرِيدُ الْإِلِكْتُرُونِيُّ', bm: 'E-mel' },
+            { arab: 'يَتَصَفَّحُ / يَبْحَثُ عَنِ الْمَعْلُومَاتِ', bm: 'Melayari / Mencari maklumat' },
+            { arab: 'يُحَمِّلُ / يُرْسِلُ', bm: 'Memuat turun / Menghantar' },
+            { arab: 'الْأَلْعَابُ التَّعْلِيمِيَّةُ', bm: 'Permainan pendidikan' },
+            { arab: 'الْإِيجَابِيُّ وَالسَّلْبِيُّ', bm: 'Positif dan negatif' }
           ]
         },
         {
-          id: 't2_t5', arab: 'أَيْنَ تَقْضِي عُطْلَتَكَ؟', bm: 'Di Mana Kamu Menghabiskan Cuti?', tajukArab: 'الوحدة الخامسة', tajukBm: 'Tajuk 5 (Tingkatan 2)', warnaKad: 'from-sky-600 to-indigo-600', mingguRange: 'Minggu 21 – 26',
+          id: 't2_s5',
+          arab: 'مُسَاعَدَةُ الْجَارِ الْمِسْكِينِ (الِاجْتِمَاعِيُّ)',
+          bm: 'Membantu Jiran yang Susah (Domain Sosial)',
+          tajukArab: 'الْمَوْقِفُ ٥: مُسَاعَدَةُ الْجَارِ الْمِسْكِينِ',
+          tajukBm: 'Situasi 5: Membantu Jiran yang Susah',
+          warnaKad: 'from-sky-600 to-indigo-600',
+          mingguRange: 'Minggu 25 – 30',
           kosakata: [
-            { arab: 'عُطْلَةٌ مَدْرَسِيَّةٌ', bm: 'Cuti sekolah' },
-            { arab: 'شَاطِئُ الْبَحْرِ', bm: 'Pantai laut' },
-            { arab: 'حَدِيقَةُ الْحَيَوَانَاتِ', bm: 'Zoo' },
-            { arab: 'الْمَتْحَفُ الْوَطَنِيُّ', bm: 'Muzium Negara' },
-            { arab: 'رِحْلَةٌ عَائِلِيَّةٌ', bm: 'Percutian keluarga' },
-            { arab: 'مَنَاظِرُ خَلَّابَةٌ', bm: 'Pemandangan menawan' }
+            { arab: 'الْجَارُ الْمِسْكِينُ / الْيَتِيمُ', bm: 'Jiran yang miskin / Anak yatim' },
+            { arab: 'التَّعَاوُنُ / يُسَاعِدُ', bm: 'Kerjasama / Membantu' },
+            { arab: 'الِاحْتِيَاجَاتُ الْيَوْمِيَّةُ', bm: 'Keperluan harian' },
+            { arab: 'الصَّدَقَةُ / يُنْفِقُ', bm: 'Sedekah / Membelanjakan' },
+            { arab: 'الْحَيُّ السَّكَنِيُّ', bm: 'Kawasan kejiranan' },
+            { arab: 'الْمَسْؤُولِيَّةُ / الْمَحَبَّةُ', bm: 'Tanggungjawab / Kasih sayang' }
           ]
         },
         {
-          id: 't2_t6', arab: 'الْوَقْتُ كَالذَّهَبِ', bm: 'Masa Itu Emas', tajukArab: 'الوحدة السادسة', tajukBm: 'Tajuk 6 (Tingkatan 2)', warnaKad: 'from-emerald-600 to-cyan-700', mingguRange: 'Minggu 27 – 32',
+          id: 't2_s6',
+          arab: 'الْمِهْرَجَانُ الرِّيَاضِيُّ (التَّعْلِيمِيُّ)',
+          bm: 'Kejohanan Sukan Sekolah (Domain Pendidikan)',
+          tajukArab: 'الْمَوْقِفُ ٦: الْمِهْرَجَانُ الرِّيَاضِيُّ',
+          tajukBm: 'Situasi 6: Kejohanan Sukan Sekolah',
+          warnaKad: 'from-emerald-600 to-cyan-700',
+          mingguRange: 'Minggu 31 – 35',
           kosakata: [
-            { arab: 'الْوَقْتُ كَالذَّهَبِ', bm: 'Masa itu ibarat emas' },
-            { arab: 'جَدْوَلٌ يَوْمِيٌّ', bm: 'Jadual harian' },
-            { arab: 'السَّاعَةُ السَّابِعَةُ', bm: 'Pukul tujuh' },
-            { arab: 'مُبَكِّراً', bm: 'Awal' },
-            { arab: 'تَنْظِيمُ الْوَقْتِ', bm: 'Pengurusan masa' },
-            { arab: 'لَا تُؤَجِّلْ عَمَلَ الْيَوْمِ', bm: 'Jangan tangguh kerja hari ini' }
+            { arab: 'الْمِهْرَجَانُ الرِّيَاضِيُّ', bm: 'Kejohanan sukan' },
+            { arab: 'سِبَاقُ الْعَدْوِ / الْقَفْزُ الْعَالِي', bm: 'Lumba lari / Lompat tinggi' },
+            { arab: 'رَمْيُ الرُّمْحِ / رَمْيُ الْجُلَّةِ', bm: 'Rejam lembing / Lontar peluru' },
+            { arab: 'الْمِيدَالِيَّاتُ الذَّهَبِيَّةُ وَالْفِضِّيَّةُ', bm: 'Pingat emas dan perak' },
+            { arab: 'اللَّاعِبُ الرِّيَاضِيُّ / الْحُكَّامُ', bm: 'Atlet sukan / Pengadil' },
+            { arab: 'رُوحُ التَّنَافُسِ / يَفُوزُ', bm: 'Semangat kesukanan / Menang' }
           ]
         },
         {
-          id: 't2_t7', arab: 'نَحْنُ مُتَمَيِّزُونَ', bm: 'Kami Cemerlang', tajukArab: 'الوحدة السابعة', tajukBm: 'Tajuk 7 (Tingkatan 2)', warnaKad: 'from-amber-600 to-rose-600', mingguRange: 'Minggu 33 – 38',
+          id: 't2_s7',
+          arab: 'مُقَابَلَةُ الطَّبِيبِ (الْمِهَنِيُّ)',
+          bm: 'Berjumpa Doktor (Domain Pekerjaan)',
+          tajukArab: 'الْمَوْقِفُ ٧: مُقَابَلَةُ الطَّبِيبِ',
+          tajukBm: 'Situasi 7: Berjumpa Doktor',
+          warnaKad: 'from-amber-600 to-rose-600',
+          mingguRange: 'Minggu 36 – 39',
           kosakata: [
-            { arab: 'طَالِبٌ مُجْتَهِدٌ', bm: 'Pelajar yang rajin' },
-            { arab: 'نَجَاحٌ بَاهِرٌ', bm: 'Kejayaan cemerlang' },
-            { arab: 'مُسَابَقَةٌ عِلْمِيَّةٌ', bm: 'Pertandingan ilmiah' },
-            { arab: 'جَائِزَةٌ كُبْرَى', bm: 'Hadiah utama' },
-            { arab: 'الْمُثَابَرَةُ', bm: 'Ketekunan' },
-            { arab: 'مَن جَدَّ وَجَدَ', bm: 'Siapa berusaha dia berjaya' }
+            { arab: 'الطَّبِيبُ / الْمُمَرِّضَةُ / الْمَرِيضُ', bm: 'Doktor / Jururawat / Pesakit' },
+            { arab: 'السَّمَّاعَةُ / مِقْيَاسُ الْحَرَارَةِ', bm: 'Stetoskop / Termometer' },
+            { arab: 'الدَّوَاءُ / الْمِحْقَنُ / الضِّمَادَةُ', bm: 'Ubat / Picagari / Pembalut luka' },
+            { arab: 'الْحُمَّى / الصُّدَاعُ / الزُّكَامُ', bm: 'Demam / Sakit kepala / Selesema' },
+            { arab: 'يَفْحَصُ / يُعَالِجُ / يَنْصَحُ', bm: 'Memeriksa / Merawat / Menasihati' },
+            { arab: 'سَيَّارَةُ الْإِسْعَافِ / الْمُسْتَشْفَى', bm: 'Ambulans / Hospital' }
           ]
         },
         {
-          id: 't2_t8', arab: 'حَافِظُوا عَلَى الْبِيئَةِ', bm: 'Peliharalah Alam Sekitar', tajukArab: 'الوحدة الثامنة', tajukBm: 'Tajuk 8 (Tingkatan 2)', warnaKad: 'from-teal-600 to-emerald-700', mingguRange: 'Minggu 39 – 43',
+          id: 't2_s8',
+          arab: 'اسْتِعْمَالُ الْمِيَاهِ (الِاجْتِمَاعِيُّ)',
+          bm: 'Penggunaan Air (Domain Sosial)',
+          tajukArab: 'الْمَوْقِفُ ٨: اسْتِعْمَالُ الْمِيَاهِ',
+          tajukBm: 'Situasi 8: Penggunaan Air',
+          warnaKad: 'from-teal-600 to-emerald-700',
+          mingguRange: 'Minggu 40 – 43',
           kosakata: [
-            { arab: 'نَظَافَةُ الْبِيئَةِ', bm: 'Kebersihan alam sekitar' },
-            { arab: 'إِعَادَةُ التَّدْوِيرِ', bm: 'Kitar semula' },
-            { arab: 'زِرَاعَةُ الْأَشْجَارِ', bm: 'Menanam pokok' },
-            { arab: 'سَلَّةُ الْمُهْمَلَاتِ', bm: 'Tong sampah' },
-            { arab: 'تَلَوُّثُ الْهَوَاءِ', bm: 'Pencemaran udara' },
-            { arab: 'بِيئَةٌ صِحِّيَّةٌ', bm: 'Persekitaran yang sihat' }
+            { arab: 'الْمِيَاهُ نِعْمَةٌ', bm: 'Air adalah nikmat' },
+            { arab: 'مَصْدَرُ / مَنْبَعُ الْمِيَاهِ', bm: 'Sumber / Mata air' },
+            { arab: 'الْبَحْرُ / النَّهْرُ / الْحَنَفِيَّةُ', bm: 'Laut / Sungai / Paip air' },
+            { arab: 'يُبَذِّرُ / يُحَافِظُ / يُلَوِّثُ', bm: 'Membazir / Memelihara / Mencemarkan' },
+            { arab: 'يَسْقِي الزَّرْعَ / يَغْسِلُ', bm: 'Menyiram tanaman / Membasuh' },
+            { arab: 'حَمْلَةُ تَرْشِيدِ الْمِيَاهِ', bm: 'Kempen penjimatan air' }
           ]
         }
       ],
-      3: [
+      kurikulum: [
+        { kemahiranId: 'istima', skKod: '1.1', skArab: 'الاستماع إلى الكلمات والاستجابة لها حسب المواقف', skBm: 'Mendengar perkataan dan memberi respons mengikut situasi', spKod: '1.1.1', spArab: 'تعيين الأفعال المسموعة المتكونة من الماضي والمضارع والأمر للضمائر المحددة.', spBm: 'Menentukan kata kerja yang didengar (Madhi, Mudhari, Amar).' },
+        { kemahiranId: 'istima', skKod: '1.1', skArab: 'الاستماع إلى الكلمات والاستجابة لها حسب المواقف', skBm: 'Mendengar perkataan dan memberi respons mengikut situasi', spKod: '1.1.2', spArab: 'تعيين الأسماء المسموعة مع التركيز على اسم الفاعل لفعل ثلاثي مجرد صحيح سالم ومهموز.', spBm: 'Menentukan kata nama yang didengar dengan fokus kepada Isim Fa’il.' },
+        { kemahiranId: 'istima', skKod: '1.1', skArab: 'الاستماع إلى الكلمات والاستجابة لها حسب المواقف', skBm: 'Mendengar perkataan dan memberi respons mengikut situasi', spKod: '1.1.3', spArab: 'التوفيق بين الكلمات المسموعة والكلمات المكتوبة.', spBm: 'Memadankan perkataan yang didengar dengan perkataan bertulis.' },
+        { kemahiranId: 'istima', skKod: '1.1', skArab: 'الاستماع إلى الكلمات والاستجابة لها حسب المواقف', skBm: 'Mendengar perkataan dan memberi respons mengikut situasi', spKod: '1.1.4', spArab: 'الاستماع إلى الكلمات والإتيان بمعانيها.', spBm: 'Mendengar perkataan dan menyatakan maknanya.' },
+        { kemahiranId: 'istima', skKod: '1.1', skArab: 'الاستماع إلى الكلمات والاستجابة لها حسب المواقف', skBm: 'Mendengar perkataan dan memberi respons mengikut situasi', spKod: '1.1.5', spArab: 'الاستماع إلى الكلمات وتصنيفها من حيث الصوت والدلالة.', spBm: 'Mendengar perkataan dan mengelaskannya dari segi bunyi dan makna.' },
+        { kemahiranId: 'istima', skKod: '1.2', skArab: 'الاستماع إلى التراكيب والاستجابة لها حسب المواقف', skBm: 'Mendengar rangkai kata dan memberi respons mengikut situasi', spKod: '1.2.1', spArab: 'تعيين التراكيب المسموعة مع التركيز على التركيب الإضافي والنعتي واسم التفضيل "أفعل من".', spBm: 'Menentukan rangkai kata Idhafi, Na’ti dan Isim Tafdhil yang didengar.' },
+        { kemahiranId: 'istima', skKod: '1.2', skArab: 'الاستماع إلى التراكيب والاستجابة لها حسب المواقف', skBm: 'Mendengar rangkai kata dan memberi respons mengikut situasi', spKod: '1.2.2', spArab: 'التوفيق بين التراكيب المسموعة والتراكيب المكتوبة.', spBm: 'Memadankan rangkai kata yang didengar dengan yang bertulis.' },
+        { kemahiranId: 'istima', skKod: '1.2', skArab: 'الاستماع إلى التراكيب والاستجابة لها حسب المواقف', skBm: 'Mendengar rangkai kata dan memberi respons mengikut situasi', spKod: '1.2.3', spArab: 'الاستماع إلى التراكيب والإتيان بمعانيها.', spBm: 'Mendengar rangkai kata dan menyatakan maknanya.' },
+        { kemahiranId: 'istima', skKod: '1.2', skArab: 'الاستماع إلى التراكيب والاستجابة لها حسب المواقف', skBm: 'Mendengar rangkai kata dan memberi respons mengikut situasi', spKod: '1.2.4', spArab: 'الاستماع إلى التراكيب وتصنيفها إضافية ونعتية.', spBm: 'Mendengar rangkai kata dan mengelaskannya kepada Idhafi dan Na’ti.' },
+        { kemahiranId: 'istima', skKod: '1.3', skArab: 'الاستماع إلى الجمل المفيدة المتكونة من ست كلمات على الحد الأقصى والاستجابة لها حسب المواقف', skBm: 'Mendengar ayat lengkap (maksimum 6 perkataan) dan memberi respons', spKod: '1.3.1', spArab: 'تعيين الجمل المسموعة مع التركيز على الجمل وفق القوالب.', spBm: 'Menentukan ayat yang didengar berdasarkan pola ayat yang ditetapkan.' },
+        { kemahiranId: 'istima', skKod: '1.3', skArab: 'الاستماع إلى الجمل المفيدة المتكونة من ست كلمات على الحد الأقصى والاستجابة لها حسب المواقف', skBm: 'Mendengar ayat lengkap (maksimum 6 perkataan) dan memberi respons', spKod: '1.3.2', spArab: 'التوفيق بين الجمل المسموعة والجمل المكتوبة.', spBm: 'Memadankan ayat yang didengar dengan ayat bertulis.' },
+        { kemahiranId: 'istima', skKod: '1.3', skArab: 'الاستماع إلى الجمل المفيدة المتكونة من ست كلمات على الحد الأقصى والاستجابة لها حسب المواقف', skBm: 'Mendengar ayat lengkap (maksimum 6 perkataan) dan memberi respons', spKod: '1.3.3', spArab: 'الاستماع إلى الجمل الخبرية وإظهار الفهم لها.', spBm: 'Mendengar ayat penyata dan menunjukkan kefahaman terhadapnya.' },
+        { kemahiranId: 'istima', skKod: '1.3', skArab: 'الاستماع إلى الجمل المفيدة المتكونة من ست كلمات على الحد الأقصى والاستجابة لها حسب المواقف', skBm: 'Mendengar ayat lengkap (maksimum 6 perkataan) dan memberi respons', spKod: '1.3.4', spArab: 'الاستجابة للجمل الإنشائية المسموعة (النداء، الاستفهام، الأوامر والنواهي، التحيات والمجاملات).', spBm: 'Memberi respons terhadap ayat seruan, tanya, suruhan/larangan dan ucapan.' },
+        { kemahiranId: 'istima', skKod: '1.4', skArab: 'الاستماع إلى الفقرة البسيطة (الجمل المترابطة) المتكونة من خمس جمل على الحد الأقصى والاستجابة لها حسب المواقف', skBm: 'Mendengar perenggan mudah (maksimum 5 ayat) dan memberi respons', spKod: '1.4.1', spArab: 'التوفيق بين الفقرة المسموعة والفقرة المكتوبة.', spBm: 'Memadankan perenggan yang didengar dengan perenggan bertulis.' },
+        { kemahiranId: 'istima', skKod: '1.4', skArab: 'الاستماع إلى الفقرة البسيطة (الجمل المترابطة) المتكونة من خمس جمل على الحد الأقصى والاستجابة لها حسب المواقف', skBm: 'Mendengar perenggan mudah (maksimum 5 ayat) dan memberi respons', spKod: '1.4.2', spArab: 'الاستماع إلى الفقرة وتحديد النقاط الرئيسة والفرعية فيها.', spBm: 'Mendengar perenggan serta menentukan isi utama dan isi sampingan.' },
+        { kemahiranId: 'istima', skKod: '1.4', skArab: 'الاستماع إلى الفقرة البسيطة (الجمل المترابطة) المتكونة من خمس جمل على الحد الأقصى والاستجابة لها حسب المواقف', skBm: 'Mendengar perenggan mudah (maksimum 5 ayat) dan memberi respons', spKod: '1.4.3', spArab: 'الاستماع إلى التوجيهات وتطبيقها.', spBm: 'Mendengar arahan/panduan dan melaksanakannya.' },
+        { kemahiranId: 'istima', skKod: '1.4', skArab: 'الاستماع إلى الفقرة البسيطة (الجمل المترابطة) المتكونة من خمس جمل على الحد الأقصى والاستجابة لها حسب المواقف', skBm: 'Mendengar perenggan mudah (maksimum 5 ayat) dan memberi respons', spKod: '1.4.4', spArab: 'الاستماع إلى الإعلانات وإظهار الفهم لها.', spBm: 'Mendengar pengumuman dan menunjukkan kefahaman.' },
+        { kemahiranId: 'istima', skKod: '1.4', skArab: 'الاستماع إلى الفقرة البسيطة (الجمل المترابطة) المتكونة من خمس جمل على الحد الأقصى والاستجابة لها حسب المواقف', skBm: 'Mendengar perenggan mudah (maksimum 5 ayat) dan memberi respons', spKod: '1.4.5', spArab: 'الاستماع إلى الحوارات والاشتراك فيها.', spBm: 'Mendengar dialog dan mengambil bahagian di dalamnya.' },
+        { kemahiranId: 'kalam', skKod: '2.1', skArab: 'نطق الكلمات نطقا عربيا واستخدامها شفهيا حسب المواقف', skBm: 'Menyebut perkataan Arab dan menggunakannya secara lisan mengikut situasi', spKod: '2.1.1', spArab: 'نطق الكلمات نطقًا صحيحًا من حيث صفات الحروف ومخارجها والصوامت والصوائت.', spBm: 'Menyebut perkataan dengan makhraj, sifat huruf, konsonan dan vokal yang betul.' },
+        { kemahiranId: 'kalam', skKod: '2.1', skArab: 'نطق الكلمات نطقا عربيا واستخدامها شفهيا حسب المواقف', skBm: 'Menyebut perkataan Arab dan menggunakannya secara lisan mengikut situasi', spKod: '2.1.2', spArab: 'نطق الكلمات بالنبرات والسكتات الصحيحة.', spBm: 'Menyebut perkataan dengan tekanan suara dan hentian yang betul.' },
+        { kemahiranId: 'kalam', skKod: '2.1', skArab: 'نطق الكلمات نطقا عربيا واستخدامها شفهيا حسب المواقف', skBm: 'Menyebut perkataan Arab dan menggunakannya secara lisan mengikut situasi', spKod: '2.1.3', spArab: 'الاستخدام الشفهي للأفعال المتكونة من الماضي والمضارع والأمر للضمائر المحددة.', spBm: 'Menggunakan kata kerja Madhi, Mudhari dan Amar secara lisan.' },
+        { kemahiranId: 'kalam', skKod: '2.1', skArab: 'نطق الكلمات نطقا عربيا واستخدامها شفهيا حسب المواقف', skBm: 'Menyebut perkataan Arab dan menggunakannya secara lisan mengikut situasi', spKod: '2.1.4', spArab: 'استخدام الأسماء شفهيا مع التركيز على اسم الفاعل لفعل ثلاثي مجرد صحيح سالم ومهموز.', spBm: 'Menggunakan kata nama secara lisan dengan fokus kepada Isim Fa’il.' },
+        { kemahiranId: 'kalam', skKod: '2.1', skArab: 'نطق الكلمات نطقا عربيا واستخدامها شفهيا حسب المواقف', skBm: 'Menyebut perkataan Arab dan menggunakannya secara lisan mengikut situasi', spKod: '2.1.5', spArab: 'ذكر مواصفات الأشياء المحسوسة والأشخاص والأماكن بعدد من الكلمات.', spBm: 'Menyatakan sifat benda maujud, orang dan tempat dengan beberapa perkataan.' },
+        { kemahiranId: 'kalam', skKod: '2.2', skArab: 'نطق التراكيب نطقا عربيا واستخدامها شفهيا حسب المواقف', skBm: 'Menyebut rangkai kata Arab dan menggunakannya secara lisan', spKod: '2.2.1', spArab: 'نطق التراكيب بالنبرات والسكتات الصحيحة.', spBm: 'Menyebut rangkai kata dengan tekanan suara dan hentian yang betul.' },
+        { kemahiranId: 'kalam', skKod: '2.2', skArab: 'نطق التراكيب نطقا عربيا واستخدامها شفهيا حسب المواقف', skBm: 'Menyebut rangkai kata Arab dan menggunakannya secara lisan', spKod: '2.2.2', spArab: 'استخدام التراكيب شفهيا مع التركيز على التركيب الإضافي والنعتي واسم التفضيل "أفعل من".', spBm: 'Menggunakan rangkai kata Idhafi, Na’ti dan Isim Tafdhil secara lisan.' },
+        { kemahiranId: 'kalam', skKod: '2.2', skArab: 'نطق التراكيب نطقا عربيا واستخدامها شفهيا حسب المواقف', skBm: 'Menyebut rangkai kata Arab dan menggunakannya secara lisan', spKod: '2.2.3', spArab: 'ذكر مواصفات الأشياء المحسوسة والأشخاص والأماكن بعدد من التراكيب.', spBm: 'Menyatakan sifat benda, orang dan tempat dengan beberapa rangkai kata.' },
+        { kemahiranId: 'kalam', skKod: '2.3', skArab: 'نطق الجمل المفيدة المتكونة من ست كلمات على الحد الأقصى نطقا عربيا واستخدامها شفهيا حسب المواقف', skBm: 'Menyebut ayat lengkap (maksimum 6 perkataan) dan menggunakannya secara lisan', spKod: '2.3.1', spArab: 'نطق الجمل بالنبرات والتنغيمات والسكتات والوقفات الصحيحة.', spBm: 'Menyebut ayat dengan tekanan suara, intonasi dan hentian yang betul.' },
+        { kemahiranId: 'kalam', skKod: '2.3', skArab: 'نطق الجمل المفيدة المتكونة من ست كلمات على الحد الأقصى نطقا عربيا واستخدامها شفهيا حسب المواقف', skBm: 'Menyebut ayat lengkap (maksimum 6 perkataan) dan menggunakannya secara lisan', spKod: '2.3.2', spArab: 'وصف الأشياء المحسوسة والأشخاص والأماكن شفهيا في جمل مفيدة مع التركيز على الجمل وفق القوالب.', spBm: 'Memerihalkan benda, orang dan tempat secara lisan dalam ayat mengikut pola.' },
+        { kemahiranId: 'kalam', skKod: '2.3', skArab: 'نطق الجمل المفيدة المتكونة من ست كلمات على الحد الأقصى نطقا عربيا واستخدامها شفهيا حسب المواقف', skBm: 'Menyebut ayat lengkap (maksimum 6 perkataan) dan menggunakannya secara lisan', spKod: '2.3.3', spArab: 'التعبير عن المشاعر بجمل مفيدة شفهيا.', spBm: 'Melahirkan perasaan dengan ayat lengkap secara lisan.' },
+        { kemahiranId: 'kalam', skKod: '2.3', skArab: 'نطق الجمل المفيدة المتكونة من ست كلمات على الحد الأقصى نطقا عربيا واستخدامها شفهيا حسب المواقف', skBm: 'Menyebut ayat lengkap (maksimum 6 perkataan) dan menggunakannya secara lisan', spKod: '2.3.4', spArab: 'طرح الأسئلة شفهيا.', spBm: 'Mengemukakan soalan secara lisan.' },
+        { kemahiranId: 'kalam', skKod: '2.3', skArab: 'نطق الجمل المفيدة المتكونة من ست كلمات على الحد الأقصى نطقا عربيا واستخدامها شفهيا حسب المواقف', skBm: 'Menyebut ayat lengkap (maksimum 6 perkataan) dan menggunakannya secara lisan', spKod: '2.3.5', spArab: 'الإجابة عن الأسئلة شفهيا.', spBm: 'Menjawab soalan secara lisan.' },
+        { kemahiranId: 'kalam', skKod: '2.3', skArab: 'نطق الجمل المفيدة المتكونة من ست كلمات على الحد الأقصى نطقا عربيا واستخدامها شفهيا حسب المواقف', skBm: 'Menyebut ayat lengkap (maksimum 6 perkataan) dan menggunakannya secara lisan', spKod: '2.3.6', spArab: 'تقديم الأوامر والنواهي شفهيا.', spBm: 'Memberikan suruhan dan larangan secara lisan.' },
+        { kemahiranId: 'kalam', skKod: '2.3', skArab: 'نطق الجمل المفيدة المتكونة من ست كلمات على الحد الأقصى نطقا عربيا واستخدامها شفهيا حسب المواقف', skBm: 'Menyebut ayat lengkap (maksimum 6 perkataan) dan menggunakannya secara lisan', spKod: '2.3.7', spArab: 'إلقاء التحيات والمجاملات شفهيا.', spBm: 'Mengucapkan salam dan kata-kata aluan secara lisan.' },
+        { kemahiranId: 'kalam', skKod: '2.4', skArab: 'نطق الجمل المترابطة (الفقرة البسيطة المتكونة من خمس جمل على الحد الأقصى) نطقا عربيا واستخدامها شفهيا حسب المواقف', skBm: 'Menyebut perenggan mudah (maksimum 5 ayat) secara lisan', spKod: '2.4.1', spArab: 'نطق الجمل المترابطة بالنبرات والتنغيمات والسكتات والوقفات الصحيحة.', spBm: 'Menyebut ayat-ayat berangkai dengan tekanan suara dan intonasi yang betul.' },
+        { kemahiranId: 'kalam', skKod: '2.4', skArab: 'نطق الجمل المترابطة (الفقرة البسيطة المتكونة من خمس جمل على الحد الأقصى) نطقا عربيا واستخدامها شفهيا حسب المواقف', skBm: 'Menyebut perenggan mudah (maksimum 5 ayat) secara lisan', spKod: '2.4.2', spArab: 'وصف الأشياء المحسوسة والأشخاص والأماكن في جمل مترابطة شفهيا.', spBm: 'Memerihalkan benda, orang dan tempat dalam ayat berangkai secara lisan.' },
+        { kemahiranId: 'kalam', skKod: '2.4', skArab: 'نطق الجمل المترابطة (الفقرة البسيطة المتكونة من خمس جمل على الحد الأقصى) نطقا عربيا واستخدامها شفهيا حسب المواقف', skBm: 'Menyebut perenggan mudah (maksimum 5 ayat) secara lisan', spKod: '2.4.5', spArab: 'إلقاء الإعلانات الموجزة.', spBm: 'Menyampaikan pengumuman ringkas.' },
+        { kemahiranId: 'kalam', skKod: '2.4', skArab: 'نطق الجمل المترابطة (الفقرة البسيطة المتكونة من خمس جمل على الحد الأقصى) نطقا عربيا واستخدامها شفهيا حسب المواقف', skBm: 'Menyebut perenggan mudah (maksimum 5 ayat) secara lisan', spKod: '2.4.6', spArab: 'إجراء الحوار القصير.', spBm: 'Melaksanakan dialog pendek.' },
+        { kemahiranId: 'kalam', skKod: '2.4', skArab: 'نطق الجمل المترابطة (الفقرة البسيطة المتكونة من خمس جمل على الحد الأقصى) نطقا عربيا واستخدامها شفهيا حسب المواقف', skBm: 'Menyebut perenggan mudah (maksimum 5 ayat) secara lisan', spKod: '2.4.7', spArab: 'عرض التمثيل البسيط.', spBm: 'Mempersembahkan lakonan mudah.' },
+        { kemahiranId: 'qiraah', skKod: '3.1', skArab: 'قراءة الكلمات قراءة صحيحة مع الاستيعاب', skBm: 'Membaca perkataan dengan bacaan yang betul serta memahami', spKod: '3.1.1', spArab: 'قراءة الكلمات قراءة صحيحة من حيث صفات الحروف ومخارجها والصوامت والصوائت.', spBm: 'Membaca perkataan dengan makhraj, sifat huruf, konsonan dan vokal yang betul.' },
+        { kemahiranId: 'qiraah', skKod: '3.1', skArab: 'قراءة الكلمات قراءة صحيحة مع الاستيعاب', skBm: 'Membaca perkataan dengan bacaan yang betul serta memahami', spKod: '3.1.2', spArab: 'قراءة الكلمات بالنبرات والسكتات الصحيحة.', spBm: 'Membaca perkataan dengan tekanan suara dan hentian yang betul.' },
+        { kemahiranId: 'qiraah', skKod: '3.1', skArab: 'قراءة الكلمات قراءة صحيحة مع الاستيعاب', skBm: 'Membaca perkataan dengan bacaan yang betul serta memahami', spKod: '3.1.3', spArab: 'الإتيان بمعاني الكلمات المقروءة.', spBm: 'Menyatakan makna perkataan yang dibaca.' },
+        { kemahiranId: 'qiraah', skKod: '3.1', skArab: 'قراءة الكلمات قراءة صحيحة مع الاستيعاب', skBm: 'Membaca perkataan dengan bacaan yang betul serta memahami', spKod: '3.1.4', spArab: 'قراءة الأفعال وتصنيفها من حيث الزمن؛ ماضيا ومضارعا وأمرا.', spBm: 'Membaca kata kerja dan mengelaskannya mengikut masa (Madhi, Mudhari, Amar).' },
+        { kemahiranId: 'qiraah', skKod: '3.1', skArab: 'قراءة الكلمات قراءة صحيحة مع الاستيعاب', skBm: 'Membaca perkataan dengan bacaan yang betul serta memahami', spKod: '3.1.5', spArab: 'قراءة الأسماء وتعيين اسم الفاعل لفعل ثلاثي مجرد صحيح سالم ومهموز منها.', spBm: 'Membaca kata nama dan menentukan Isim Fa’il daripadanya.' },
+        { kemahiranId: 'qiraah', skKod: '3.1', skArab: 'قراءة الكلمات قراءة صحيحة مع الاستيعاب', skBm: 'Membaca perkataan dengan bacaan yang betul serta memahami', spKod: '3.1.6', spArab: 'استخلاص القاعدة العامة لاسم الفاعل لفعل ثلاثي مجرد صحيح سالم ومهموز.', spBm: 'Merumuskan kaedah umum bagi Isim Fa’il.' },
+        { kemahiranId: 'qiraah', skKod: '3.2', skArab: 'قراءة التراكيب قراءة صحيحة مع الاستيعاب', skBm: 'Membaca rangkai kata dengan betul serta memahami', spKod: '3.2.1', spArab: 'قراءة التراكيب بالنبرات والسكتات الصحيحة.', spBm: 'Membaca rangkai kata dengan tekanan suara dan hentian yang betul.' },
+        { kemahiranId: 'qiraah', skKod: '3.2', skArab: 'قراءة التراكيب قراءة صحيحة مع الاستيعاب', skBm: 'Membaca rangkai kata dengan betul serta memahami', spKod: '3.2.2', spArab: 'الإتيان بمعاني التراكيب المقروءة.', spBm: 'Menyatakan makna rangkai kata yang dibaca.' },
+        { kemahiranId: 'qiraah', skKod: '3.2', skArab: 'قراءة التراكيب قراءة صحيحة مع الاستيعاب', skBm: 'Membaca rangkai kata dengan betul serta memahami', spKod: '3.2.3', spArab: 'استخلاص القاعدة العامة للتركيب الإضافي والنعتي واسم التفضيل "أفعل من".', spBm: 'Merumuskan kaedah umum bagi rangkai kata Idhafi, Na’ti dan Isim Tafdhil.' },
+        { kemahiranId: 'qiraah', skKod: '3.3', skArab: 'قراءة الجمل المفيدة المتكونة من ست كلمات على الحد الأقصى قراءة صحيحة مع الاستيعاب', skBm: 'Membaca ayat lengkap (maksimum 6 perkataan) dengan betul serta memahami', spKod: '3.3.1', spArab: 'قراءة الجمل بالنبرات والتنغيمات والسكتات والوقفات الصحيحة.', spBm: 'Membaca ayat dengan tekanan suara, intonasi dan hentian yang betul.' },
+        { kemahiranId: 'qiraah', skKod: '3.3', skArab: 'قراءة الجمل المفيدة المتكونة من ست كلمات على الحد الأقصى قراءة صحيحة مع الاستيعاب', skBm: 'Membaca ayat lengkap (maksimum 6 perkataan) dengan betul serta memahami', spKod: '3.3.2', spArab: 'قراءة الجمل الخبرية مع التركيز على الجمل وفق القوالب وإظهار الفهم لها.', spBm: 'Membaca ayat penyata mengikut pola ayat dan menunjukkan kefahaman.' },
+        { kemahiranId: 'qiraah', skKod: '3.3', skArab: 'قراءة الجمل المفيدة المتكونة من ست كلمات على الحد الأقصى قراءة صحيحة مع الاستيعاب', skBm: 'Membaca ayat lengkap (maksimum 6 perkataan) dengan betul serta memahami', spKod: '3.3.3', spArab: 'قراءة الجمل الإنشائية (النداء، الاستفهام، الأوامر والنواهي، التحيات والمجاملات) وإظهار الفهم لها.', spBm: 'Membaca ayat seruan, tanya, suruhan/larangan dan ucapan serta memahami.' },
+        { kemahiranId: 'qiraah', skKod: '3.3', skArab: 'قراءة الجمل المفيدة المتكونة من ست كلمات على الحد الأقصى قراءة صحيحة مع الاستيعاب', skBm: 'Membaca ayat lengkap (maksimum 6 perkataan) dengan betul serta memahami', spKod: '3.3.4', spArab: 'استخلاص القاعدة العامة للجمل وفق القوالب المحددة.', spBm: 'Merumuskan kaedah umum ayat mengikut pola yang ditetapkan.' },
+        { kemahiranId: 'qiraah', skKod: '3.4', skArab: 'قراءة الفقرة البسيطة المتكونة من خمس جمل مترابطة على الحد الأقصى قراءة صحيحة مع الاستيعاب', skBm: 'Membaca perenggan mudah (maksimum 5 ayat) dengan betul serta memahami', spKod: '3.4.1', spArab: 'قراءة الفقرة بالنبرات والتنغيمات والسكتات والوقفات الصحيحة.', spBm: 'Membaca perenggan dengan tekanan suara, intonasi dan hentian yang betul.' },
+        { kemahiranId: 'qiraah', skKod: '3.4', skArab: 'قراءة الفقرة البسيطة المتكونة من خمس جمل مترابطة على الحد الأقصى قراءة صحيحة مع الاستيعاب', skBm: 'Membaca perenggan mudah (maksimum 5 ayat) dengan betul serta memahami', spKod: '3.4.2', spArab: 'قراءة الفقرة وتحديد النقاط الرئيسة والفرعية فيها.', spBm: 'Membaca perenggan serta menentukan isi utama dan isi sampingan.' },
+        { kemahiranId: 'qiraah', skKod: '3.4', skArab: 'قراءة الفقرة البسيطة المتكونة من خمس جمل مترابطة على الحد الأقصى قراءة صحيحة مع الاستيعاب', skBm: 'Membaca perenggan mudah (maksimum 5 ayat) dengan betul serta memahami', spKod: '3.4.3', spArab: 'استخراج النقاط المهمة من التوجيهات والإعلانات والحوارات المقروءة.', spBm: 'Mengeluarkan isi penting daripada panduan, pengumuman dan dialog yang dibaca.' },
+        { kemahiranId: 'kitabah', skKod: '4.1', skArab: 'كتابة الكلمات كتابة صحيحة إملائيا واستخدامها تحريريا حسب المواقف', skBm: 'Menulis perkataan dengan ejaan yang betul dan menggunakannya secara bertulis', spKod: '4.1.1', spArab: 'تطبيق القواعد الإملائية الأساسية في كتابة الكلمات.', spBm: 'Mengaplikasikan kaedah imlak asas dalam penulisan perkataan.' },
+        { kemahiranId: 'kitabah', skKod: '4.1', skArab: 'كتابة الكلمات كتابة صحيحة إملائيا واستخدامها تحريريا حسب المواقف', skBm: 'Menulis perkataan dengan ejaan yang betul dan menggunakannya secara bertulis', spKod: '4.1.2', spArab: 'الاستخدام التحريري للأفعال المتكونة من الماضي والمضارع والأمر للضمائر المحددة.', spBm: 'Menggunakan kata kerja Madhi, Mudhari dan Amar secara bertulis.' },
+        { kemahiranId: 'kitabah', skKod: '4.1', skArab: 'كتابة الكلمات كتابة صحيحة إملائيا واستخدامها تحريريا حسب المواقف', skBm: 'Menulis perkataan dengan ejaan yang betul dan menggunakannya secara bertulis', spKod: '4.1.3', spArab: 'استخدام الأسماء تحريريا مع التركيز على اسم الفاعل لفعل ثلاثي مجرد صحيح سالم ومهموز.', spBm: 'Menggunakan kata nama secara bertulis dengan fokus kepada Isim Fa’il.' },
+        { kemahiranId: 'kitabah', skKod: '4.1', skArab: 'كتابة الكلمات كتابة صحيحة إملائيا واستخدامها تحريريا حسب المواقف', skBm: 'Menulis perkataan dengan ejaan yang betul dan menggunakannya secara bertulis', spKod: '4.1.4', spArab: 'تدوين مواصفات الأشياء المحسوسة والأشخاص والأماكن بعدد من الكلمات.', spBm: 'Mencatat sifat benda maujud, orang dan tempat dengan beberapa perkataan.' },
+        { kemahiranId: 'kitabah', skKod: '4.2', skArab: 'كتابة التراكيب كتابة صحيحة إملائيا واستخدامها تحريريا حسب المواقف', skBm: 'Menulis rangkai kata dengan ejaan yang betul secara bertulis', spKod: '4.2.1', spArab: 'تطبيق القواعد الإملائية الأساسية في كتابة التراكيب.', spBm: 'Mengaplikasikan kaedah imlak asas dalam penulisan rangkai kata.' },
+        { kemahiranId: 'kitabah', skKod: '4.2', skArab: 'كتابة التراكيب كتابة صحيحة إملائيا واستخدامها تحريريا حسب المواقف', skBm: 'Menulis rangkai kata dengan ejaan yang betul secara bertulis', spKod: '4.2.2', spArab: 'تكوين التراكيب الإضافية والنعتية.', spBm: 'Membina rangkai kata Idhafi dan Na’ti.' },
+        { kemahiranId: 'kitabah', skKod: '4.2', skArab: 'كتابة التراكيب كتابة صحيحة إملائيا واستخدامها تحريريا حسب المواقف', skBm: 'Menulis rangkai kata dengan ejaan yang betul secara bertulis', spKod: '4.2.3', spArab: 'استخدام التراكيب تحريريا مع التركيز على التركيب الإضافي والنعتي واسم التفضيل "أفعل من".', spBm: 'Menggunakan rangkai kata Idhafi, Na’ti dan Isim Tafdhil secara bertulis.' },
+        { kemahiranId: 'kitabah', skKod: '4.2', skArab: 'كتابة التراكيب كتابة صحيحة إملائيا واستخدامها تحريريا حسب المواقف', skBm: 'Menulis rangkai kata dengan ejaan yang betul secara bertulis', spKod: '4.2.4', spArab: 'تدوين مواصفات الأشياء المحسوسة والأشخاص والأماكن بعدد من التراكيب.', spBm: 'Mencatat sifat benda, orang dan tempat dengan beberapa rangkai kata.' },
+        { kemahiranId: 'kitabah', skKod: '4.3', skArab: 'كتابة الجمل المفيدة المتكونة من ست كلمات على الحد الأقصى كتابة صحيحة إملائيا واستخدامها تحريريا حسب المواقف', skBm: 'Menulis ayat lengkap (maksimum 6 perkataan) dengan ejaan yang betul', spKod: '4.3.1', spArab: 'تطبيق القواعد الإملائية الأساسية في كتابة الجمل.', spBm: 'Mengaplikasikan kaedah imlak asas dalam penulisan ayat.' },
+        { kemahiranId: 'kitabah', skKod: '4.3', skArab: 'كتابة الجمل المفيدة المتكونة من ست كلمات على الحد الأقصى كتابة صحيحة إملائيا واستخدامها تحريريا حسب المواقف', skBm: 'Menulis ayat lengkap (maksimum 6 perkataan) dengan ejaan yang betul', spKod: '4.3.2', spArab: 'تكوين الجمل وفق القوالب المحددة.', spBm: 'Membina ayat mengikut pola ayat yang ditetapkan.' },
+        { kemahiranId: 'kitabah', skKod: '4.3', skArab: 'كتابة الجمل المفيدة المتكونة من ست كلمات على الحد الأقصى كتابة صحيحة إملائيا واستخدامها تحريريا حسب المواقف', skBm: 'Menulis ayat lengkap (maksimum 6 perkataan) dengan ejaan yang betul', spKod: '4.3.3', spArab: 'وصف الأشياء المحسوسة والأشخاص والأماكن في جمل مفيدة تحريريا.', spBm: 'Memerihalkan benda, orang dan tempat dalam ayat lengkap secara bertulis.' },
+        { kemahiranId: 'kitabah', skKod: '4.4', skArab: 'كتابة الفقرة البسيطة (الجمل المترابطة المتكونة من خمس جمل على الحد الأقصى) كتابة صحيحة إملائيا واستخدامها تحريريا حسب المواقف', skBm: 'Menulis perenggan mudah (maksimum 5 ayat) dengan ejaan yang betul', spKod: '4.4.1', spArab: 'تطبيق القواعد الإملائية الأساسية في كتابة الفقرة.', spBm: 'Mengaplikasikan kaedah imlak asas dalam penulisan perenggan.' },
+        { kemahiranId: 'kitabah', skKod: '4.4', skArab: 'كتابة الفقرة البسيطة (الجمل المترابطة المتكونة من خمس جمل على الحد الأقصى) كتابة صحيحة إملائيا واستخدامها تحريريا حسب المواقف', skBm: 'Menulis perenggan mudah (maksimum 5 ayat) dengan ejaan yang betul', spKod: '4.4.4', spArab: 'ابتكار النصوص البسيطة بمختلف أشكالها (خريطة التدفق، بطاقة الدعوة، التوجيهات، البريد الإلكتروني، الحوار، برامج المهرجان، إعلان الوظيفة، القصاصات).', spBm: 'Menghasilkan teks mudah pelbagai bentuk (carta alir, kad jemputan, panduan, e-mel, dialog, atur cara, iklan, keratan).' }
+      ]
+    };
+
+    const DATA_DSKP_T3 = {
+      tema: [
         {
-          id: 't3_t1', arab: 'تَسَوَّقْ مَعِي', bm: 'Mari Membeli-belah Bersamaku', tajukArab: 'الوحدة الأولى', tajukBm: 'Tajuk 1 (Tingkatan 3)', warnaKad: 'from-sky-600 to-cyan-600', mingguRange: 'Minggu 1 – 9',
+          id: 't3_s1',
+          arab: 'حَمْلَةُ إِفْشَاءِ السَّلَامِ (التَّعْلِيمِيُّ)',
+          bm: 'Kempen Menyebarkan Salam (Domain Pendidikan)',
+          tajukArab: 'الْمَوْقِفُ ١: حَمْلَةُ إِفْشَاءِ السَّلَامِ',
+          tajukBm: 'Situasi 1: Kempen Menyebarkan Salam',
+          warnaKad: 'from-sky-600 to-cyan-600',
+          mingguRange: 'Minggu 1 – 9',
           kosakata: [
-            { arab: 'الْمَرْكَزُ التِّجَارِيُّ', bm: 'Pusat beli-belah' },
-            { arab: 'كَمْ ثَمَنُ هَذَا؟', bm: 'Berapakah harga ini?' },
-            { arab: 'تَخْفِيضَاتٌ كَبِيرَةٌ', bm: 'Diskaun besar' },
-            { arab: 'قَائِمَةُ الْمُشْتَرَيَاتِ', bm: 'Senarai belian' },
-            { arab: 'البَائِعُ وَالْمُشْتَرِي', bm: 'Penjual dan pembeli' },
-            { arab: 'رَخِيصٌ / غَالٍ', bm: 'Murah / Mahal' }
+            { arab: 'حَمْلَةُ إِفْشَاءِ السَّلَامِ', bm: 'Kempen menyebarkan salam' },
+            { arab: 'مِيثَاقُ الطَّلَبَةِ', bm: 'Piagam pelajar' },
+            { arab: 'يَحْتَرِمُ / يَتَوَاضَعُ / يُحْسِنُ الظَّنَّ', bm: 'Menghormati / Merendah diri / Bersangka baik' },
+            { arab: 'الْأَخْلَاقُ الْحَسَنَةُ / الْمُؤَدَّبُ', bm: 'Akhlak mulia / Beradab sopan' },
+            { arab: 'اللَّافِتَاتُ وَالْمُلْصَقَاتُ وَالشِّعَارَاتُ', bm: 'Sepanduk, poster dan slogan' },
+            { arab: 'الرَّأْفَةُ وَاللُّطْفُ وَالْأَمْنُ', bm: 'Belas kasihan, lemah lembut & keamanan' }
           ]
         },
         {
-          id: 't3_t2', arab: 'عَلَاقَتِي مَعَ الْآخَرِينَ', bm: 'Hubunganku dengan Orang Lain', tajukArab: 'الوحدة الثانية', tajukBm: 'Tajuk 2 (Tingkatan 3)', warnaKad: 'from-emerald-600 to-teal-600', mingguRange: 'Minggu 10 – 18',
+          id: 't3_s2',
+          arab: 'اصْنَعْ بِنَفْسِكَ — الرَّفُّ (التَّعْلِيمِيُّ)',
+          bm: 'Cipta Sendiri: Rak Buku (Domain Pendidikan)',
+          tajukArab: 'الْمَوْقِفُ ٢: اصْنَعْ بِنَفْسِكَ (الرَّفُّ)',
+          tajukBm: 'Situasi 2: Cipta Sendiri (Rak)',
+          warnaKad: 'from-emerald-600 to-teal-600',
+          mingguRange: 'Minggu 10 – 18',
           kosakata: [
-            { arab: 'الْجِيرَانُ', bm: 'Jiran tetangga' },
-            { arab: 'التَّعَاوُنُ', bm: 'Bekerjasama' },
-            { arab: 'احْتِرَامُ الْكِبَارِ', bm: 'Menghormati orang tua' },
-            { arab: 'مُسَاعَدَةُ الْمُحْتَاجِينَ', bm: 'Membantu golongan memerlukan' },
-            { arab: 'التَّسَامُحُ', bm: 'Bertolak ansur' },
-            { arab: 'أُخُوَّةٌ صَادِقَةٌ', bm: 'Persaudaraan sejati' }
+            { arab: 'اصْنَعْ بِنَفْسِكَ', bm: 'Buat sendiri (DIY)' },
+            { arab: 'الْمِسْمَارُ / الْمِطْرَقَةُ / الْمِنْشَارُ', bm: 'Paku / Tukul / Gergaji' },
+            { arab: 'الْأَلْوَاحُ الْخَشَبِيَّةُ / الْبَرَاغِي', bm: 'Papan kayu / Skru' },
+            { arab: 'مَفَكُّ الْبَرَاغِي / شَرِيطُ الْقِيَاسِ', bm: 'Pemutar skru / Pita pengukur' },
+            { arab: 'يُصَمِّمُ / يَقِيسُ / يَقْطَعُ / يُثَبِّتُ', bm: 'Mereka bentuk / Mengukur / Memotong / Memasang' },
+            { arab: 'الِاعْتِمَادُ عَلَى النَّفْسِ', bm: 'Berdikari' }
           ]
         },
         {
-          id: 't3_t3', arab: 'مُوَاصَلَاتٌ وَاتِّصَالَاتٌ', bm: 'Pengangkutan dan Komunikasi', tajukArab: 'الوحدة الثالثة', tajukBm: 'Tajuk 3 (Tingkatan 3)', warnaKad: 'from-amber-600 to-orange-600', mingguRange: 'Minggu 19 – 27',
+          id: 't3_s3',
+          arab: 'فِي الشَّارِعِ وَالْمُرُورِ (الِاجْتِمَاعِيُّ)',
+          bm: 'Di Jalan Raya & Lalu Lintas (Domain Sosial)',
+          tajukArab: 'الْمَوْقِفُ ٣: فِي الشَّارِعِ',
+          tajukBm: 'Situasi 3: Di Jalan Raya',
+          warnaKad: 'from-amber-600 to-orange-600',
+          mingguRange: 'Minggu 19 – 27',
           kosakata: [
-            { arab: 'وَسَائِلُ النَّقْلِ', bm: 'Alat pengangkutan' },
-            { arab: 'الْقِطَارُ السَّرِيعُ', bm: 'Kereta api laju' },
-            { arab: 'الطَّائِرَةُ', bm: 'Kapal terbang' },
-            { arab: 'الْهَاتِفُ الذَّكِيُّ', bm: 'Telefon pintar' },
-            { arab: 'شَبَكَةُ الْإِنْتَرْنِت', bm: 'Rangkaian internet' },
-            { arab: 'التَّوَاصُلُ الِاجْتِمَاعِيُّ', bm: 'Media sosial' }
+            { arab: 'الطَّرِيقُ السَّرِيعُ / تَقَاطُعُ الطُّرُقِ', bm: 'Lebuh raya / Simpang jalan' },
+            { arab: 'إِشَارَةُ الْمُرُورِ / دَوَّارٌ', bm: 'Lampu isyarat / Bulatan jalan' },
+            { arab: 'مَمَرُّ الْمُشَاةِ / مَوْقِفُ السَّيَّارَاتِ', bm: 'Lintasan pejalan kaki / Tempat letak kereta' },
+            { arab: 'وَسَائِلُ النَّقْلِ / رُخْصَةُ الْقِيَادَةِ', bm: 'Pengangkutan / Lesen memandu' },
+            { arab: 'يَعْبُرُ / يُسْرِعُ / يُبْطِئُ / يَقِفُ', bm: 'Melintas / Memecut / Memperlahankan / Berhenti' },
+            { arab: 'حَوَادِثُ السَّيَّارَاتِ', bm: 'Kemalangan jalan raya' }
           ]
         },
         {
-          id: 't3_t4', arab: 'جَمَالُ مَالِيزِيَا', bm: 'Keindahan Malaysia', tajukArab: 'الوحدة الرابعة', tajukBm: 'Tajuk 4 (Tingkatan 3)', warnaKad: 'from-violet-600 to-purple-700', mingguRange: 'Minggu 28 – 35',
+          id: 't3_s4',
+          arab: 'مَعًا لِلْحَيِّ السَّكَنِيِّ الْأَنْظَفِ (الِاجْتِمَاعِيُّ)',
+          bm: 'Bersama untuk Kejiranan Terbersih (Domain Sosial)',
+          tajukArab: 'الْمَوْقِفُ ٤: مَعًا لِلْحَيِّ السَّكَنِيِّ الْأَنْظَفِ',
+          tajukBm: 'Situasi 4: Bersama untuk Kejiranan Terbersih',
+          warnaKad: 'from-violet-600 to-purple-700',
+          mingguRange: 'Minggu 28 – 35',
           kosakata: [
-            { arab: 'مَعَالِمُ سِيَاحِيَّةٌ', bm: 'Mercu tanda pelancongan' },
-            { arab: 'الْبُرْجَانِ التَّوْأَمَانِ', bm: 'Menara Berkembar' },
-            { arab: 'تَعَدُّدُ الثَّقَافَاتِ', bm: 'Kepelbagaian budaya' },
-            { arab: 'مَلَابِسُ تَقْلِيدِيَّةٌ', bm: 'Pakaian tradisional' },
-            { arab: 'الْأَمْنُ وَالسَّلَامُ', bm: 'Keamanan dan kesejahteraan' },
-            { arab: 'أُحِبُّ وَطَنِي', bm: 'Saya cintai tanah airku' }
+            { arab: 'الْحَيُّ السَّكَنِيُّ / الْبِيئَةُ', bm: 'Kawasan kejiranan / Alam sekitar' },
+            { arab: 'إِعَادَةُ التَّدْوِيرِ / تَدْوِيرُ النُّفَايَاتِ', bm: 'Kitar semula / Kitar semula sisa' },
+            { arab: 'الْمُمْتَلَكَاتُ الْعَامَّةُ', bm: 'Harta benda awam' },
+            { arab: 'التَّوْعِيَةُ الْبِيئِيَّةُ / التَّخْضِيرُ', bm: 'Kesedaran alam sekitar / Penghijauan' },
+            { arab: 'يَعْتَنِي / يُحَافِظُ / يَفْصِلُ / يَزْرَعُ', bm: 'Menjaga / Memelihara / Mengasingkan / Menanam' },
+            { arab: 'الْوِقَايَةُ وَالْحِمَايَةُ', bm: 'Pencegahan dan perlindungan' }
           ]
         },
         {
-          id: 't3_t5', arab: 'الصِّحَّةُ وَالرِّيَاضَةُ', bm: 'Kesihatan dan Sukan', tajukArab: 'الوحدة الخامسة', tajukBm: 'Tajuk 5 (Tingkatan 3)', warnaKad: 'from-rose-600 to-pink-700', mingguRange: 'Minggu 36 – 43',
+          id: 't3_s5',
+          arab: 'الْمَهَارَاتُ الْمِهَنِيَّةُ وَوَصْفَةُ الطَّعَامِ (الْمِهَنِيُّ)',
+          bm: 'Kemahiran Vokasional & Resipi Makanan (Domain Pekerjaan)',
+          tajukArab: 'الْمَوْقِفُ ٥: الْمَهَارَاتُ الْمِهَنِيَّةُ',
+          tajukBm: 'Situasi 5: Kemahiran Vokasional & Kulinari',
+          warnaKad: 'from-rose-600 to-pink-700',
+          mingguRange: 'Minggu 36 – 43',
           kosakata: [
-            { arab: 'الْعَقْلُ السَّلِيمُ فِي الْجِسْمِ السَّلِيمِ', bm: 'Akal yang sihat pada tubuh yang sihat' },
-            { arab: 'مُمَارَسَةُ الرِّيَاضَةِ', bm: 'Bersenam / Bersukan' },
-            { arab: 'كُرَةُ الْقَدَمِ', bm: 'Bola sepak' },
-            { arab: 'الْغِذَاءُ الْمُتَوَازِنُ', bm: 'Makanan seimbang' },
-            { arab: 'الْوِقَايَةُ خَيْرٌ مِنَ الْعِلَاجِ', bm: 'Mencegah lebih baik daripada mengubati' },
-            { arab: 'الْفَحْصُ الطِّبِّيُّ', bm: 'Pemeriksaan kesihatan' }
+            { arab: 'وَصْفَةُ الطَّعَامِ / مَقَادِيرُ الطَّعَامِ', bm: 'Resipi makanan / Sukatan bahan' },
+            { arab: 'الطَّبَّاخُ / الْعَجِينُ / الدَّقِيقُ', bm: 'Tukang masak / Adunan / Tepung' },
+            { arab: 'يَخْلِطُ / يَعْجِنُ / يَقْلِي / يَشْوِي', bm: 'Menggaul / Menguli / Menggoreng / Memanggang' },
+            { arab: 'حَامِضٌ / مَالِحٌ / حُلْوٌ / حَارٌّ / شَهِيٌّ', bm: 'Masam / Masin / Manis / Pedas / Lazat' },
+            { arab: 'الْمَخْبَزَةُ / الْفُرْنُ / مَكِينَةُ الْعَجْنِ', bm: 'Kedai roti / Ketuhar / Mesin penguli' },
+            { arab: 'الْأَطْعِمَةُ الشَّرْقِيَّةُ وَالْعَرَبِيَّةُ', bm: 'Makanan timur dan makanan Arab' }
           ]
         }
+      ],
+      kurikulum: [
+        { kemahiranId: 'istima', skKod: '1.1', skArab: 'الاستماع إلى الكلمات والاستجابة لها حسب المواقف', skBm: 'Mendengar perkataan dan memberi respons mengikut situasi', spKod: '1.1.1', spArab: 'تحديد الأسماء المسموعة من اسم الفاعل الأجوف والناقص، واسم المكان، واسم الإشارة، والظرف، والضمائر.', spBm: 'Menentukan kata nama yang didengar (Isim Fa’il Ajwaf/Naqis, Isim Makan, Isim Isyarah, Zharaf, Dhamir).' },
+        { kemahiranId: 'istima', skKod: '1.1', skArab: 'الاستماع إلى الكلمات والاستجابة لها حسب المواقف', skBm: 'Mendengar perkataan dan memberi respons mengikut situasi', spKod: '1.1.2', spArab: 'تحديد الأفعال المسموعة من الأمر والماضي والمضارع للضمائر (هما، هن، أنتما، أنتن).', spBm: 'Menentukan kata kerja Amar, Madhi dan Mudhari yang didengar.' },
+        { kemahiranId: 'istima', skKod: '1.1', skArab: 'الاستماع إلى الكلمات والاستجابة لها حسب المواقف', skBm: 'Mendengar perkataan dan memberi respons mengikut situasi', spKod: '1.1.3', spArab: 'الاستماع إلى الأسماء والأفعال وإظهار الفهم لها.', spBm: 'Mendengar kata nama dan kata kerja serta menunjukkan kefahaman.' },
+        { kemahiranId: 'istima', skKod: '1.1', skArab: 'الاستماع إلى الكلمات والاستجابة لها حسب المواقف', skBm: 'Mendengar perkataan dan memberi respons mengikut situasi', spKod: '1.1.4', spArab: 'الاستماع إلى الأسماء والأفعال وتصنيفها من حيث البنية والدلالة.', spBm: 'Mendengar kata nama dan kata kerja serta mengelaskannya dari segi bentuk dan makna.' },
+        { kemahiranId: 'istima', skKod: '1.1', skArab: 'الاستماع إلى الكلمات والاستجابة لها حسب المواقف', skBm: 'Mendengar perkataan dan memberi respons mengikut situasi', spKod: '1.1.5', spArab: 'تقييم الكلمات المسموعة من حيث الصحة والخطأ وتصحيح الخاطئة منها.', spBm: 'Menilai ketepatan perkataan yang didengar dan membetulkan yang salah.' },
+        { kemahiranId: 'istima', skKod: '1.2', skArab: 'الاستماع إلى التراكيب والاستجابة لها حسب المواقف', skBm: 'Mendengar rangkai kata dan memberi respons mengikut situasi', spKod: '1.2.1', spArab: 'تحديد التراكيب الإضافية المسموعة واسم التفضيل "أفعل + اسم ظاهر".', spBm: 'Menentukan rangkai kata Idhafi dan Isim Tafdhil yang didengar.' },
+        { kemahiranId: 'istima', skKod: '1.2', skArab: 'الاستماع إلى التراكيب والاستجابة لها حسب المواقف', skBm: 'Mendengar rangkai kata dan memberi respons mengikut situasi', spKod: '1.2.2', spArab: 'تحديد التراكيب النعتية المسموعة والعدد الترتيبي المفرد والمركب والعقود والمائة.', spBm: 'Menentukan rangkai kata Na’ti dan bilangan bertingkat (Adad Tartibi) yang didengar.' },
+        { kemahiranId: 'istima', skKod: '1.2', skArab: 'الاستماع إلى التراكيب والاستجابة لها حسب المواقف', skBm: 'Mendengar rangkai kata dan memberi respons mengikut situasi', spKod: '1.2.3', spArab: 'الاستماع إلى التراكيب الإضافية والتراكيب النعتية والتراكيب العطفية وإظهار الفهم لها.', spBm: 'Mendengar rangkai kata Idhafi, Na’ti dan Atfi serta menunjukkan kefahaman.' },
+        { kemahiranId: 'istima', skKod: '1.2', skArab: 'الاستماع إلى التراكيب والاستجابة لها حسب المواقف', skBm: 'Mendengar rangkai kata dan memberi respons mengikut situasi', spKod: '1.2.4', spArab: 'الاستماع إلى التراكيب الإضافية والتراكيب النعتية والتراكيب العطفية وتصنيفها.', spBm: 'Mendengar dan mengelaskan rangkai kata Idhafi, Na’ti dan Atfi.' },
+        { kemahiranId: 'istima', skKod: '1.3', skArab: 'الاستماع إلى الجمل المفيدة المتكونة من سبع كلمات على الحد الأقصى والاستجابة لها حسب المواقف', skBm: 'Mendengar ayat lengkap (maksimum 7 perkataan) dan memberi respons', spKod: '1.3.1', spArab: 'ترديد الجمل الخبرية والإنشائية المكونة وفق القوالب المحددة.', spBm: 'Mengulang ayat penyata dan ayat majmuk/seruan mengikut pola yang ditetapkan.' },
+        { kemahiranId: 'istima', skKod: '1.3', skArab: 'الاستماع إلى الجمل المفيدة المتكونة من سبع كلمات على الحد الأقصى والاستجابة لها حسب المواقف', skBm: 'Mendengar ayat lengkap (maksimum 7 perkataan) dan memberi respons', spKod: '1.3.2', spArab: 'إظهار الفهم للجمل الخبرية المثبتة المسموعة (المشتملة على أن المصدرية ولام التعليل).', spBm: 'Menunjukkan kefahaman terhadap ayat penyata positif yang didengar.' },
+        { kemahiranId: 'istima', skKod: '1.3', skArab: 'الاستماع إلى الجمل المفيدة المتكونة من سبع كلمات على الحد الأقصى والاستجابة لها حسب المواقف', skBm: 'Mendengar ayat lengkap (maksimum 7 perkataan) dan memberi respons', spKod: '1.3.3', spArab: 'إظهار الفهم للجمل الخبرية المنفية المسموعة المشتملة على (ما، لن، لمّا، ليس).', spBm: 'Menunjukkan kefahaman terhadap ayat nafi (ma, lan, lamma, laysa) yang didengar.' },
+        { kemahiranId: 'istima', skKod: '1.3', skArab: 'الاستماع إلى الجمل المفيدة المتكونة من سبع كلمات على الحد الأقصى والاستجابة لها حسب المواقف', skBm: 'Mendengar ayat lengkap (maksimum 7 perkataan) dan memberi respons', spKod: '1.3.4', spArab: 'الاستجابة للجمل الإنشائية المسموعة (الاستفهام، الأوامر، النواهي).', spBm: 'Memberi respons terhadap ayat tanya, suruhan dan larangan yang didengar.' },
+        { kemahiranId: 'istima', skKod: '1.3', skArab: 'الاستماع إلى الجمل المفيدة المتكونة من سبع كلمات على الحد الأقصى والاستجابة لها حسب المواقف', skBm: 'Mendengar ayat lengkap (maksimum 7 perkataan) dan memberi respons', spKod: '1.3.5', spArab: 'الاستماع إلى المجاملات والاستجابة لها.', spBm: 'Mendengar ucapan sopan/penghargaan dan memberi respons.' },
+        { kemahiranId: 'istima', skKod: '1.4', skArab: 'الاستماع إلى الفقرة المكونة من الجمل المترابطة والمتسلسلة وعدد كلماتها 40 كلمة على الحد الأقصى والاستجابة لها حسب المواقف', skBm: 'Mendengar perenggan berangkai (maksimum 40 patah perkataan) dan memberi respons', spKod: '1.4.1', spArab: 'الاستماع إلى الفقرة الوصفية والقصة والحوار والإرشاد ونشرة الأخبار وتحديد موضوعها.', spBm: 'Mendengar petikan deskriptif, cerita, dialog, panduan dan berita serta menentukan tajuknya.' },
+        { kemahiranId: 'istima', skKod: '1.4', skArab: 'الاستماع إلى الفقرة المكونة من الجمل المترابطة والمتسلسلة وعدد كلماتها 40 كلمة على الحد الأقصى والاستجابة لها حسب المواقف', skBm: 'Mendengar perenggan berangkai (maksimum 40 patah perkataan) dan memberi respons', spKod: '1.4.2', spArab: 'الاستماع إلى الفقرة الوصفية والقصة والحوار والإرشاد ونشرة الأخبار والإجابة عن الأسئلة المتعلقة بها.', spBm: 'Mendengar petikan dan menjawab soalan berkaitan dengannya.' },
+        { kemahiranId: 'istima', skKod: '1.4', skArab: 'الاستماع إلى الفقرة المكونة من الجمل المترابطة والمتسلسلة وعدد كلماتها 40 كلمة على الحد الأقصى والاستجابة لها حسب المواقف', skBm: 'Mendengar perenggan berangkai (maksimum 40 patah perkataan) dan memberi respons', spKod: '1.4.3', spArab: 'الاستماع إلى الحوارات والاشتراك فيها.', spBm: 'Mendengar dialog dan mengambil bahagian di dalamnya.' },
+        { kemahiranId: 'kalam', skKod: '2.1', skArab: 'نطق الكلمات نطقا صحيحا واستخدامها شفهيا حسب المواقف', skBm: 'Menyebut perkataan dengan betul dan menggunakannya secara lisan', spKod: '2.1.1', spArab: 'نطق الكلمات نطقا صحيحا من حيث صفات الحروف ومخارجها والصوامت والصوائت.', spBm: 'Menyebut perkataan dengan makhraj, sifat huruf, konsonan dan vokal yang betul.' },
+        { kemahiranId: 'kalam', skKod: '2.1', skArab: 'نطق الكلمات نطقا صحيحا واستخدامها شفهيا حسب المواقف', skBm: 'Menyebut perkataan dengan betul dan menggunakannya secara lisan', spKod: '2.1.2', spArab: 'نطق الكلمات بالنبرات والسكتات الصحيحة.', spBm: 'Menyebut perkataan dengan tekanan suara dan hentian yang betul.' },
+        { kemahiranId: 'kalam', skKod: '2.1', skArab: 'نطق الكلمات نطقا صحيحا واستخدامها شفهيا حسب المواقف', skBm: 'Menyebut perkataan dengan betul dan menggunakannya secara lisan', spKod: '2.1.3', spArab: 'الاستخدام الشفهي للأسماء من نوع اسم الفاعل واسم المكان واسم الإشارة والظرف والضمائر.', spBm: 'Menggunakan kata nama (Isim Fa’il, Isim Makan, Isim Isyarah, Zharaf, Dhamir) secara lisan.' },
+        { kemahiranId: 'kalam', skKod: '2.1', skArab: 'نطق الكلمات نطقا صحيحا واستخدامها شفهيا حسب المواقف', skBm: 'Menyebut perkataan dengan betul dan menggunakannya secara lisan', spKod: '2.1.4', spArab: 'الاستخدام الشفهي للأفعال المتكونة من الماضي والمضارع والأمر للضمائر المحددة.', spBm: 'Menggunakan kata kerja Madhi, Mudhari dan Amar secara lisan.' },
+        { kemahiranId: 'kalam', skKod: '2.1', skArab: 'نطق الكلمات نطقا صحيحا واستخدامها شفهيا حسب المواقف', skBm: 'Menyebut perkataan dengan betul dan menggunakannya secara lisan', spKod: '2.1.5', spArab: 'وصف الأشياء المحسوسة والأشخاص والأماكن والحيوانات والأحداث والخبرة النفسية شفهيا بعدد من الكلمات.', spBm: 'Memerihalkan benda, orang, tempat, haiwan, peristiwa dan pengalaman secara lisan.' },
+        { kemahiranId: 'kalam', skKod: '2.2', skArab: 'نطق التراكيب نطقا صحيحا واستخدامها شفهيا حسب المواقف', skBm: 'Menyebut rangkai kata dengan betul dan menggunakannya secara lisan', spKod: '2.2.1', spArab: 'نطق التراكيب نطقًا صحيحًا من حيث صفات الحروف ومخارجها والصوامت والصوائت.', spBm: 'Menyebut rangkai kata dengan makhraj dan sifat huruf yang betul.' },
+        { kemahiranId: 'kalam', skKod: '2.2', skArab: 'نطق التراكيب نطقا صحيحا واستخدامها شفهيا حسب المواقف', skBm: 'Menyebut rangkai kata dengan betul dan menggunakannya secara lisan', spKod: '2.2.2', spArab: 'نطق التراكيب بالنبرات والسكتات الصحيحة.', spBm: 'Menyebut rangkai kata dengan tekanan suara dan hentian yang betul.' },
+        { kemahiranId: 'kalam', skKod: '2.2', skArab: 'نطق التراكيب نطقا صحيحا واستخدامها شفهيا حسب المواقف', skBm: 'Menyebut rangkai kata dengan betul dan menggunakannya secara lisan', spKod: '2.2.3', spArab: 'الاستخدام الشفهي للتراكيب الإضافية واسم التفضيل أفعل + اسم ظاهر.', spBm: 'Menggunakan rangkai kata Idhafi dan Isim Tafdhil secara lisan.' },
+        { kemahiranId: 'kalam', skKod: '2.2', skArab: 'نطق التراكيب نطقا صحيحا واستخدامها شفهيا حسب المواقف', skBm: 'Menyebut rangkai kata dengan betul dan menggunakannya secara lisan', spKod: '2.2.4', spArab: 'الاستخدام الشفهي للتراكيب النعتية والعدد الترتيبي.', spBm: 'Menggunakan rangkai kata Na’ti dan Adad Tartibi secara lisan.' },
+        { kemahiranId: 'kalam', skKod: '2.2', skArab: 'نطق التراكيب نطقا صحيحا واستخدامها شفهيا حسب المواقف', skBm: 'Menyebut rangkai kata dengan betul dan menggunakannya secara lisan', spKod: '2.2.5', spArab: 'وصف الأشياء المحسوسة والأشخاص والأماكن والحيوانات والأحداث والخبرة النفسية شفهيا بعدد من التراكيب.', spBm: 'Memerihalkan benda, orang, tempat, haiwan dan peristiwa secara lisan.' },
+        { kemahiranId: 'kalam', skKod: '2.3', skArab: 'نطق الجمل المفيدة المتكونة من سبع كلمات على الحد الأقصى واستخدامها شفهيا حسب المواقف', skBm: 'Menyebut ayat lengkap (maksimum 7 perkataan) dan menggunakannya secara lisan', spKod: '2.3.1', spArab: 'نطق الجمل بالنبرات والتنغيمات والسكتات والوقفات الصحيحة.', spBm: 'Menyebut ayat dengan tekanan suara, intonasi dan hentian yang betul.' },
+        { kemahiranId: 'kalam', skKod: '2.3', skArab: 'نطق الجمل المفيدة المتكونة من سبع كلمات على الحد الأقصى واستخدامها شفهيا حسب المواقف', skBm: 'Menyebut ayat lengkap (maksimum 7 perkataan) dan menggunakannya secara lisan', spKod: '2.3.2', spArab: 'وصف الأشياء المحسوسة والأشخاص والأماكن والحيوانات والأحداث شفهيا في جمل خبرية وفق القوالب المحددة.', spBm: 'Memerihalkan benda, orang, tempat dan peristiwa secara lisan dalam ayat penyata.' },
+        { kemahiranId: 'kalam', skKod: '2.3', skArab: 'نطق الجمل المفيدة المتكونة من سبع كلمات على الحد الأقصى واستخدامها شفهيا حسب المواقف', skBm: 'Menyebut ayat lengkap (maksimum 7 perkataan) dan menggunakannya secara lisan', spKod: '2.3.3', spArab: 'طرح الأسئلة شفهيا بأدوات الاستفهام (لماذا، لم، بم، بماذا).', spBm: 'Mengemukakan soalan secara lisan menggunakan kata tanya.' },
+        { kemahiranId: 'kalam', skKod: '2.3', skArab: 'نطق الجمل المفيدة المتكونة من سبع كلمات على الحد الأقصى واستخدامها شفهيا حسب المواقف', skBm: 'Menyebut ayat lengkap (maksimum 7 perkataan) dan menggunakannya secara lisan', spKod: '2.3.4', spArab: 'الإجابة عن الأسئلة شفهيا.', spBm: 'Menjawab soalan secara lisan.' },
+        { kemahiranId: 'kalam', skKod: '2.3', skArab: 'نطق الجمل المفيدة المتكونة من سبع كلمات على الحد الأقصى واستخدامها شفهيا حسب المواقف', skBm: 'Menyebut ayat lengkap (maksimum 7 perkataan) dan menggunakannya secara lisan', spKod: '2.3.7', spArab: 'إلقاء المجاملات والاستجابة لها.', spBm: 'Mengucapkan kata-kata sopan/penghargaan dan memberi respons.' },
+        { kemahiranId: 'kalam', skKod: '2.4', skArab: 'نطق الجمل المترابطة والمتسلسلة في الفقرة وعدد كلماتها 40 كلمة على الحد الأقصى نطقا صحيحا واستخدامها شفهيا حسب المواقف', skBm: 'Menyebut perenggan berangkai (maksimum 40 patah perkataan) secara lisan', spKod: '2.4.1', spArab: 'نطق الفقرة بالنبرات والتنغيمات والسكتات والوقفات الصحيحة.', spBm: 'Menyebut perenggan dengan tekanan suara, intonasi dan hentian yang betul.' },
+        { kemahiranId: 'kalam', skKod: '2.4', skArab: 'نطق الجمل المترابطة والمتسلسلة في الفقرة وعدد كلماتها 40 كلمة على الحد الأقصى نطقا صحيحا واستخدامها شفهيا حسب المواقف', skBm: 'Menyebut perenggan berangkai (maksimum 40 patah perkataan) secara lisan', spKod: '2.4.3', spArab: 'وصف الصور في جمل مترابطة.', spBm: 'Memerihalkan gambar dalam ayat yang berangkai.' },
+        { kemahiranId: 'kalam', skKod: '2.4', skArab: 'نطق الجمل المترابطة والمتسلسلة في الفقرة وعدد كلماتها 40 كلمة على الحد الأقصى نطقا صحيحا واستخدامها شفهيا حسب المواقف', skBm: 'Menyebut perenggan berangkai (maksimum 40 patah perkataan) secara lisan', spKod: '2.4.7', spArab: 'إجراء الحوار القصير.', spBm: 'Melaksanakan dialog pendek.' },
+        { kemahiranId: 'kalam', skKod: '2.4', skArab: 'نطق الجمل المترابطة والمتسلسلة في الفقرة وعدد كلماتها 40 كلمة على الحد الأقصى نطقا صحيحا واستخدامها شفهيا حسب المواقف', skBm: 'Menyebut perenggan berangkai (maksimum 40 patah perkataan) secara lisan', spKod: '2.4.8', spArab: 'عرض التمثيل البسيط.', spBm: 'Mempersembahkan lakonan mudah.' },
+        { kemahiranId: 'qiraah', skKod: '3.1', skArab: 'قراءة الكلمات قراءة صحيحة مع الفهم والاستيعاب', skBm: 'Membaca perkataan dengan betul serta memahami', spKod: '3.1.1', spArab: 'قراءة الكلمات قراءة صحيحة من حيث صفات الحروف ومخارجها والصوامت والصوائت.', spBm: 'Membaca perkataan dengan makhraj, sifat huruf, konsonan dan vokal yang betul.' },
+        { kemahiranId: 'qiraah', skKod: '3.1', skArab: 'قراءة الكلمات قراءة صحيحة مع الفهم والاستيعاب', skBm: 'Membaca perkataan dengan betul serta memahami', spKod: '3.1.4', spArab: 'إظهار الفهم للكلمات المقروءة.', spBm: 'Menunjukkan kefahaman terhadap perkataan yang dibaca.' },
+        { kemahiranId: 'qiraah', skKod: '3.1', skArab: 'قراءة الكلمات قراءة صحيحة مع الفهم والاستيعاب', skBm: 'Membaca perkataan dengan betul serta memahami', spKod: '3.1.5', spArab: 'قراءة الأسماء والأفعال وتصنيفها من حيث البنية والدلالة.', spBm: 'Membaca kata nama dan kata kerja serta mengelaskannya.' },
+        { kemahiranId: 'qiraah', skKod: '3.2', skArab: 'قراءة التراكيب قراءة صحيحة مع الفهم والاستيعاب', skBm: 'Membaca rangkai kata dengan betul serta memahami', spKod: '3.2.2', spArab: 'قراءة التراكيب الإضافية بالنبرات والسكتات الصحيحة.', spBm: 'Membaca rangkai kata Idhafi dengan tekanan suara dan hentian yang betul.' },
+        { kemahiranId: 'qiraah', skKod: '3.2', skArab: 'قراءة التراكيب قراءة صحيحة مع الفهم والاستيعاب', skBm: 'Membaca rangkai kata dengan betul serta memahami', spKod: '3.2.3', spArab: 'قراءة التراكيب النعتية والعدد الترتيبي بالنبرات والسكتات الصحيحة.', spBm: 'Membaca rangkai kata Na’ti dan Adad Tartibi dengan betul.' },
+        { kemahiranId: 'qiraah', skKod: '3.2', skArab: 'قراءة التراكيب قراءة صحيحة مع الفهم والاستيعاب', skBm: 'Membaca rangkai kata dengan betul serta memahami', spKod: '3.2.4', spArab: 'الإتيان بمعاني التراكيب النعتية والتراكيب الإضافية والتراكيب العطفية المقروءة.', spBm: 'Menyatakan makna rangkai kata Na’ti, Idhafi dan Atfi yang dibaca.' },
+        { kemahiranId: 'qiraah', skKod: '3.3', skArab: 'قراءة الجمل المفيدة المتكونة من سبع كلمات على الحد الأقصى قراءة صحيحة مع الفهم والاستيعاب', skBm: 'Membaca ayat lengkap (maksimum 7 perkataan) dengan betul serta memahami', spKod: '3.3.1', spArab: 'قراءة الجمل الخبرية والإنشائية المكونة وفق القوالب المحددة بالنبرات والتنغيمات الصحيحة.', spBm: 'Membaca ayat penyata dan ayat seruan/tanya mengikut pola dengan intonasi betul.' },
+        { kemahiranId: 'qiraah', skKod: '3.3', skArab: 'قراءة الجمل المفيدة المتكونة من سبع كلمات على الحد الأقصى قراءة صحيحة مع الفهم والاستيعاب', skBm: 'Membaca ayat lengkap (maksimum 7 perkataan) dengan betul serta memahami', spKod: '3.3.2', spArab: 'إظهار الفهم للجمل الخبرية المثبتة المقروءة.', spBm: 'Menunjukkan kefahaman terhadap ayat penyata positif yang dibaca.' },
+        { kemahiranId: 'qiraah', skKod: '3.3', skArab: 'قراءة الجمل المفيدة المتكونة من سبع كلمات على الحد الأقصى قراءة صحيحة مع الفهم والاستيعاب', skBm: 'Membaca ayat lengkap (maksimum 7 perkataan) dengan betul serta memahami', spKod: '3.3.3', spArab: 'إظهار الفهم للجمل الخبرية المنفية المقروءة المشتملة على (ما، لن، لما، ليس).', spBm: 'Menunjukkan kefahaman terhadap ayat nafi (ma, lan, lamma, laysa) yang dibaca.' },
+        { kemahiranId: 'qiraah', skKod: '3.4', skArab: 'قراءة الفقرة المكونة المترابطة والمتسلسلة وعدد كلماتها 40 كلمة على الحد الأقصى قراءة صحيحة مع الفهم والاستيعاب', skBm: 'Membaca perenggan berangkai (maksimum 40 patah perkataan) dengan betul serta memahami', spKod: '3.4.1', spArab: 'قراءة الفقرة بالنبرات والتنغيمات والسكتات والوقفات الصحيحة.', spBm: 'Membaca perenggan dengan tekanan suara, intonasi dan hentian yang betul.' },
+        { kemahiranId: 'qiraah', skKod: '3.4', skArab: 'قراءة الفقرة المكونة المترابطة والمتسلسلة وعدد كلماتها 40 كلمة على الحد الأقصى قراءة صحيحة مع الفهم والاستيعاب', skBm: 'Membaca perenggan berangkai (maksimum 40 patah perkataan) dengan betul serta memahami', spKod: '3.4.2', spArab: 'قراءة الفقرة الوصفية والقصة والحوار والإرشاد ونشرة الأخبار وتحديد موضوعها.', spBm: 'Membaca petikan deskriptif, cerita, dialog, panduan dan berita serta menentukan tajuknya.' },
+        { kemahiranId: 'qiraah', skKod: '3.4', skArab: 'قراءة الفقرة المكونة المترابطة والمتسلسلة وعدد كلماتها 40 كلمة على الحد الأقصى قراءة صحيحة مع الفهم والاستيعاب', skBm: 'Membaca perenggan berangkai (maksimum 40 patah perkataan) dengan betul serta memahami', spKod: '3.4.3', spArab: 'قراءة الفقرة الوصفية والقصة والحوار والإرشاد ونشرة الأخبار والإجابة عن الأسئلة المتعلقة بها.', spBm: 'Membaca petikan dan menjawab soalan berkaitan dengannya.' },
+        { kemahiranId: 'kitabah', skKod: '4.1', skArab: 'كتابة الكلمات كتابة صحيحة إملائيا واستخدامها حسب المواقف', skBm: 'Menulis perkataan dengan ejaan yang betul dan menggunakannya mengikut situasi', spKod: '4.1.1', spArab: 'تطبيق القواعد الإملائية الأساسية في كتابة الكلمات.', spBm: 'Mengaplikasikan kaedah imlak asas dalam penulisan perkataan.' },
+        { kemahiranId: 'kitabah', skKod: '4.1', skArab: 'كتابة الكلمات كتابة صحيحة إملائيا واستخدامها حسب المواقف', skBm: 'Menulis perkataan dengan ejaan yang betul dan menggunakannya secara bertulis', spKod: '4.1.2', spArab: 'الاستخدام التحريري للأسماء المتكونة من اسم الفاعل واسم المكان واسم الإشارة والظرف والضمائر.', spBm: 'Menggunakan kata nama secara bertulis mengikut situasi.' },
+        { kemahiranId: 'kitabah', skKod: '4.1', skArab: 'كتابة الكلمات كتابة صحيحة إملائيا واستخدامها حسب المواقف', skBm: 'Menulis perkataan dengan ejaan yang betul dan menggunakannya secara bertulis', spKod: '4.1.3', spArab: 'الاستخدام التحريري للأفعال المتكونة من الماضي والمضارع والأمر.', spBm: 'Menggunakan kata kerja Madhi, Mudhari dan Amar secara bertulis.' },
+        { kemahiranId: 'kitabah', skKod: '4.2', skArab: 'كتابة التراكيب كتابة صحيحة إملائيا واستخدامها حسب المواقف', skBm: 'Menulis rangkai kata dengan ejaan yang betul mengikut situasi', spKod: '4.2.2', spArab: 'تطبيق القواعد الإملائية الأساسية في كتابة التراكيب.', spBm: 'Mengaplikasikan kaedah imlak asas dalam penulisan rangkai kata.' },
+        { kemahiranId: 'kitabah', skKod: '4.2', skArab: 'كتابة التراكيب كتابة صحيحة إملائيا واستخدامها حسب المواقف', skBm: 'Menulis rangkai kata dengan ejaan yang betul mengikut situasi', spKod: '4.2.5', spArab: 'تكوين التراكيب الإضافية والنعتية.', spBm: 'Membina rangkai kata Idhafi dan Na’ti.' },
+        { kemahiranId: 'kitabah', skKod: '4.3', skArab: 'كتابة الجمل المتكونة من سبع كلمات على الحد الأقصى كتابة صحيحة حسب المواقف', skBm: 'Menulis ayat (maksimum 7 perkataan) dengan betul mengikut situasi', spKod: '4.3.2', spArab: 'تطبيق القواعد الإملائية الأساسية في كتابة الجمل.', spBm: 'Mengaplikasikan kaedah imlak asas dalam penulisan ayat.' },
+        { kemahiranId: 'kitabah', skKod: '4.3', skArab: 'كتابة الجمل المتكونة من سبع كلمات على الحد الأقصى كتابة صحيحة حسب المواقف', skBm: 'Menulis ayat (maksimum 7 perkataan) dengan betul mengikut situasi', spKod: '4.3.4', spArab: 'تكوين الجمل الخبرية المثبتة.', spBm: 'Membina ayat penyata positif.' },
+        { kemahiranId: 'kitabah', skKod: '4.3', skArab: 'كتابة الجمل المتكونة من سبع كلمات على الحد الأقصى كتابة صحيحة حسب المواقف', skBm: 'Menulis ayat (maksimum 7 perkataan) dengan betul mengikut situasi', spKod: '4.3.6', spArab: 'تكوين الجمل الإنشائية (الاستفهام، الأوامر، النواهي).', spBm: 'Membina ayat tanya, suruhan dan larangan.' },
+        { kemahiranId: 'kitabah', skKod: '4.4', skArab: 'كتابة الجمل المترابطة (الفقرة البسيطة المتكونة من أربع جمل على الحد الأقصى) كتابة صحيحة حسب المواقف', skBm: 'Menulis perenggan mudah (maksimum 4 ayat) dengan betul mengikut situasi', spKod: '4.4.2', spArab: 'تطبيق القواعد الإملائية الأساسية في كتابة الفقرة.', spBm: 'Mengaplikasikan kaedah imlak asas dalam penulisan perenggan.' },
+        { kemahiranId: 'kitabah', skKod: '4.4', skArab: 'كتابة الجمل المترابطة (الفقرة البسيطة المتكونة من أربع جمل على الحد الأقصى) كتابة صحيحة حسب المواقف', skBm: 'Menulis perenggan mudah (maksimum 4 ayat) dengan betul mengikut situasi', spKod: '4.4.4', spArab: 'كتابة الفقرة الوصفية والقصة والحوار والإرشاد ونشرة الأخبار (ميثاق الطلبة، رسم الرف، التوجهات، اللافتة، وصفة الطعام).', spBm: 'Menulis petikan deskriptif, cerita, dialog, panduan dan berita.' }
+      ]
+    };
+
+    const TP_KSSM_T2_T3 = {
+      istima: [
+        { tp: 'TP1', tajuk: 'TP1 — مهارة الاستماع', arab: 'ترديد الطالب الكلمات والتراكيب والجمل والفقرة المسموعة ترديدا صحيحا.', bm: 'Murid mengulang perkataan, rangkai kata, ayat dan perenggan yang didengar dengan betul.', warna: 'border-rose-300 bg-rose-50/70 text-rose-900' },
+        { tp: 'TP2', tajuk: 'TP2 — مهارة الاستماع', arab: 'تمييز الطالب بين الكلمات والتراكيب والجمل والفقرة المسموعة وغير المسموعة تمييزا صحيحا.', bm: 'Murid membezakan bahan yang didengar dan tidak didengar dengan tepat.', warna: 'border-amber-300 bg-amber-50/70 text-amber-900' },
+        { tp: 'TP3', tajuk: 'TP3 — مهارة الاستماع', arab: 'استجابة الطالب للكلمات والتراكيب والجمل والفقرة المسموعة شفهيا أو تحريريا أو فعليا استجابة صحيحة حسب المواقف.', bm: 'Murid memberi respons secara lisan, bertulis atau perlakuan dengan betul mengikut situasi.', warna: 'border-sky-300 bg-sky-50/70 text-sky-900' },
+        { tp: 'TP4', tajuk: 'TP4 — مهارة الاستماع', arab: 'استجابة الطالب للكلمات والتراكيب والجمل والفقرة المسموعة شفهيا أو تحريريا أو فعليا استجابة صحيحة حسب المواقف وبطريقة منظمة.', bm: 'Murid memberi respons dengan betul mengikut situasi secara sistematik.', warna: 'border-emerald-300 bg-emerald-50/70 text-emerald-900' },
+        { tp: 'TP5', tajuk: 'TP5 — مهارة الاستماع', arab: 'استجابة الطالب للكلمات والتراكيب والجمل والفقرة المسموعة شفهيا أو تحريريا أو فعليا استجابة صحيحة حسب المواقف وبطريقة منظمة ومطردة.', bm: 'Murid memberi respons dengan betul mengikut situasi secara sistematik dan tekal.', warna: 'border-indigo-300 bg-indigo-50/70 text-indigo-900' },
+        { tp: 'TP6', tajuk: 'TP6 — مهارة الاستماع', arab: 'استجابة الطالب للكلمات والتراكيب والجمل والفقرة المسموعة شفهيا أو تحريريا أو فعليا استجابة صحيحة حسب المواقف وبطريقة منظمة ومطردة مع كونه مثاليا.', bm: 'Murid memberi respons secara sistematik, tekal dan boleh dicontohi.', warna: 'border-purple-300 bg-purple-50/70 text-purple-900' }
+      ],
+      kalam: [
+        { tp: 'TP1', tajuk: 'TP1 — مهارة الكلام', arab: 'نطق الطالب الكلمات والتراكيب والجمل نطقا صحيحا.', bm: 'Murid menyebut perkataan, rangkai kata dan ayat dengan sebutan yang betul.', warna: 'border-rose-300 bg-rose-50/70 text-rose-900' },
+        { tp: 'TP2', tajuk: 'TP2 — مهارة الكلام', arab: 'نطق الطالب الكلمات والتراكيب والجمل بالنبرات والتنغيمات والسكتات والوقفات الصحيحة.', bm: 'Murid menyebut perkataan, rangkai kata dan ayat dengan tekanan suara, intonasi dan hentian yang betul.', warna: 'border-amber-300 bg-amber-50/70 text-amber-900' },
+        { tp: 'TP3', tajuk: 'TP3 — مهارة الكلام', arab: 'استخدام الطالب الكلمات والتراكيب والجمل شفهيا في مواقف مناسبة.', bm: 'Murid menggunakan perkataan, rangkai kata dan ayat secara lisan dalam situasi yang sesuai.', warna: 'border-sky-300 bg-sky-50/70 text-sky-900' },
+        { tp: 'TP4', tajuk: 'TP4 — مهارة الكلام', arab: 'استخدام الطالب الكلمات والتراكيب والجمل شفهيا في مواقف مناسبة بطريقة منظمة.', bm: 'Murid menggunakan bahasa secara lisan dalam situasi yang sesuai secara sistematik.', warna: 'border-emerald-300 bg-emerald-50/70 text-emerald-900' },
+        { tp: 'TP5', tajuk: 'TP5 — مهارة الكلام', arab: 'استخدام الطالب الكلمات والتراكيب والجمل شفهيا في مواقف مناسبة بطريقة منظمة ومطردة.', bm: 'Murid menggunakan bahasa secara lisan secara sistematik dan tekal.', warna: 'border-indigo-300 bg-indigo-50/70 text-indigo-900' },
+        { tp: 'TP6', tajuk: 'TP6 — مهارة الكلام', arab: 'استخدام الطالب الكلمات والتراكيب والجمل شفهيا في مواقف مناسبة بطريقة منظمة ومطردة مع كونه مثاليا.', bm: 'Murid menggunakan bahasa secara lisan secara sistematik, tekal dan boleh dicontohi.', warna: 'border-purple-300 bg-purple-50/70 text-purple-900' }
+      ],
+      qiraah: [
+        { tp: 'TP1', tajuk: 'TP1 — مهارة القراءة', arab: 'قراءة الطالب الكلمات والتراكيب والجمل والفقرة قراءة صحيحة.', bm: 'Murid membaca perkataan, rangkai kata, ayat dan perenggan dengan bacaan yang betul.', warna: 'border-rose-300 bg-rose-50/70 text-rose-900' },
+        { tp: 'TP2', tajuk: 'TP2 — مهارة القراءة', arab: 'قراءة الطالب الكلمات والتراكيب والجمل والفقرة قراءة صحيحة بالنبرات والتنغيمات والسكتات والوقفات الصحيحة.', bm: 'Murid membaca dengan tekanan suara, intonasi dan hentian yang betul.', warna: 'border-amber-300 bg-amber-50/70 text-amber-900' },
+        { tp: 'TP3', tajuk: 'TP3 — مهارة القراءة', arab: 'قراءة الطالب الكلمات والتراكيب والجمل والفقرة قراءة صحيحة واستيعاب أفكارها.', bm: 'Murid membaca dengan betul dan memahami idea teks.', warna: 'border-sky-300 bg-sky-50/70 text-sky-900' },
+        { tp: 'TP4', tajuk: 'TP4 — مهارة القراءة', arab: 'قراءة الطالب الكلمات والتراكيب والجمل والفقرة قراءة صحيحة واستيعاب أفكارها بطريقة منظمة.', bm: 'Murid membaca dan memahami idea teks secara sistematik.', warna: 'border-emerald-300 bg-emerald-50/70 text-emerald-900' },
+        { tp: 'TP5', tajuk: 'TP5 — مهارة القراءة', arab: 'قراءة الطالب الكلمات والتراكيب والجمل والفقرة قراءة صحيحة واستيعاب أفكارها بطريقة منظمة ومطردة.', bm: 'Murid membaca dan memahami idea teks secara sistematik dan tekal.', warna: 'border-indigo-300 bg-indigo-50/70 text-indigo-900' },
+        { tp: 'TP6', tajuk: 'TP6 — مهارة القراءة', arab: 'قراءة الطالب الكلمات والتراكيب والجمل والفقرة قراءة صحيحة واستيعاب أفكارها بطريقة منظمة ومطردة مع كونه مثاليا.', bm: 'Murid membaca dan memahami idea teks secara sistematik, tekal dan boleh dicontohi.', warna: 'border-purple-300 bg-purple-50/70 text-purple-900' }
+      ],
+      kitabah: [
+        { tp: 'TP1', tajuk: 'TP1 — مهارة الكتابة', arab: 'نقل الطالب الكلمات والتراكيب والجمل والفقرة البسيطة نقلا صحيحا.', bm: 'Murid menyalin perkataan, rangkai kata, ayat dan perenggan mudah dengan betul.', warna: 'border-rose-300 bg-rose-50/70 text-rose-900' },
+        { tp: 'TP2', tajuk: 'TP2 — مهارة الكتابة', arab: 'كتابة الطالب الكلمات والتراكيب والجمل والفقرة البسيطة كتابة صحيحة طبقا للقواعد الإملائية الأساسية.', bm: 'Murid menulis mengikut kaedah imlak asas dengan betul.', warna: 'border-amber-300 bg-amber-50/70 text-amber-900' },
+        { tp: 'TP3', tajuk: 'TP3 — مهارة الكتابة', arab: 'استخدام الطالب الكلمات والتراكيب والجمل والفقرة البسيطة تحريريا في مواقف مناسبة.', bm: 'Murid menggunakan perkataan, rangkai kata, ayat dan perenggan secara bertulis dalam situasi sesuai.', warna: 'border-sky-300 bg-sky-50/70 text-sky-900' },
+        { tp: 'TP4', tajuk: 'TP4 — مهارة الكتابة', arab: 'استخدام الطالب الكلمات والتراكيب والجمل والفقرة البسيطة تحريريا في مواقف مناسبة بطريقة منظمة.', bm: 'Murid menulis dalam situasi sesuai secara sistematik.', warna: 'border-emerald-300 bg-emerald-50/70 text-emerald-900' },
+        { tp: 'TP5', tajuk: 'TP5 — مهارة الكتابة', arab: 'استخدام الطالب الكلمات والتراكيب والجمل والفقرة البسيطة تحريريا في مواقف مناسبة بطريقة منظمة ومطردة.', bm: 'Murid menulis dalam situasi sesuai secara sistematik dan tekal.', warna: 'border-indigo-300 bg-indigo-50/70 text-indigo-900' },
+        { tp: 'TP6', tajuk: 'TP6 — مهارة الكتابة', arab: 'استخدام الطالب الكلمات والتراكيب والجمل والفقرة البسيطة تحريريا في مواقف مناسبة بطريقة منظمة ومطردة مع كونه مثاليا.', bm: 'Murid menulis dalam situasi sesuai secara sistematik, tekal dan boleh dicontohi.', warna: 'border-purple-300 bg-purple-50/70 text-purple-900' }
       ]
     };
 
     function dapatkanKunciStorage(t) {
-      return `kp2027_ba_data_tingkatan_${t}_v1`;
+      return `kp2027_ba_data_tingkatan_${t}_v2`;
     }
 
     function janaDataAsalTingkatan(t) {
@@ -2062,45 +2277,37 @@
         return JSON.parse(JSON.stringify(DATA_ASAL_T1));
       }
 
-      const temaSumber = DATA_TEMA_T2_T3[ting] || DATA_ASAL_T1.tema;
-      const temaSalinan = JSON.parse(JSON.stringify(temaSumber));
-      const kurikulumSalinan = JSON.parse(JSON.stringify(DATA_ASAL_T1.kurikulum));
-      const mingguSalinan = JSON.parse(JSON.stringify(DATA_ASAL_T1.minggu43)).map((m, idx) => {
-        const temaPadan = temaSalinan[idx % temaSalinan.length];
-        return {
-          ...m,
-          temaId: temaPadan.id,
-          catatan: `${temaPadan.bm} — ${m.catatan}`
-        };
-      });
-
-      const tpSalinan = JSON.parse(JSON.stringify(DATA_ASAL_T1.tp));
-      if (ting === 2 || ting === 3) {
-        Object.keys(tpSalinan).forEach(kemId => {
-          tpSalinan[kemId].push(
-            {
-              tp: 'TP5',
-              tajuk: `TP5 (TAHAP TINGGI) — ${kemId.toUpperCase()}`,
-              arab: 'القدرة على توظيف المهارة اللغوية في المواقف المختلفة بثقة وطلاقة.',
-              bm: 'Mengaplikasikan kemahiran bahasa dalam pelbagai situasi dengan yakin dan fasih.',
-              warna: 'border-indigo-300 bg-indigo-50/70 text-indigo-900'
-            },
-            {
-              tp: 'TP6',
-              tajuk: `TP6 (CEMERLANG / CONTOH) — ${kemId.toUpperCase()}`,
-              arab: 'القدرة على إتقان المهارة اللغوية وإنتاجها إبداعياً والقدوة للآخرين.',
-              bm: 'Menguasai kemahiran bahasa secara kreatif serta menjadi suri teladan kepada rakan.',
-              warna: 'border-purple-300 bg-purple-50/70 text-purple-900'
-            }
-          );
+      const sumberDskp = ting === 2 ? DATA_DSKP_T2 : (ting === 3 ? DATA_DSKP_T3 : null);
+      if (sumberDskp) {
+        const temaSalinan = JSON.parse(JSON.stringify(sumberDskp.tema));
+        const kurikulumSalinan = JSON.parse(JSON.stringify(sumberDskp.kurikulum));
+        const mingguSalinan = Array.from({ length: 43 }, (_, idx) => {
+          const temaPadan = temaSalinan[Math.min(temaSalinan.length - 1, Math.floor((idx * temaSalinan.length) / 43))];
+          const kurPadan = kurikulumSalinan[idx % kurikulumSalinan.length];
+          return {
+            minggu: idx + 1,
+            temaId: temaPadan.id,
+            kemId: kurPadan.kemahiranId,
+            spKod: kurPadan.spKod,
+            catatan: `${temaPadan.bm} — ${kurPadan.spBm}`
+          };
         });
+        return {
+          tema: temaSalinan,
+          kurikulum: kurikulumSalinan,
+          minggu43: mingguSalinan,
+          tp: JSON.parse(JSON.stringify(TP_KSSM_T2_T3))
+        };
       }
 
+      const temaSalinan = JSON.parse(JSON.stringify(DATA_ASAL_T1.tema));
+      const kurikulumSalinan = JSON.parse(JSON.stringify(DATA_ASAL_T1.kurikulum));
+      const mingguSalinan = JSON.parse(JSON.stringify(DATA_ASAL_T1.minggu43));
       return {
         tema: temaSalinan,
         kurikulum: kurikulumSalinan,
         minggu43: mingguSalinan,
-        tp: tpSalinan
+        tp: JSON.parse(JSON.stringify(TP_KSSM_T2_T3))
       };
     }
 
@@ -2176,7 +2383,7 @@
     }
 
     function bukaModul(idModul) {
-      const senaraiModul = ['modul-rph', 'modul-latihan', 'modul-buku', 'modul-kalendar', 'modul-pangkalan', 'modul-admin'];
+      const senaraiModul = ['modul-rph', 'modul-latihan', 'modul-buku', 'modul-kalendar', 'modul-pangkalan'];
       senaraiModul.forEach(id => {
         const el = document.getElementById(id);
         if (el) {
@@ -2190,8 +2397,7 @@
         'modul-latihan': 'btn-nav-latihan',
         'modul-buku': 'btn-nav-buku',
         'modul-kalendar': 'btn-nav-kalendar',
-        'modul-pangkalan': 'btn-nav-pangkalan',
-        'modul-admin': 'btn-nav-admin'
+        'modul-pangkalan': 'btn-nav-pangkalan'
       };
 
       Object.entries(petaButang).forEach(([modulKey, btnId]) => {
@@ -2210,8 +2416,6 @@
         inisialisasiModulBuku();
       } else if (idModul === 'modul-kalendar') {
         inisialisasiSmartCalendar();
-      } else if (idModul === 'modul-admin') {
-        muatLogRPHAdminDariGoogleSheets();
       }
     }
 
@@ -2259,11 +2463,18 @@
 
       const kad4Tema = document.getElementById('kad-4-tema');
       if (kad4Tema) {
-        kad4Tema.innerHTML = SENARAI_TEMA.map(t => `
-          <div class="rounded-3xl p-4 text-white bg-gradient-to-br ${t.warnaKad || 'from-teal-600 to-cyan-600'} shadow-md space-y-1">
-            <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-extrabold">${t.mingguRange || 'Kurikulum'}</span>
-            <p class="rtl-arabic text-base font-bold leading-snug">${t.arab}</p>
-            <p class="text-xs font-extrabold text-white/95">${t.bm}</p>
+        kad4Tema.innerHTML = SENARAI_TEMA.map((t, idx) => `
+          <div class="rounded-3xl p-4 text-white bg-gradient-to-br ${t.warnaKad || 'from-teal-600 to-cyan-600'} shadow-md space-y-1.5 flex flex-col justify-between">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-extrabold">${t.mingguRange || 'Kurikulum'}</span>
+                <button type="button" onclick="bukaModalSuntingTema(${idx})" class="px-2.5 py-0.5 rounded-lg bg-white/25 hover:bg-white/40 text-white text-[10px] font-extrabold cursor-pointer">
+                  ✏️ Sunting
+                </button>
+              </div>
+              <p class="rtl-arabic text-base font-bold leading-snug">${t.arab}</p>
+              <p class="text-xs font-extrabold text-white/95">${t.bm}</p>
+            </div>
           </div>
         `).join('');
       }
@@ -2273,70 +2484,172 @@
 
       const subKosa = document.getElementById('sub-kosakata');
       if (subKosa) {
-        subKosa.innerHTML = SENARAI_TEMA.map(t => `
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-            <p class="rtl-arabic text-base font-bold text-teal-900">${t.arab}</p>
-            <p class="text-xs font-extrabold text-slate-700">${t.bm}</p>
-            <div class="flex flex-wrap gap-1.5 pt-1">
-              ${(t.kosakata || []).map(k => `<span class="px-2.5 py-1 rounded-xl bg-white border border-slate-200 text-xs"><strong class="rtl-arabic text-indigo-950">${k.arab}</strong> <span class="text-slate-500">(${k.bm})</span></span>`).join('')}
+        const paletKadKosa = [
+          { kad: 'bg-sky-50/70 border-sky-200', tajukAr: 'text-sky-950', tajukBm: 'text-sky-800', badge: 'bg-sky-600 text-white', cip: 'bg-white border-sky-200 hover:bg-sky-50', teksAr: 'text-sky-950', btn: 'bg-sky-100 hover:bg-sky-200 text-sky-950 border-sky-300' },
+          { kad: 'bg-emerald-50/70 border-emerald-200', tajukAr: 'text-emerald-950', tajukBm: 'text-emerald-800', badge: 'bg-emerald-600 text-white', cip: 'bg-white border-emerald-200 hover:bg-emerald-50', teksAr: 'text-emerald-950', btn: 'bg-emerald-100 hover:bg-emerald-200 text-emerald-950 border-emerald-300' },
+          { kad: 'bg-amber-50/70 border-amber-200', tajukAr: 'text-amber-950', tajukBm: 'text-amber-800', badge: 'bg-amber-600 text-white', cip: 'bg-white border-amber-200 hover:bg-amber-50', teksAr: 'text-amber-950', btn: 'bg-amber-100 hover:bg-amber-200 text-amber-950 border-amber-300' },
+          { kad: 'bg-violet-50/70 border-violet-200', tajukAr: 'text-violet-950', tajukBm: 'text-violet-800', badge: 'bg-violet-600 text-white', cip: 'bg-white border-violet-200 hover:bg-violet-50', teksAr: 'text-violet-950', btn: 'bg-violet-100 hover:bg-violet-200 text-violet-950 border-violet-300' },
+          { kad: 'bg-rose-50/70 border-rose-200', tajukAr: 'text-rose-950', tajukBm: 'text-rose-800', badge: 'bg-rose-600 text-white', cip: 'bg-white border-rose-200 hover:bg-rose-50', teksAr: 'text-rose-950', btn: 'bg-rose-100 hover:bg-rose-200 text-rose-950 border-rose-300' },
+          { kad: 'bg-teal-50/70 border-teal-200', tajukAr: 'text-teal-950', tajukBm: 'text-teal-800', badge: 'bg-teal-600 text-white', cip: 'bg-white border-teal-200 hover:bg-teal-50', teksAr: 'text-teal-950', btn: 'bg-teal-100 hover:bg-teal-200 text-teal-950 border-teal-300' },
+          { kad: 'bg-indigo-50/70 border-indigo-200', tajukAr: 'text-indigo-950', tajukBm: 'text-indigo-800', badge: 'bg-indigo-600 text-white', cip: 'bg-white border-indigo-200 hover:bg-indigo-50', teksAr: 'text-indigo-950', btn: 'bg-indigo-100 hover:bg-indigo-200 text-indigo-950 border-indigo-300' },
+          { kad: 'bg-pink-50/70 border-pink-200', tajukAr: 'text-pink-950', tajukBm: 'text-pink-800', badge: 'bg-pink-600 text-white', cip: 'bg-white border-pink-200 hover:bg-pink-50', teksAr: 'text-pink-950', btn: 'bg-pink-100 hover:bg-pink-200 text-pink-950 border-pink-300' }
+        ];
+        subKosa.innerHTML = SENARAI_TEMA.map((t, idx) => {
+          const warna = paletKadKosa[idx % paletKadKosa.length];
+          return `
+            <div class="p-4 rounded-2xl border ${warna.kad} shadow-2xs space-y-2">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${warna.badge}">${t.mingguRange || `Tema ${idx + 1}`}</span>
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] font-bold text-slate-500">${(t.kosakata || []).length} Kosa Kata</span>
+                  <button type="button" onclick="bukaModalSuntingKosaKataTema(${idx})" class="px-2.5 py-0.5 rounded-lg border text-[10px] font-extrabold cursor-pointer ${warna.btn}">
+                    ✏️ Edit Kosa Kata
+                  </button>
+                </div>
+              </div>
+              <p class="rtl-arabic text-base font-bold ${warna.tajukAr}">${t.arab}</p>
+              <p class="text-xs font-extrabold ${warna.tajukBm}">${t.bm}</p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                ${(t.kosakata || []).map(k => `<span class="px-2.5 py-1 rounded-xl border ${warna.cip} text-xs transition"><strong class="rtl-arabic ${warna.teksAr}">${k.arab}</strong> <span class="text-slate-600">(${k.bm})</span></span>`).join('')}
+              </div>
             </div>
-          </div>
-        `).join('');
+          `;
+        }).join('');
       }
 
       const subTp = document.getElementById('sub-tp');
       if (subTp) {
-        subTp.innerHTML = SENARAI_KEMAHIRAN.map(kem => `
-          <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2">
-            <h4 class="text-xs sm:text-sm font-extrabold text-slate-900">${kem.bm} (<span class="rtl-arabic text-base text-teal-900">${kem.arab}</span>)</h4>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
-              ${(STANDARD_PRESTASI_KEMAHIRAN[kem.id] || []).map(tp => `
-                <div class="p-3 rounded-xl border ${tp.warna || 'border-slate-200 bg-white'}">
-                  <p class="text-xs font-extrabold">${tp.tajuk}</p>
-                  <p class="rtl-arabic text-sm font-bold mt-1">${tp.arab}</p>
-                  <p class="text-[11px] opacity-90 mt-1">${tp.bm}</p>
-                </div>
-              `).join('')}
+        subTp.innerHTML = SENARAI_KEMAHIRAN.map(kem => {
+          const senaraiTp = STANDARD_PRESTASI_KEMAHIRAN[kem.id] || [];
+          return `
+            <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <h4 class="text-xs sm:text-sm font-extrabold text-slate-900">${kem.bm} (<span class="rtl-arabic text-base text-teal-900">${kem.arab}</span>)</h4>
+                <button type="button" onclick="bukaModalSuntingTP('${kem.id}', 0)" class="px-2.5 py-1 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-950 border border-indigo-200 text-[11px] font-extrabold cursor-pointer">
+                  ✏️ Edit Tahap Penguasaan
+                </button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                ${senaraiTp.map((item, tIdx) => `
+                  <div class="p-3 rounded-xl border ${item.warna || 'border-slate-300 bg-white text-slate-900'} flex flex-col justify-between gap-2">
+                    <div>
+                      <div class="flex items-center justify-between gap-2">
+                        <p class="text-xs font-extrabold">${item.tajuk || `${item.tp} — ${kem.arab}`}</p>
+                        <button type="button" onclick="bukaModalSuntingTP('${kem.id}', ${tIdx})" class="px-2 py-0.5 rounded bg-white/80 hover:bg-white text-slate-800 border border-slate-300 text-[10px] font-extrabold cursor-pointer">
+                          ✏️ Sunting ${item.tp}
+                        </button>
+                      </div>
+                      <p class="rtl-arabic text-sm font-bold mt-1">${item.arab}</p>
+                      <p class="text-[11px] opacity-90 mt-1">${item.bm || ''}</p>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
             </div>
-          </div>
-        `).join('');
+          `;
+        }).join('');
       }
+    }
+
+    function tapisTemaTaburanMinggu(temaId, btn) {
+      temaTapisMingguAktif = temaId || '';
+      document.querySelectorAll('.btn-tapis-tema-minggu').forEach(b => {
+        b.className = 'btn-tapis-tema-minggu px-2.5 py-1 rounded-xl text-[11px] font-bold bg-white text-slate-700 border border-slate-200 hover:bg-teal-50 cursor-pointer';
+      });
+      if (btn) {
+        btn.className = 'btn-tapis-tema-minggu px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-teal-600 text-white cursor-pointer';
+      }
+      paparJadual43Minggu();
     }
 
     function paparJadual43Minggu() {
       const badan = document.getElementById('badan-jadual-minggu43');
       if (!badan) return;
+
+      const barTapis = document.getElementById('bar-tapis-tema-minggu');
+      if (barTapis) {
+        barTapis.innerHTML = `<button type="button" onclick="tapisTemaTaburanMinggu('', this)" class="btn-tapis-tema-minggu px-2.5 py-1 rounded-xl text-[11px] ${!temaTapisMingguAktif ? 'font-extrabold bg-teal-600 text-white' : 'font-bold bg-white text-slate-700 border border-slate-200 hover:bg-teal-50'} cursor-pointer">Semua (${TABURAN_43_MINGGU.length})</button>` +
+          SENARAI_TEMA.map((t, idx) => `
+            <button type="button" onclick="tapisTemaTaburanMinggu('${t.id}', this)" class="btn-tapis-tema-minggu px-2.5 py-1 rounded-xl text-[11px] ${temaTapisMingguAktif === t.id ? 'font-extrabold bg-teal-600 text-white' : 'font-bold bg-white text-slate-700 border border-slate-200 hover:bg-teal-50'} cursor-pointer">
+              Tema ${idx + 1}: ${t.bm.split('&')[0].trim()}
+            </button>
+          `).join('');
+      }
+
       const kata = (document.getElementById('cari-kurikulum')?.value || '').trim().toLowerCase();
       const ditapis = TABURAN_43_MINGGU.filter(m => {
+        if (temaTapisMingguAktif && m.temaId !== temaTapisMingguAktif) return false;
         const tema = SENARAI_TEMA.find(t => t.id === m.temaId);
-        const teks = `minggu ${m.minggu} ${tema?.arab || ''} ${tema?.bm || ''} ${m.spKod} ${m.catatan || ''}`.toLowerCase();
+        const teks = `minggu ${m.minggu} ${tema?.arab || ''} ${tema?.bm || ''} ${m.tajukArabCustom || ''} ${m.spKod} ${m.catatan || ''}`.toLowerCase();
         return teks.includes(kata);
       });
 
-      badan.innerHTML = ditapis.map((m, idx) => {
-        const tema = SENARAI_TEMA.find(t => t.id === m.temaId) || SENARAI_TEMA[0];
-        const kem = SENARAI_KEMAHIRAN.find(k => k.id === m.kemId) || SENARAI_KEMAHIRAN[0];
+      const infoEl = document.getElementById('info-paparan-minggu');
+      if (infoEl) infoEl.textContent = `Menunjukkan ${ditapis.length} daripada ${TABURAN_43_MINGGU.length} minggu`;
+
+      if (!ditapis.length) {
+        badan.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-xs text-slate-500">Tiada minggu sepadan dengan tapisan semasa.</td></tr>`;
+        return;
+      }
+
+      badan.innerHTML = ditapis.map(m => {
+        const tema = SENARAI_TEMA.find(t => t.id === m.temaId);
+        const kem = SENARAI_KEMAHIRAN.find(k => k.id === m.kemId);
         const kur = DATA_KURIKULUM.find(k => k.spKod === m.spKod);
+        const skObj = m.skKod ? (DATA_KURIKULUM.find(k => k.skKod === m.skKod) || kur) : kur;
+        const teksTemaAr = m.tajukArabCustom !== undefined ? m.tajukArabCustom : (m.temaId ? (tema?.arab || '') : '');
+        const teksCatatan = m.catatan || (m.temaId ? (tema?.bm || '') : '');
+        const adaSk = Boolean(skObj && (m.skKod || m.spKod));
+        const adaSp = Boolean(m.spKod);
         return `
           <tr class="hover:bg-teal-50/40">
-            <td class="p-3 font-extrabold text-indigo-950 whitespace-nowrap">Minggu ${m.minggu}</td>
-            <td class="p-3">
-              <p class="rtl-arabic text-sm font-bold text-slate-900">${tema?.arab || '-'}</p>
-              <p class="text-[11px] text-slate-600">${m.catatan || tema?.bm || '-'}</p>
+            <td class="py-2 px-3 font-extrabold text-indigo-950 whitespace-nowrap align-middle">M${m.minggu}</td>
+            <td class="py-2 px-3 align-middle">
+              <div class="flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="rtl-arabic text-xs sm:text-sm font-bold text-slate-900 leading-snug">${teksTemaAr || '<span class="text-slate-400 italic font-sans text-[11px]">— Kosong —</span>'}</p>
+                  <p class="text-[11px] text-slate-600 leading-snug">${teksCatatan || '<span class="text-slate-400 italic">— Tiada tajuk / catatan —</span>'}</p>
+                </div>
+                <button type="button" onclick="bukaModalSuntingMinggu(${m.minggu})" title="Sunting Tema & Tajuk Minggu Ini" class="shrink-0 px-2 py-0.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-200 text-[10px] font-extrabold cursor-pointer">
+                  ✏️ Tajuk
+                </button>
+              </div>
             </td>
-            <td class="p-3 whitespace-nowrap">
-              <span class="px-2 py-0.5 rounded-lg border text-[11px] font-bold ${kem?.warna || ''}">${kem?.bm || '-'}</span>
+            <td class="py-2 px-3 whitespace-nowrap align-middle">
+              ${kem
+                ? `<span class="px-2 py-0.5 rounded-lg border text-[11px] font-bold ${kem.warna}">${kem.bm}</span>`
+                : `<span class="text-slate-400 italic text-[11px]">— Kosong —</span>`
+              }
             </td>
-            <td class="p-3 text-right">
-              <p class="font-bold text-teal-900">SP ${m.spKod}</p>
-              <p class="rtl-arabic text-sm text-slate-800">${kur?.spArab || '-'}</p>
+            <td class="py-2 px-3 text-right align-middle max-w-[300px] space-y-1.5">
+              ${(adaSk || adaSp)
+                ? `${adaSk ? `<div class="p-2 rounded-xl bg-indigo-50/90 border border-indigo-200"><div class="flex items-center justify-end gap-1.5 mb-0.5"><span class="text-[10px] font-bold text-indigo-700">Standard Kandungan</span><span class="px-1.5 py-0.5 rounded bg-indigo-600 text-white font-extrabold text-[10px]">SK ${skObj.skKod}</span></div><p class="rtl-arabic text-xs text-indigo-950 font-semibold leading-snug">${skObj.skArab || '-'}</p></div>` : ''}
+                   ${adaSp ? `<div class="p-2 rounded-xl bg-teal-50/90 border border-teal-200"><div class="flex items-center justify-end gap-1.5 mb-0.5"><span class="text-[10px] font-bold text-teal-700">Standard Pembelajaran</span><span class="px-1.5 py-0.5 rounded bg-teal-600 text-white font-extrabold text-[10px]">SP ${m.spKod}</span></div><p class="rtl-arabic text-xs text-teal-950 font-semibold leading-snug">${kur?.spArab || '-'}</p></div>` : ''}`
+                : `<span class="text-slate-400 italic text-[11px]">— Kosong —</span>`
+              }
             </td>
-            <td class="p-3 text-center whitespace-nowrap">
-              <button type="button" onclick="bukaModalSuntingMinggu(${m.minggu})" class="px-2.5 py-1 rounded-lg bg-amber-200 hover:bg-amber-300 text-amber-950 font-bold cursor-pointer">Sunting</button>
+            <td class="py-2 px-3 text-center whitespace-nowrap align-middle">
+              <div class="inline-flex items-center gap-1">
+                <button type="button" onclick="janaRPHDariTaburanMinggu(${m.minggu})" title="Buka Penjana RPH & jana terus untuk Minggu ${m.minggu}" class="px-2 py-1 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-extrabold cursor-pointer">⚡ Jana RPH</button>
+                <button type="button" onclick="bukaModalSuntingMinggu(${m.minggu})" class="px-2 py-1 rounded-lg bg-amber-200 hover:bg-amber-300 text-amber-950 text-[11px] font-bold cursor-pointer">Sunting</button>
+                <button type="button" onclick="kosongkanMingguRPT(${m.minggu})" title="Kosongkan isi minggu ini" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold cursor-pointer">Kosongkan</button>
+                <button type="button" onclick="padamMingguRPT(${m.minggu})" class="px-2 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 text-[11px] font-bold cursor-pointer">Padam</button>
+              </div>
             </td>
           </tr>
         `;
       }).join('');
+    }
+
+    function janaRPHDariTaburanMinggu(noMinggu) {
+      bukaModul('modul-rph');
+      const selMinggu = document.getElementById('sel-minggu');
+      if (selMinggu) {
+        selMinggu.value = String(noMinggu);
+      }
+      pilihMingguRPT();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      paparToast(`RPH bagi Minggu ${noMinggu} telah dijana!`);
     }
 
     function paparJadualSKSP() {
@@ -2379,7 +2692,8 @@
 
       const selTema = document.getElementById('sel-tema');
       if (selTema) {
-        selTema.innerHTML = SENARAI_TEMA.map(t => `<option value="${t.id}">${t.arab} (${t.bm})</option>`).join('');
+        selTema.innerHTML = `<option value="">— Kosongkan / Tiada Tema (Isi Manual) —</option>` +
+          SENARAI_TEMA.map(t => `<option value="${t.id}">${t.arab} (${t.bm})</option>`).join('');
       }
 
       binaCipKarakter();
@@ -2393,32 +2707,46 @@
       if (!dataMinggu) return;
 
       const nota = document.getElementById('nota-minggu-semasa');
-      if (nota) nota.textContent = `Fokus RPT: ${dataMinggu.catatan || '-'}`;
+      if (nota) nota.textContent = `Fokus RPT: ${dataMinggu.catatan || '— Kosong —'}`;
 
       const selTema = document.getElementById('sel-tema');
-      if (selTema && SENARAI_TEMA.some(t => t.id === dataMinggu.temaId)) {
-        selTema.value = dataMinggu.temaId;
+      if (selTema) {
+        if (!dataMinggu.temaId) {
+          selTema.value = '';
+        } else if (SENARAI_TEMA.some(t => t.id === dataMinggu.temaId)) {
+          selTema.value = dataMinggu.temaId;
+        }
       }
 
       const selKem = document.getElementById('sel-kemahiran');
-      if (selKem && dataMinggu.kemId) {
-        selKem.value = dataMinggu.kemId;
+      if (selKem) {
+        selKem.value = dataMinggu.kemId || '';
       }
 
       tapisSK(false);
-      const itemKur = DATA_KURIKULUM.find(k => k.spKod === dataMinggu.spKod);
-      if (itemKur) {
-        const selSk = document.getElementById('sel-sk');
-        if (selSk) selSk.value = itemKur.skKod;
-        tapisSP(false);
-        const selSp = document.getElementById('sel-sp');
-        if (selSp) selSp.value = itemKur.spKod;
+      if (dataMinggu.spKod) {
+        const itemKur = DATA_KURIKULUM.find(k => k.spKod === dataMinggu.spKod);
+        if (itemKur) {
+          const selSk = document.getElementById('sel-sk');
+          if (selSk) selSk.value = itemKur.skKod;
+          tapisSP(false);
+          const selSp = document.getElementById('sel-sp');
+          if (selSp) selSp.value = itemKur.spKod;
+        }
       }
 
-      const temaAktif = SENARAI_TEMA.find(t => t.id === selTema?.value) || SENARAI_TEMA[0];
-      if (temaAktif) {
-        kosaKataDipilih = new Set((temaAktif.kosakata || []).slice(0, 4).map(k => k.arab));
-        paparCipKosaKata(temaAktif);
+      if (!dataMinggu.temaId) {
+        kosaKataDipilih.clear();
+        const bekasKosa = document.getElementById('bekas-cip-kosakata');
+        if (bekasKosa) {
+          bekasKosa.innerHTML = '<span class="text-xs text-slate-500 italic">Minggu ini dikosongkan dalam Taburan Minggu.</span>';
+        }
+      } else {
+        const temaAktif = SENARAI_TEMA.find(t => t.id === selTema?.value) || SENARAI_TEMA[0];
+        if (temaAktif) {
+          kosaKataDipilih = new Set((temaAktif.kosakata || []).slice(0, 4).map(k => k.arab));
+          paparCipKosaKata(temaAktif);
+        }
       }
 
       janaDrafRPHAutomatik(false);
@@ -2426,6 +2754,15 @@
 
     function tukarTema() {
       const temaId = document.getElementById('sel-tema')?.value;
+      if (!temaId) {
+        kosaKataDipilih.clear();
+        const bekasKosa = document.getElementById('bekas-cip-kosakata');
+        if (bekasKosa) {
+          bekasKosa.innerHTML = '<span class="text-xs text-slate-500 italic">Tiada tema dipilih. Klik sel Tema / Tajuk atau Kosa Kata pada jadual RPH untuk menaip secara manual.</span>';
+        }
+        kemaskiniPratonton();
+        return;
+      }
       const tema = SENARAI_TEMA.find(t => t.id === temaId) || SENARAI_TEMA[0];
       if (tema) {
         kosaKataDipilih = new Set((tema.kosakata || []).slice(0, 4).map(k => k.arab));
@@ -2605,13 +2942,94 @@
     }
 
     function resetBorangRPH() {
+      const selMinggu = document.getElementById('sel-minggu');
+      if (selMinggu) selMinggu.value = '1';
+
       const inTarikh = document.getElementById('in-tarikh');
       if (inTarikh) inTarikh.valueAsDate = new Date();
       kemaskiniHariDariTarikh();
+
+      const inMasa = document.getElementById('in-masa');
+      if (inMasa) inMasa.value = '8.00 - 9.00 pagi';
+
+      const inKelas = document.getElementById('in-kelas');
+      if (inKelas) inKelas.value = `${tingkatanAktif} Alfarabi`;
+
+      const chkKem2 = document.getElementById('chk-kemahiran-2');
+      const panelKem2 = document.getElementById('panel-kemahiran-2');
+      if (chkKem2) chkKem2.checked = false;
+      if (panelKem2) panelKem2.classList.add('hidden');
+
+      karakterDipilih = new Set(['Penyayang', 'Berdaya Tahan', 'Beradab & Berakhlak Mulia']);
+      emkDipilih = new Set(['Bahasa', 'Nilai Murni']);
+      binaCipKarakter();
+      binaCipEMK();
+
       const inRef = document.getElementById('in-refleksi');
       if (inRef) inRef.value = REFLEKSI_ARAB_DEFAULT;
+
       pilihMingguRPT();
-      paparToast('Borang RPH dikembalikan ke tetapan asal minggu semasa.');
+      paparToast('RPH telah di-reset sepenuhnya ke tetapan asal Minggu 1!');
+    }
+
+    function kosongkanKertasRPH(mod = 'kosong') {
+      const medanTeks = ['in-objektif', 'in-aktiviti', 'in-refleksi'];
+      medanTeks.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+
+      kosaKataDipilih.clear();
+      karakterDipilih.clear();
+      emkDipilih.clear();
+
+      const temaSemasa = SENARAI_TEMA.find(t => t.id === document.getElementById('sel-tema')?.value);
+      if (temaSemasa) paparCipKosaKata(temaSemasa);
+      binaCipKarakter();
+      binaCipEMK();
+
+      kemaskiniPratonton();
+
+      const kosongkanSel = [
+        'td-rph-tema',
+        'td-rph-kemahiran',
+        'td-rph-sk',
+        'td-rph-sp',
+        'out-objektif',
+        'out-kosakata',
+        'out-aktiviti',
+        'td-rph-karakter',
+        'td-rph-pbd',
+        'out-refleksi'
+      ];
+      kosongkanSel.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = '';
+      });
+
+      if (mod === 'orientasi') {
+        const temaOrientasi = 'بَرْنَامَجُ التَّوْجِيهِ وَالتَّعَارُفِ (Hari Orientasi Tingkatan 1)';
+        const aktOrientasi = '١. حُضُورُ التَّلَامِيذِ إِلَى الْقَاعَةِ / الْفَصْلِ لِبَرْنَامَجِ التَّوْجِيهِ.\n٢. التَّعْرِيفُ بِالْمَدْرَسَةِ وَالْمُعَلِّمِينَ وَآدَابِ الدِّرَاسَةِ.\n٣. تَنْظِيمُ الْفَصْلِ وَتَوْزِيعُ الْجَدْوَلِ الدِّرَاسِيِّ.';
+        const refOrientasi = 'تَمَّ تَنْفِيذُ بَرْنَامَجِ التَّوْجِيهِ بِنَجَاحٍ، وَسَيُبْدَأُ التَّدْرِيسُ الرَّسْمِيُّ فِي الْحِصَّةِ الْقَادِمَةِ.';
+        document.getElementById('td-rph-tema').innerHTML = `<p id="out-tema-arab" class="rtl-arabic font-bold text-slate-900">${temaOrientasi}</p>`;
+        document.getElementById('in-aktiviti').value = aktOrientasi;
+        document.getElementById('out-aktiviti').innerHTML = aktOrientasi.split('\n').map(b => `<p class="rtl-arabic">${b}</p>`).join('');
+        document.getElementById('in-refleksi').value = refOrientasi;
+        document.getElementById('out-refleksi').innerHTML = `<p class="rtl-arabic">${refOrientasi}</p>`;
+        paparToast('Templat kosong Hari Orientasi sedia disunting terus pada jadual RPH!');
+      } else if (mod === 'sukan') {
+        const temaSukan = 'يَوْمُ الرِّيَاضَةِ الْمَدْرَسِيَّةِ (Hari Sukan Sekolah)';
+        const aktSukan = '١. مُشَارَكَةُ التَّلَامِيذِ وَالْمُعَلِّمِينَ فِي فَعَالِيَّاتِ يَوْمِ الرِّيَاضَةِ الْمَدْرَسِيَّةِ.\n٢. تَعْزِيزُ رُوحِ التَّعَاوُنِ وَالرِّيَاضَةِ وَالِانْضِبَاطِ بَيْنَ التَّلَامِيذِ.';
+        const refSukan = 'تَأَجَّلَتْ حِصَّةُ التَّدْرِيسِ الْيَوْمِيَّةُ بِسَبَبِ يَوْمِ الرِّيَاضَةِ الْمَدْرَسِيَّةِ، وَسَتُسْتَكْمَلُ فِي الْحِصَّةِ الْقَادِمَةِ.';
+        document.getElementById('td-rph-tema').innerHTML = `<p id="out-tema-arab" class="rtl-arabic font-bold text-slate-900">${temaSukan}</p>`;
+        document.getElementById('in-aktiviti').value = aktSukan;
+        document.getElementById('out-aktiviti').innerHTML = aktSukan.split('\n').map(b => `<p class="rtl-arabic">${b}</p>`).join('');
+        document.getElementById('in-refleksi').value = refSukan;
+        document.getElementById('out-refleksi').innerHTML = `<p class="rtl-arabic">${refSukan}</p>`;
+        paparToast('Templat kosong Hari Sukan sedia disunting terus pada jadual RPH!');
+      } else {
+        paparToast('Kesemua ruangan RPH telah dikosongkan. Klik mana-mana sel jadual di sebelah kanan untuk menaip terus.');
+      }
     }
 
     function kemaskiniPratonton() {
@@ -2628,22 +3046,27 @@
       };
 
       setTeks('out-minggu', minggu);
-      setTeks('out-hari', hariBm || hariAr);
+      setTeks('out-hari', hariBm || 'Isnin');
       setTeks('out-tarikh', tarikhPaparan);
       setTeks('out-masa', masa);
       setTeks('out-kelas', kelas);
 
-      // Pengepala jadual sisi kanan (Bahasa Arab sahaja)
-      setTeks('th-rph-tema', 'الْمِحْوَرُ / الْمَوْضُوعُ');
-      setTeks('th-rph-kemahiran', 'الْمَهَارَةُ اللُّغَوِيَّةُ');
-      setTeks('th-rph-sk', 'مُحْتَوَى التَّعَلُّمِ');
-      setTeks('th-rph-sp', 'مِعْيَارُ التَّعَلُّمِ');
-      setTeks('th-rph-objektif', 'أَهْدَافُ التَّعَلُّمِ');
-      setTeks('th-rph-kosakata', 'الْمُفْرَدَاتُ الْمُسْتَهْدَفَةُ');
-      setTeks('th-rph-aktiviti', 'أَنْشِطَةُ التَّعْلِيمِ وَالتَّعَلُّمِ');
-      setTeks('th-rph-karakter', 'الْقِيَمُ وَالْعَنَاصِرُ الْمُضَافَةُ');
-      setTeks('th-rph-pbd', 'التَّقْيِيمُ الصَّفِّيُّ');
-      setTeks('th-rph-refleksi', 'الْمُلَاحَظَةُ الذَّاتِيَّةُ');
+      const binaThArab = (id, ar, bm = '') => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.innerHTML = `<span class="rtl-arabic block text-sm sm:text-base font-bold text-slate-900">${ar}</span>${bm ? `<span class="block text-[11px] font-bold text-slate-600 mt-0.5">${bm}</span>` : ''}`;
+      };
+
+      binaThArab('th-rph-tema', 'المحور / الموضوع', 'Tema / Tajuk');
+      binaThArab('th-rph-kemahiran', 'المهارة', 'Kemahiran');
+      binaThArab('th-rph-sk', 'محتوى التعلم', 'Standard Kandungan');
+      binaThArab('th-rph-sp', 'معيار التعلم', 'Standard Pembelajaran');
+      binaThArab('th-rph-objektif', 'أهداف التعلم', 'Objektif Pembelajaran');
+      binaThArab('th-rph-kosakata', 'المفردات', 'Kosa Kata');
+      binaThArab('th-rph-aktiviti', 'الأنشطة التعليمية', 'Aktiviti PdP');
+      binaThArab('th-rph-karakter', 'بناء الشخصية / العناصر', 'Karakter & EMK');
+      binaThArab('th-rph-pbd', 'التقييم (PBD)', 'Pentaksiran (PBD)');
+      binaThArab('th-rph-refleksi', 'الملاحظة الذاتية', 'Refleksi');
 
       const tema = SENARAI_TEMA.find(t => t.id === document.getElementById('sel-tema')?.value) || SENARAI_TEMA[0];
       const kem = SENARAI_KEMAHIRAN.find(k => k.id === document.getElementById('sel-kemahiran')?.value) || SENARAI_KEMAHIRAN[0];
@@ -2658,10 +3081,20 @@
       const kem2 = gabung2 ? SENARAI_KEMAHIRAN.find(k => k.id === document.getElementById('sel-kemahiran-2')?.value) : null;
       const itemSk2 = gabung2 ? DATA_KURIKULUM.find(k => k.skKod === document.getElementById('sel-sk-2')?.value) : null;
       const itemSp2 = gabung2 ? DATA_KURIKULUM.find(k => k.spKod === document.getElementById('sel-sp-2')?.value) : null;
+      const tpKod2 = gabung2 ? (document.getElementById('sel-tp-2')?.value || 'TP3') : '';
+      const itemTp2 = (gabung2 && kem2) ? (STANDARD_PRESTASI_KEMAHIRAN[kem2.id] || []).find(t => t.tp === tpKod2) : null;
 
       const tdTema = document.getElementById('td-rph-tema');
       if (tdTema) {
-        tdTema.innerHTML = `<p id="out-tema-arab" class="rtl-arabic font-bold text-slate-900">${tema?.arab || '-'}</p>`;
+        const temaIdDipilih = document.getElementById('sel-tema')?.value;
+        if (!temaIdDipilih) {
+          tdTema.innerHTML = `<p id="out-tema-arab" class="rtl-arabic font-bold text-slate-900 min-h-[24px]"></p>`;
+        } else {
+          const noMingguSemasa = parseInt(document.getElementById('sel-minggu')?.value || '1', 10);
+          const dataMingguSemasa = TABURAN_43_MINGGU.find(m => m.minggu === noMingguSemasa);
+          const tajukTemaPaparan = (dataMingguSemasa && dataMingguSemasa.tajukArabCustom) ? dataMingguSemasa.tajukArabCustom : (tema?.arab || '');
+          tdTema.innerHTML = `<p id="out-tema-arab" class="rtl-arabic font-bold text-slate-900">${tajukTemaPaparan}</p>`;
+        }
       }
 
       const tdKem = document.getElementById('td-rph-kemahiran');
@@ -2671,12 +3104,18 @@
 
       const tdSk = document.getElementById('td-rph-sk');
       if (tdSk) {
-        tdSk.innerHTML = `<p class="rtl-arabic text-slate-900">${itemSk ? `${itemSk.skKod} ${itemSk.skArab}` : '-'}</p>${itemSk2 ? `<p class="rtl-arabic text-indigo-900 mt-1">${itemSk2.skKod} ${itemSk2.skArab}</p>` : ''}`;
+        tdSk.innerHTML = `
+          <p class="rtl-arabic text-slate-900">${itemSk ? `${itemSk.skKod} ${itemSk.skArab}` : '-'}</p>
+          ${itemSk2 ? `<p class="rtl-arabic text-indigo-900 mt-1">${itemSk2.skKod} ${itemSk2.skArab}</p>` : ''}
+        `;
       }
 
       const tdSp = document.getElementById('td-rph-sp');
       if (tdSp) {
-        tdSp.innerHTML = `<p id="out-sp-arab" class="rtl-arabic text-slate-900">${itemSp ? `${itemSp.spKod} ${itemSp.spArab}` : '-'}</p>${itemSp2 ? `<p class="rtl-arabic text-indigo-900 mt-1">${itemSp2.spKod} ${itemSp2.spArab}</p>` : ''}`;
+        tdSp.innerHTML = `
+          <p id="out-sp-arab" class="rtl-arabic text-slate-900">${itemSp ? `${itemSp.spKod} ${itemSp.spArab}` : '-'}</p>
+          ${itemSp2 ? `<p class="rtl-arabic text-indigo-900 mt-1">${itemSp2.spKod} ${itemSp2.spArab}</p>` : ''}
+        `;
       }
 
       const fmtBaris = (teks) => (teks || '-').split('\n').map(b => `<p class="rtl-arabic">${b}</p>`).join('');
@@ -2694,14 +3133,17 @@
         const karAr = [...karakterDipilih].map(k => KAMUS_KARAKTER_ARAB[k] || k).join(' ، ');
         const emkAr = [...emkDipilih].map(e => KAMUS_EMK_ARAB[e] || e).join(' ، ');
         tdKar.innerHTML = `
-          ${karAr ? `<p class="rtl-arabic text-slate-900"><strong>بِنَاءُ الشَّخْصِيَّةِ:</strong> ${karAr}</p>` : ''}
-          ${emkAr ? `<p class="rtl-arabic text-slate-900"><strong>الْعَنَاصِرُ عَبْرَ الْمَنْهَجِ:</strong> ${emkAr}</p>` : ''}
+          ${karAr ? `<p class="rtl-arabic text-slate-900"><strong>بناء الشخصية:</strong> ${karAr}</p>` : ''}
+          ${emkAr ? `<p class="rtl-arabic text-slate-900 mt-1"><strong>العناصر عبر المنهج:</strong> ${emkAr}</p>` : ''}
         `;
       }
 
       const tdPbd = document.getElementById('td-rph-pbd');
       if (tdPbd) {
-        tdPbd.innerHTML = `<p class="rtl-arabic text-slate-900"><strong>${tpKod}:</strong> ${itemTp?.arab || '-'}</p>`;
+        tdPbd.innerHTML = `
+          <p class="rtl-arabic text-slate-900"><strong>${tpKod}:</strong> ${itemTp?.arab || '-'}</p>
+          ${itemTp2 ? `<p class="rtl-arabic text-indigo-900 mt-1"><strong>${tpKod2}:</strong> ${itemTp2.arab}</p>` : ''}
+        `;
       }
 
       const outRef = document.getElementById('out-refleksi');
@@ -2816,87 +3258,6 @@
     let logoSementara = '';
     let logoKpmSementara = '';
     let gambarGuruSementara = '';
-    let senaraiLogAdminRPH = [];
-
-    function kongsikanPautanUntukGuru() {
-      const urlWebApp = (tetapanSekolah.gdriveWebAppUrl || '').trim();
-      const namaSekolah = (tetapanSekolah.namaBm || '').trim();
-      const folderId = (tetapanSekolah.gdriveFolderId || '').trim();
-
-      if (!urlWebApp) {
-        paparToast('Sila masukkan URL Web App Google Apps Script di menu Tetapan dahulu sebelum menyalin pautan guru.');
-        bukaModalTetapan();
-        return;
-      }
-
-      const urlAsas = window.location.href.split('?')[0];
-      const params = new URLSearchParams();
-      params.set('webapp', urlWebApp);
-      if (namaSekolah) params.set('sekolah', namaSekolah);
-      if (folderId) params.set('folder', folderId);
-
-      const pautanKongsi = `${urlAsas}?${params.toString()}`;
-      const area = document.createElement('textarea');
-      area.value = pautanKongsi;
-      area.style.position = 'fixed';
-      area.style.opacity = '0';
-      document.body.appendChild(area);
-      area.select();
-      document.execCommand('copy');
-      document.body.removeChild(area);
-
-      paparToast('Pautan khas Guru Panitia berjaya disalin! Tampal di WhatsApp / Telegram panitia.');
-    }
-
-    async function muatLogRPHAdminDariGoogleSheets() {
-      const btn = document.getElementById('btn-segerak-admin');
-      const statusEl = document.getElementById('stat-admin-status');
-      const linkFolderEl = document.getElementById('link-folder-induk-admin');
-      const urlWebApp = (tetapanSekolah.gdriveWebAppUrl || '').trim();
-
-      if (!urlWebApp) {
-        if (statusEl) statusEl.textContent = '⚠️ Sila isi URL Web App di Tetapan';
-        paparToast('Sila tetapkan URL Web App Google Apps Script di menu Tetapan dahulu.');
-        return;
-      }
-
-      if (btn) {
-        btn.disabled = true;
-        btn.textContent = '⏳ Menyegerak...';
-      }
-      if (statusEl) statusEl.textContent = '⏳ Menarik rekod RPH guru...';
-
-      try {
-        const pemisah = urlWebApp.includes('?') ? '&' : '?';
-        const respon = await fetch(`${urlWebApp}${pemisah}tindakan=log_rph_guru`, {
-          method: 'GET',
-          redirect: 'follow'
-        });
-        const hasil = await respon.json();
-        if (hasil && hasil.status === 'berjaya') {
-          senaraiLogAdminRPH = Array.isArray(hasil.rekod) ? hasil.rekod : [];
-          if (linkFolderEl && hasil.folderUrl) {
-            linkFolderEl.href = hasil.folderUrl;
-            linkFolderEl.classList.remove('hidden');
-          }
-          if (statusEl) statusEl.textContent = `✅ Disegerakkan (${new Date().toLocaleTimeString('ms-MY')})`;
-          paparJadualLogAdmin();
-          paparToast(`Berjaya menyegerakkan ${senaraiLogAdminRPH.length} rekod RPH guru!`);
-        } else {
-          if (statusEl) statusEl.textContent = '⚠️ Gagal membaca log guru';
-          paparToast(hasil?.mesej || 'Gagal memuatkan log RPH guru.');
-        }
-      } catch (err) {
-        console.error('Ralat muat log admin RPH:', err);
-        if (statusEl) statusEl.textContent = '❌ Ralat sambungan Web App';
-        paparToast('Gagal menyambung ke Google Sheets. Pastikan Code.gs terkini telah di-Deploy.');
-      } finally {
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = '🔄 Segerak Rekod Guru';
-        }
-      }
-    }
 
     function muatTetapanSekolah() {
       try {
@@ -2907,31 +3268,6 @@
       } catch (err) {
         console.error('Gagal memuatkan tetapan sekolah:', err);
       }
-
-      // Sokongan pautan kongsi Admin Panitia (?webapp=...&sekolah=...&folder=...)
-      try {
-        const params = new URLSearchParams(window.location.search);
-        const paramWebApp = (params.get('webapp') || '').trim();
-        const paramSekolah = (params.get('sekolah') || '').trim();
-        const paramFolder = (params.get('folder') || '').trim();
-        let adaPerubahanUrl = false;
-
-        if (paramWebApp && paramWebApp.startsWith('https://script.google.com/')) {
-          tetapanSekolah.gdriveWebAppUrl = paramWebApp;
-          adaPerubahanUrl = true;
-        }
-        if (paramSekolah && !tetapanSekolah.namaBm) {
-          tetapanSekolah.namaBm = paramSekolah;
-          adaPerubahanUrl = true;
-        }
-        if (paramFolder) {
-          tetapanSekolah.gdriveFolderId = paramFolder;
-          adaPerubahanUrl = true;
-        }
-        if (adaPerubahanUrl) {
-          localStorage.setItem(KUNCI_TETAPAN_KP2027, JSON.stringify(tetapanSekolah));
-        }
-      } catch (errUrl) {}
 
       paparTetapanSekolah();
     }
@@ -2958,65 +3294,6 @@
       }
     }
 
-    function paparJadualLogAdmin() {
-      const badan = document.getElementById('badan-log-admin');
-      const selGuru = document.getElementById('tapis-admin-guru');
-      if (!badan) return;
-
-      const senaraiGuruUnik = [...new Set(senaraiLogAdminRPH.map(r => r.namaGuru).filter(Boolean))].sort();
-      if (selGuru) {
-        const pilihanSemasa = selGuru.value;
-        selGuru.innerHTML = `<option value="">Semua Guru Panitia (${senaraiGuruUnik.length})</option>` +
-          senaraiGuruUnik.map(g => `<option value="${g.replace(/"/g, '&quot;')}" ${pilihanSemasa === g ? 'selected' : ''}>${g}</option>`).join('');
-      }
-
-      const elBilGuru = document.getElementById('stat-admin-bil-guru');
-      const elBilRph = document.getElementById('stat-admin-bil-rph');
-      if (elBilGuru) elBilGuru.textContent = `${senaraiGuruUnik.length} Guru`;
-      if (elBilRph) elBilRph.textContent = `${senaraiLogAdminRPH.length} Fail PDF`;
-
-      const tapisGuru = (selGuru?.value || '').trim().toLowerCase();
-      const kata = (document.getElementById('cari-admin-log')?.value || '').trim().toLowerCase();
-
-      const ditapis = senaraiLogAdminRPH.filter(r => {
-        if (tapisGuru && r.namaGuru.toLowerCase() !== tapisGuru) return false;
-        const gabung = `${r.namaGuru} ${r.tingkatan} ${r.minggu} ${r.kelas} ${r.tarikhPdpc} ${r.tema} ${r.sp}`.toLowerCase();
-        return gabung.includes(kata);
-      });
-
-      if (!ditapis.length) {
-        badan.innerHTML = `
-          <tr>
-            <td colspan="6" class="p-6 text-center text-xs text-slate-500">
-              Tiada rekod RPH guru ditemui buat masa ini.
-            </td>
-          </tr>
-        `;
-        return;
-      }
-
-      badan.innerHTML = ditapis.map(r => `
-        <tr class="hover:bg-indigo-50/40 transition">
-          <td class="py-2.5 px-3 whitespace-nowrap text-[11px] text-slate-600 font-semibold">${r.masaHantar}</td>
-          <td class="py-2.5 px-3 font-extrabold text-indigo-950">${r.namaGuru}</td>
-          <td class="py-2.5 px-3 whitespace-nowrap">
-            <span class="px-2 py-0.5 rounded bg-teal-100 text-teal-900 text-[10px] font-extrabold">${r.tingkatan} • ${r.minggu}</span>
-          </td>
-          <td class="py-2.5 px-3 whitespace-nowrap">
-            <p class="font-bold text-slate-800">${r.kelas}</p>
-            <p class="text-[10px] text-slate-500">${r.tarikhPdpc}</p>
-          </td>
-          <td class="py-2.5 px-3 max-w-[220px]">
-            <p class="rtl-arabic text-sm font-bold text-slate-900 truncate">${r.tema}</p>
-            <p class="text-[10px] text-slate-500 truncate">${r.sp}</p>
-          </td>
-          <td class="py-2.5 px-3 text-center whitespace-nowrap">
-            ${r.pautanPdf ? `<a href="${r.pautanPdf}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold inline-block">📄 Buka PDF</a>` : '-'}
-          </td>
-        </tr>
-      `).join('');
-    }
-
     function paparTetapanSekolah() {
       const namaDash = tetapanSekolah.namaDashboard || NAMA_DASHBOARD_ASAL;
       const elNamaDash = document.getElementById('header-nama-dashboard');
@@ -3032,6 +3309,7 @@
       }
 
       const elNamaGuru = document.getElementById('header-nama-guru');
+      const elPembahagiProfil = document.getElementById('header-pembahagi-profil');
       const elGuruAvatar = document.getElementById('header-guru-avatar');
 
       if (elGuruAvatar) {
@@ -3048,6 +3326,9 @@
       if (elNamaGuru) {
         elNamaGuru.textContent = tetapanSekolah.namaGuru || '';
         elNamaGuru.classList.toggle('hidden', !tetapanSekolah.namaGuru);
+      }
+      if (elPembahagiProfil) {
+        elPembahagiProfil.classList.toggle('hidden', !(teksSekolahHeader && tetapanSekolah.namaGuru));
       }
 
       const wrapSekolahRph = document.getElementById('rph-header-sekolah');
@@ -3465,17 +3746,19 @@
         klonRefleksi.setAttribute('dir', 'rtl');
       }
 
-      const barisFlexMeta = bekasTemp.querySelector('div[dir="rtl"]');
-      const jadualUtama = bekasTemp.querySelector('table');
+      const senaraiJadual = bekasTemp.querySelectorAll('table');
+      const jadualMeta = senaraiJadual.length >= 2 ? senaraiJadual[0] : null;
+      const jadualUtama = senaraiJadual.length >= 2 ? senaraiJadual[1] : senaraiJadual[0];
 
-      if (barisFlexMeta) {
+      if (jadualMeta) {
         const lebarKotak = ['27%', '15%', '19%', '21%', '18%'];
-        barisFlexMeta.style.cssText = 'display:table; width:100%; table-layout:fixed; border-collapse:collapse; border:1px solid #64748b; border-bottom:none; direction:rtl;';
-        Array.from(barisFlexMeta.children).forEach((kotak, idx) => {
+        jadualMeta.style.cssText = 'display:table; width:100%; table-layout:fixed; border-collapse:collapse; border:1px solid #64748b; border-bottom:none; direction:rtl;';
+        const selMeta = jadualMeta.querySelectorAll('td');
+        selMeta.forEach((kotak, idx) => {
           const w = lebarKotak[idx] || '20%';
           const ialahMinggu = Boolean(kotak.querySelector('#out-minggu'));
-          kotak.style.cssText = `display:table-cell; width:${w}; padding:5px 6px; background-color:${ialahMinggu ? '#f1f5f9' : '#f8fafc'}; border-left:1px solid #64748b; text-align:right; vertical-align:middle; color:#0f172a; box-sizing:border-box; white-space:nowrap;`;
-          if (idx === barisFlexMeta.children.length - 1) {
+          kotak.style.cssText = `display:table-cell; width:${w}; padding:5px 7px; background-color:${ialahMinggu ? '#f1f5f9' : '#f8fafc'}; border-left:1px solid #64748b; border-bottom:none; text-align:right; vertical-align:middle; color:#0f172a; box-sizing:border-box; white-space:nowrap;`;
+          if (idx === selMeta.length - 1) {
             kotak.style.borderLeft = 'none';
           }
           const spans = kotak.querySelectorAll(':scope > span');
@@ -3485,8 +3768,8 @@
             const ialahHari = spans[1].id === 'out-hari';
             const ialahArab = /[\u0600-\u06FF]/.test(val);
             if (ialahHari) {
-              const [hAr, hBm] = ((rekod && rekod.hariVal) || document.getElementById('sel-hari')?.value || 'الإثنين|Isnin').split('|');
-              kotak.innerHTML = `<span style="font-family:'Amiri',serif; font-weight:bold; font-size:9.5pt; color:#1e293b;">${lbl}</span> <span style="font-family:'Plus Jakarta Sans',Arial,sans-serif; font-size:7.5pt; font-weight:600; color:#0f172a;">${hBm}</span>`;
+              const [, hBm] = ((rekod && rekod.hariVal) || document.getElementById('sel-hari')?.value || 'الإثنين|Isnin').split('|');
+              kotak.innerHTML = `<span style="font-family:'Amiri',serif; font-weight:bold; font-size:9.5pt; color:#1e293b;">${lbl}</span> <span style="font-family:'Plus Jakarta Sans',Arial,sans-serif; font-size:7.5pt; font-weight:600; color:#0f172a;">${hBm || 'Isnin'}</span>`;
             } else {
               kotak.innerHTML = `<span style="font-family:'Amiri',serif; font-weight:bold; font-size:9.5pt; color:#1e293b;">${lbl}</span> <span style="font-family:${ialahArab ? "'Amiri',serif" : "'Plus Jakarta Sans',Arial,sans-serif"}; font-size:${ialahArab ? '9.5pt' : '7.5pt'}; font-weight:${ialahMinggu ? 'bold' : '600'}; color:${ialahMinggu ? '#312e81' : '#0f172a'};">${val}</span>`;
             }
@@ -3502,81 +3785,16 @@
           cols[1].style.width = '27%';
         }
 
-        // Fungsi pembantu untuk menapis keluar teks/bahagian Bahasa Melayu
-        // dan mengekalkan aksara Arab (\u0600-\u06FF) serta tanda baca/kosong sahaja.
-        const kekalkanArabSahajaDalamHTML = (htmlStr) => {
-          const temp = document.createElement('div');
-          temp.innerHTML = htmlStr || '';
-
-          // 1. Buang elemen anak daun yang tidak mengandungi aksara Arab
-          const semuaAnak = Array.from(temp.querySelectorAll('p, div, span, li'));
-          semuaAnak.reverse().forEach(el => {
-            if (!el.parentNode || !temp.contains(el)) return;
-            if (el.children.length > 0) return;
-            const teksBersih = (el.textContent || '')
-              .replace(/[\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, '')
-              .trim();
-            if (!teksBersih) return;
-            if (!/[\u0600-\u06FF]/.test(teksBersih)) {
-              el.remove();
-            }
-          });
-
-          // 2. Buang nod teks biasa (textNode) yang berada terus di bawah elemen
-          //    dan hanya mengandungi perkataan Latin/BM (bukan nombor/tanda baca/Arab)
-          const bersihkanTextNode = (node) => {
-            const anak = Array.from(node.childNodes || []);
-            anak.forEach(c => {
-              if (c.nodeType === Node.TEXT_NODE) {
-                const raw = (c.nodeValue || '')
-                  .replace(/[\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, '')
-                  .trim();
-                if (!raw) return;
-                const adaArab = /[\u0600-\u06FF]/.test(raw);
-                const adaHurufLatin = /[A-Za-zÀ-ÿ]/.test(raw);
-                if (!adaArab && adaHurufLatin) {
-                  c.nodeValue = '';
-                }
-              } else if (c.nodeType === Node.ELEMENT_NODE) {
-                bersihkanTextNode(c);
-              }
-            });
-          };
-          bersihkanTextNode(temp);
-
-          // 3. Jika kandungan dipisahkan oleh <br>, buang segmen baris yang hanya teks BM
-          const htmlTerkini = temp.innerHTML;
-          if (/<br\s*\/?>/i.test(htmlTerkini)) {
-            const bahagian = htmlTerkini.split(/<br\s*\/?>/i);
-            const ditapis = bahagian.filter(seg => {
-              const bersihSeg = seg
-                .replace(/<[^>]*>/g, ' ')
-                .replace(/[\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, '')
-                .trim();
-              if (!bersihSeg) return true;
-              const adaArab = /[\u0600-\u06FF]/.test(bersihSeg);
-              const adaLatin = /[A-Za-zÀ-ÿ]/.test(bersihSeg);
-              return adaArab || !adaLatin;
-            });
-            if (ditapis.length) {
-              temp.innerHTML = ditapis.join('<br>');
-            }
-          }
-
-          return temp.innerHTML.trim() || '-';
-        };
-
         jadualUtama.querySelectorAll('tr').forEach(tr => {
           const td = tr.querySelector('td');
           const th = tr.querySelector('th');
 
           if (td) {
-            td.style.cssText = 'width:73%; background-color:#ffffff; border:1px solid #64748b; padding:6px 9px; text-align:right; vertical-align:top; color:#0f172a; font-family:"Amiri",serif; font-size:12pt; line-height:1.55;';
+            td.style.cssText = 'width:73%; background-color:#ffffff; border:1px solid #64748b; padding:6px 9px; text-align:right; vertical-align:top; color:#0f172a; font-family:"Plus Jakarta Sans",Arial,sans-serif; font-size:8.5pt; line-height:1.45;';
             if (td.id === 'out-kosakata') {
               const teksKosa = (td.textContent || '').replace(/[\u200E\u200F]/g, '').replace(/\s*،\s*/g, ' ، ').trim();
               td.innerHTML = `<span class="rtl-arabic" style="font-family:'Amiri',serif; font-size:12pt; font-weight:bold; color:#1e1b4b;">${teksKosa || '-'}</span>`;
             } else {
-              td.innerHTML = kekalkanArabSahajaDalamHTML(td.innerHTML);
               td.querySelectorAll('.rtl-arabic').forEach(elAr => {
                 elAr.setAttribute('dir', 'rtl');
                 elAr.style.fontFamily = "'Amiri', serif";
@@ -3589,11 +3807,11 @@
           }
 
           if (th) {
-            th.style.cssText = 'width:27%; background-color:#f1f5f9; border:1px solid #64748b; padding:6px 8px; font-weight:bold; text-align:right; vertical-align:top; color:#1e293b; font-family:"Plus Jakarta Sans",Arial,sans-serif; font-size:9pt; line-height:1.4;';
+            th.style.cssText = 'width:27%; background-color:#f1f5f9; border:1px solid #64748b; padding:6px 8px; font-weight:bold; text-align:right; vertical-align:top; color:#1e293b; font-family:"Plus Jakarta Sans",Arial,sans-serif; font-size:8pt; line-height:1.35;';
             th.querySelectorAll('.rtl-arabic').forEach(elAr => {
               elAr.setAttribute('dir', 'rtl');
               elAr.style.fontFamily = "'Amiri', serif";
-              elAr.style.fontSize = '11.5pt';
+              elAr.style.fontSize = '11pt';
               elAr.style.lineHeight = '1.45';
               elAr.style.textAlign = 'right';
               elAr.style.direction = 'rtl';
@@ -3639,9 +3857,12 @@
 
         const muatan = {
           namaFail,
+          namaGuru: (tetapanSekolah.namaGuru || '').trim(),
+          namaSekolah: (tetapanSekolah.namaBm || '').trim(),
           htmlRPH: htmlDokumenRPH,
           folderId: (tetapanSekolah.gdriveFolderId || '').trim(),
           maklumatRPH: {
+            namaGuru: (tetapanSekolah.namaGuru || '').trim(),
             tingkatan: tingkatanAktif,
             minggu: document.getElementById('sel-minggu')?.value || '1',
             tarikh: document.getElementById('in-tarikh')?.value || '-',
@@ -4294,18 +4515,237 @@
       bukaModalTambahRekodMurid();
     }
 
-    function bukaModalSuntingMinggu(noMinggu) {
-      const mData = TABURAN_43_MINGGU.find(m => m.minggu === noMinggu) || { minggu: TABURAN_43_MINGGU.length + 1, temaId: SENARAI_TEMA[0]?.id, kemId: 'istima', spKod: DATA_KURIKULUM[0]?.spKod, catatan: '' };
-      konteksSunting = { jenis: 'minggu', noMinggu };
-      document.getElementById('modal-sunting-tajuk').textContent = `Sunting Minggu ${mData.minggu}`;
-      document.getElementById('modal-sunting-subtajuk').textContent = 'Kemas kini fokus mingguan RPT';
+    function bukaModalSuntingTemaAktifDariRPH() {
+      const noMinggu = parseInt(document.getElementById('sel-minggu')?.value || '1', 10);
+      bukaModalSuntingMinggu(noMinggu);
+    }
+
+    function bukaModalSuntingKosaKataTemaAktif() {
+      const temaId = document.getElementById('sel-tema')?.value;
+      let idx = SENARAI_TEMA.findIndex(t => t.id === temaId);
+      if (idx < 0) idx = 0;
+      bukaModalSuntingKosaKataTema(idx);
+    }
+
+    function bukaModalSuntingKosaKataTema(idx) {
+      const tema = SENARAI_TEMA[idx];
+      if (!tema) return;
+      const kosaTeks = (tema.kosakata || []).map(k => `${k.arab} | ${k.bm}`).join('\n');
+      konteksSunting = { jenis: 'kosakata_tema', idx };
+      document.getElementById('modal-sunting-tajuk').textContent = `Edit Bank Kosa Kata — ${tema.bm || tema.arab}`;
+      document.getElementById('modal-sunting-subtajuk').textContent = 'Satu kosa kata setiap baris (Format: Perkataan Arab | Maksud Bahasa Melayu)';
       document.getElementById('kandungan-borang-sunting').innerHTML = `
-        <label class="block text-xs font-bold text-slate-700">Catatan / Fokus Mingguan</label>
-        <input type="text" id="in-modal-catatan-minggu" value="${(mData.catatan || '').replace(/"/g, '&quot;')}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold">
+        <div>
+          <p class="rtl-arabic text-base font-bold text-teal-900 mb-2">${tema.arab}</p>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Senarai Kosa Kata (Bahasa Arab | Bahasa Melayu)</label>
+          <textarea id="in-modal-bank-kosa" rows="8" placeholder="مَرْحَبًا! | Hai / Selamat datang" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500">${kosaTeks}</textarea>
+        </div>
       `;
       const m = document.getElementById('modal-sunting');
       m.classList.remove('hidden');
       m.classList.add('flex');
+    }
+
+    function bukaModalSuntingTPAktifDariRPH() {
+      const kemId = document.getElementById('sel-kemahiran')?.value || 'istima';
+      const tpKod = document.getElementById('sel-tp')?.value || 'TP1';
+      const senaraiTp = STANDARD_PRESTASI_KEMAHIRAN[kemId] || [];
+      const idx = Math.max(0, senaraiTp.findIndex(t => t.tp === tpKod));
+      bukaModalSuntingTP(kemId, idx);
+    }
+
+    function bukaModalSuntingTP(kemId, idx = 0) {
+      const kem = SENARAI_KEMAHIRAN.find(k => k.id === kemId) || SENARAI_KEMAHIRAN[0];
+      const senaraiTp = STANDARD_PRESTASI_KEMAHIRAN[kem.id] || [];
+      const item = senaraiTp[idx] || senaraiTp[0] || { tp: 'TP1', tajuk: '', arab: '', bm: '' };
+      konteksSunting = { jenis: 'tp', kemId: kem.id, idx };
+
+      const pilihanTp = senaraiTp.map((t, i) => `<option value="${i}" ${i === idx ? 'selected' : ''}>${t.tp} — ${t.tajuk || kem.arab}</option>`).join('');
+      document.getElementById('modal-sunting-tajuk').textContent = `Edit Tahap Penguasaan (${kem.bm})`;
+      document.getElementById('modal-sunting-subtajuk').textContent = 'Kemas kini tafsiran Tahap Penguasaan dalam Bahasa Arab dan Bahasa Melayu';
+      document.getElementById('kandungan-borang-sunting').innerHTML = `
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Pilih Tahap Penguasaan (TP)</label>
+          <select id="in-modal-pilih-tp-idx" onchange="tukarItemModalTP(this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+            ${pilihanTp}
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Label / Tajuk TP</label>
+          <input type="text" id="in-modal-tp-tajuk" value="${(item.tajuk || '').replace(/"/g, '&quot;')}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Tafsiran Tahap Penguasaan (Bahasa Arab)</label>
+          <textarea id="in-modal-tp-arab" rows="4" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm rtl-arabic text-right font-bold">${item.arab || ''}</textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Tafsiran Tahap Penguasaan (Bahasa Melayu)</label>
+          <textarea id="in-modal-tp-bm" rows="3" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold">${item.bm || ''}</textarea>
+        </div>
+      `;
+      const m = document.getElementById('modal-sunting');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function tukarItemModalTP(idxBaru) {
+      if (!konteksSunting || konteksSunting.jenis !== 'tp') return;
+      const idxNum = parseInt(idxBaru, 10) || 0;
+      konteksSunting.idx = idxNum;
+      const senaraiTp = STANDARD_PRESTASI_KEMAHIRAN[konteksSunting.kemId] || [];
+      const item = senaraiTp[idxNum];
+      if (!item) return;
+      const elTajuk = document.getElementById('in-modal-tp-tajuk');
+      const elArab = document.getElementById('in-modal-tp-arab');
+      const elBm = document.getElementById('in-modal-tp-bm');
+      if (elTajuk) elTajuk.value = item.tajuk || '';
+      if (elArab) elArab.value = item.arab || '';
+      if (elBm) elBm.value = item.bm || '';
+    }
+
+    function bukaModalSuntingTema(idx) {
+      const tema = idx >= 0 && SENARAI_TEMA[idx]
+        ? SENARAI_TEMA[idx]
+        : {
+            id: `tema_${Date.now()}`,
+            arab: '',
+            bm: '',
+            tajukArab: 'المحور',
+            tajukBm: 'Tema Baharu',
+            warnaKad: 'from-teal-600 to-cyan-600',
+            mingguRange: 'Minggu 1 – 10',
+            kosakata: []
+          };
+      const kosaTeks = (tema.kosakata || []).map(k => `${k.arab} | ${k.bm}`).join('\n');
+      konteksSunting = { jenis: 'tema', idx };
+      document.getElementById('modal-sunting-tajuk').textContent = idx >= 0 ? `Sunting Tema / Tajuk (${tema.bm || tema.arab})` : 'Tambah Tema / Tajuk Baharu';
+      document.getElementById('modal-sunting-subtajuk').textContent = 'Kemas kini tajuk Arab, tajuk Bahasa Melayu, julat minggu dan kosa kata tema';
+      document.getElementById('kandungan-borang-sunting').innerHTML = `
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Tajuk Tema (Bahasa Arab)</label>
+          <input type="text" id="in-modal-tema-arab" value="${(tema.arab || '').replace(/"/g, '&quot;')}" required placeholder="مثال: التحيات والترحيبات" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-base rtl-arabic text-right">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Tajuk Tema (Bahasa Melayu)</label>
+          <input type="text" id="in-modal-tema-bm" value="${(tema.bm || '').replace(/"/g, '&quot;')}" required placeholder="Contoh: Ucapan Salam & Perkenalan" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Julat Minggu RPT</label>
+          <input type="text" id="in-modal-tema-minggu" value="${(tema.mingguRange || '').replace(/"/g, '&quot;')}" placeholder="Contoh: Minggu 1 – 10" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Senarai Kosa Kata Tema (Format: Arab | Maksud Melayu — satu baris setiap satu)</label>
+          <textarea id="in-modal-tema-kosa" rows="5" placeholder="مَرْحَبًا! | Selamat datang" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold">${kosaTeks}</textarea>
+        </div>
+      `;
+      const m = document.getElementById('modal-sunting');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function bukaModalSuntingMinggu(noMinggu) {
+      const mData = TABURAN_43_MINGGU.find(m => m.minggu === noMinggu) || {
+        minggu: TABURAN_43_MINGGU.length + 1,
+        temaId: '',
+        tajukArabCustom: '',
+        kemId: '',
+        spKod: '',
+        catatan: ''
+      };
+      const temaSemasa = SENARAI_TEMA.find(t => t.id === mData.temaId);
+      const nilaiTajukArab = mData.tajukArabCustom !== undefined
+        ? mData.tajukArabCustom
+        : (mData.temaId ? (temaSemasa?.arab || '') : '');
+      konteksSunting = { jenis: 'minggu', noMinggu };
+      document.getElementById('modal-sunting-tajuk').textContent = noMinggu > 0 ? `Sunting Tema, Tajuk & Minggu ${mData.minggu}` : `Tambah Minggu ${mData.minggu}`;
+      document.getElementById('modal-sunting-subtajuk').textContent = 'Pilih pilihan kosong untuk mengosongkan Tema, Kemahiran atau SP pada Taburan Minggu';
+
+      const pilihanTema = `<option value="" ${!mData.temaId ? 'selected' : ''}>— Kosongkan / Tiada Tema —</option>` +
+        SENARAI_TEMA.map(t => `<option value="${t.id}" ${t.id === mData.temaId ? 'selected' : ''}>${t.arab} (${t.bm})</option>`).join('');
+      const pilihanKem = `<option value="" ${!mData.kemId ? 'selected' : ''}>— Kosongkan / Tiada Kemahiran —</option>` +
+        SENARAI_KEMAHIRAN.map(k => `<option value="${k.id}" ${k.id === mData.kemId ? 'selected' : ''}>${k.bm} (${k.arab})</option>`).join('');
+      const pilihanSp = `<option value="" ${!mData.spKod ? 'selected' : ''}>— Kosongkan / Tiada SK & SP —</option>` +
+        DATA_KURIKULUM.map(k => `<option value="${k.spKod}" ${k.spKod === mData.spKod ? 'selected' : ''}>SP ${k.spKod} — ${k.spArab}</option>`).join('');
+
+      document.getElementById('kandungan-borang-sunting').innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nombor Minggu</label>
+            <input type="number" id="in-modal-no-minggu" min="1" max="60" value="${mData.minggu}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-extrabold">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Kemahiran Utama</label>
+            <select id="in-modal-kem-minggu" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+              ${pilihanKem}
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Kategori Tema Induk</label>
+          <select id="in-modal-tema-minggu-sel" onchange="const t=SENARAI_TEMA.find(x=>x.id===this.value); document.getElementById('in-modal-tajuk-arab-minggu').value = t ? t.arab : '';" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+            ${pilihanTema}
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Tema / Tajuk Minggu Ini (Bahasa Arab — Boleh Edit atau Kosongkan)</label>
+          <input type="text" id="in-modal-tajuk-arab-minggu" value="${nilaiTajukArab.replace(/"/g, '&quot;')}" placeholder="Biarkan kosong jika tiada tajuk" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-base rtl-arabic text-right font-bold">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Tajuk / Fokus Mingguan (Bahasa Melayu — Boleh Edit atau Kosongkan)</label>
+          <input type="text" id="in-modal-catatan-minggu" value="${(mData.catatan || '').replace(/"/g, '&quot;')}" placeholder="Biarkan kosong atau tulis catatan (cth: Hari Sukan / Cuti)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Standard Kandungan &amp; Pembelajaran (SP)</label>
+          <select id="in-modal-sp-minggu" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white rtl-arabic text-right">
+            ${pilihanSp}
+          </select>
+        </div>
+        ${noMinggu > 0 ? `
+          <div class="pt-2 border-t border-slate-200 flex flex-wrap justify-between items-center gap-2">
+            <button type="button" onclick="kosongkanMingguRPT(${noMinggu})" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-extrabold cursor-pointer">
+              🧹 Kosongkan Minggu Ini
+            </button>
+            ${TABURAN_43_MINGGU.length > 1 ? `
+              <button type="button" onclick="padamMingguRPT(${noMinggu})" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-extrabold cursor-pointer">
+                🗑️ Padam Minggu
+              </button>
+            ` : ''}
+          </div>
+        ` : ''}
+      `;
+      const m = document.getElementById('modal-sunting');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function kosongkanMingguRPT(noMinggu) {
+      const item = TABURAN_43_MINGGU.find(m => m.minggu === noMinggu);
+      if (!item) return;
+      item.temaId = '';
+      item.tajukArabCustom = '';
+      item.kemId = '';
+      item.spKod = '';
+      item.catatan = '';
+      simpanDataKeStorage();
+      binaPangkalanData();
+      inisialisasiDropdownRPH();
+      tutupModalSunting();
+      paparToast(`Kandungan Minggu ${noMinggu} dalam Taburan Minggu telah dikosongkan.`);
+    }
+
+    function padamMingguRPT(noMinggu) {
+      if (TABURAN_43_MINGGU.length <= 1) {
+        paparToast('Sekurang-kurangnya 1 minggu mesti dikekalkan dalam Taburan Minggu.');
+        return;
+      }
+      const idx = TABURAN_43_MINGGU.findIndex(m => m.minggu === noMinggu);
+      if (idx === -1) return;
+      TABURAN_43_MINGGU.splice(idx, 1);
+      simpanDataKeStorage();
+      binaPangkalanData();
+      inisialisasiDropdownRPH();
+      tutupModalSunting();
+      paparToast(`Minggu ${noMinggu} telah dipadam daripada Taburan Minggu.`);
     }
 
     function bukaModalSuntingSKSP(idx) {
@@ -4358,12 +4798,96 @@
         if (elAr) elAr.textContent = tetapanHeaderLatihan.tajukArab;
         if (elBm) elBm.textContent = tetapanHeaderLatihan.tajukBm;
       } else if (konteksSunting.jenis === 'minggu') {
+        const mingguBaharu = parseInt(document.getElementById('in-modal-no-minggu')?.value || '1', 10) || 1;
+        const temaId = document.getElementById('in-modal-tema-minggu-sel')?.value ?? '';
+        const tajukArabCustom = document.getElementById('in-modal-tajuk-arab-minggu')?.value.trim() || '';
+        const kemId = document.getElementById('in-modal-kem-minggu')?.value ?? '';
+        const spKod = document.getElementById('in-modal-sp-minggu')?.value ?? '';
         const catatan = document.getElementById('in-modal-catatan-minggu')?.value.trim() || '';
+
         const item = TABURAN_43_MINGGU.find(m => m.minggu === konteksSunting.noMinggu);
         if (item) {
+          item.minggu = mingguBaharu;
+          item.temaId = temaId;
+          item.tajukArabCustom = tajukArabCustom;
+          item.kemId = kemId;
+          item.spKod = spKod;
           item.catatan = catatan;
         } else {
-          TABURAN_43_MINGGU.push({ minggu: TABURAN_43_MINGGU.length + 1, temaId: SENARAI_TEMA[0]?.id, kemId: 'istima', spKod: DATA_KURIKULUM[0]?.spKod, catatan });
+          TABURAN_43_MINGGU.push({ minggu: mingguBaharu, temaId, tajukArabCustom, kemId, spKod, catatan });
+        }
+        TABURAN_43_MINGGU.sort((a, b) => a.minggu - b.minggu);
+        simpanDataKeStorage();
+        binaPangkalanData();
+        inisialisasiDropdownRPH();
+      } else if (konteksSunting.jenis === 'kosakata_tema') {
+        const tema = SENARAI_TEMA[konteksSunting.idx];
+        if (tema) {
+          const kosaRaw = (document.getElementById('in-modal-bank-kosa')?.value || '').split('\n').map(b => b.trim()).filter(Boolean);
+          tema.kosakata = kosaRaw.map(baris => {
+            const [arPart, bmPart] = baris.split('|');
+            return {
+              arab: (arPart || '').trim(),
+              bm: (bmPart || arPart || '').trim()
+            };
+          }).filter(k => k.arab);
+          simpanDataKeStorage();
+          binaPangkalanData();
+          if (document.getElementById('sel-tema')?.value === tema.id) {
+            kosaKataDipilih = new Set((tema.kosakata || []).slice(0, 4).map(k => k.arab));
+            paparCipKosaKata(tema);
+            kemaskiniPratonton();
+          }
+          if (typeof kemaskiniTajukLatihan === 'function') kemaskiniTajukLatihan();
+        }
+      } else if (konteksSunting.jenis === 'tp') {
+        const senaraiTp = STANDARD_PRESTASI_KEMAHIRAN[konteksSunting.kemId] || [];
+        const item = senaraiTp[konteksSunting.idx];
+        if (item) {
+          item.tajuk = document.getElementById('in-modal-tp-tajuk')?.value.trim() || item.tajuk;
+          item.arab = document.getElementById('in-modal-tp-arab')?.value.trim() || item.arab;
+          item.bm = document.getElementById('in-modal-tp-bm')?.value.trim() || item.bm;
+          simpanDataKeStorage();
+          binaPangkalanData();
+          if (document.getElementById('sel-kemahiran')?.value === konteksSunting.kemId) {
+            const tpDipilih = document.getElementById('sel-tp')?.value;
+            const selTp = document.getElementById('sel-tp');
+            if (selTp) {
+              selTp.innerHTML = senaraiTp.map(t => `<option value="${t.tp}">${t.tp} — ${t.arab}</option>`).join('');
+              if (tpDipilih) selTp.value = tpDipilih;
+            }
+            kemaskiniPratonton();
+          }
+        }
+      } else if (konteksSunting.jenis === 'tema') {
+        const arab = document.getElementById('in-modal-tema-arab')?.value.trim() || '';
+        const bm = document.getElementById('in-modal-tema-bm')?.value.trim() || '';
+        const mingguRange = document.getElementById('in-modal-tema-minggu')?.value.trim() || 'Minggu 1 – 10';
+        const kosaRaw = (document.getElementById('in-modal-tema-kosa')?.value || '').split('\n').map(b => b.trim()).filter(Boolean);
+        const kosakata = kosaRaw.map(baris => {
+          const [arPart, bmPart] = baris.split('|');
+          return {
+            arab: (arPart || '').trim(),
+            bm: (bmPart || arPart || '').trim()
+          };
+        }).filter(k => k.arab);
+
+        if (konteksSunting.idx >= 0 && SENARAI_TEMA[konteksSunting.idx]) {
+          SENARAI_TEMA[konteksSunting.idx].arab = arab;
+          SENARAI_TEMA[konteksSunting.idx].bm = bm;
+          SENARAI_TEMA[konteksSunting.idx].mingguRange = mingguRange;
+          SENARAI_TEMA[konteksSunting.idx].kosakata = kosakata;
+        } else {
+          SENARAI_TEMA.push({
+            id: `tema_${Date.now()}`,
+            arab,
+            bm,
+            tajukArab: `المحور: ${arab}`,
+            tajukBm: `Tema: ${bm}`,
+            warnaKad: 'from-teal-600 to-cyan-600',
+            mingguRange,
+            kosakata
+          });
         }
         simpanDataKeStorage();
         binaPangkalanData();
@@ -4696,5 +5220,5 @@
       muatRekodRPH();
     };
   </script>
-</body>
-</html>
+
+</body></html>
