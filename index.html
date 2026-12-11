@@ -3461,16 +3461,13 @@
             kotakMeta.forEach((kotak, idx) => {
               const td = document.createElement('td');
               const ialahMinggu = idx === kotakMeta.length - 1;
+              td.setAttribute('dir', 'rtl');
               td.style.cssText = `border:1px solid #64748b; padding:5px 7px; text-align:right; vertical-align:middle; font-family:"Plus Jakarta Sans",Arial,sans-serif; font-size:9pt; background-color:${ialahMinggu ? '#f1f5f9' : '#f8fafc'}; color:#0f172a;`;
               const spans = kotak.querySelectorAll('span');
               if (spans.length >= 2) {
                 const lbl = spans[0].textContent.trim();
                 const val = spans[1].textContent.trim();
-                const adaArabVal = /[\u0600-\u06FF]/.test(val);
-                td.innerHTML = `
-                  <div dir="rtl" style="font-family:'Amiri',serif; font-weight:bold; font-size:10.5pt; color:#1e293b; text-align:right; line-height:1.35;">${lbl}</div>
-                  <div dir="${adaArabVal ? 'rtl' : 'ltr'}" style="font-family:${adaArabVal ? "'Amiri',serif" : "'Plus Jakarta Sans',Arial,sans-serif"}; font-weight:${ialahMinggu ? 'bold' : '600'}; font-size:9pt; color:${ialahMinggu ? '#312e81' : '#0f172a'}; text-align:right; line-height:1.35; margin-top:1px;">${val}</div>
-                `;
+                td.innerHTML = `<div dir="rtl" style="direction:rtl; text-align:right; unicode-bidi:embed;"><span style="font-family:'Amiri',serif; font-weight:bold; font-size:11pt; color:#1e293b;">${lbl}</span> <span dir="ltr" style="display:inline-block; direction:ltr; unicode-bidi:isolate; font-family:'Plus Jakarta Sans',Arial,sans-serif; font-weight:${ialahMinggu ? 'bold' : '600'}; color:${ialahMinggu ? '#312e81' : '#0f172a'};">${val}</span></div>`;
               } else {
                 td.innerHTML = kotak.innerHTML;
               }
@@ -3481,16 +3478,6 @@
           }
 
           // Baris 2 hingga akhir: Kandungan RPH (colspan="3" = 73%) dan Label Tajuk Kanan (1 kolum = 27%)
-          const idSelDwiMelayu = new Set([
-            'td-rph-tema',
-            'td-rph-kemahiran',
-            'td-rph-sk',
-            'td-rph-sp',
-            'td-rph-karakter',
-            'td-rph-pbd',
-            'out-refleksi'
-          ]);
-
           jadualUtama.querySelectorAll('tr').forEach(trAsal => {
             const tdAsal = trAsal.querySelector('td');
             const thAsal = trAsal.querySelector('th');
@@ -3499,69 +3486,46 @@
             if (tdAsal) {
               const tdBaru = document.createElement('td');
               tdBaru.setAttribute('colspan', '3');
-              tdBaru.innerHTML = tdAsal.innerHTML;
-              tdBaru.style.cssText = 'background-color:#ffffff; border:1px solid #64748b; padding:6px 9px; text-align:right; vertical-align:top; color:#0f172a; font-family:"Plus Jakarta Sans",Arial,sans-serif; font-size:9.5pt; line-height:1.45;';
-
-              const benarkanDwiMelayu = idSelDwiMelayu.has(tdAsal.id);
-
-              // Asingkan setiap elemen Bahasa Arab kepada blok RTL tersendiri
+              tdBaru.setAttribute('dir', 'rtl');
+              if (tdAsal.id === 'out-kosakata') {
+                const teksKosaKata = tdAsal.textContent.replace(/[\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, '').trim();
+                tdBaru.innerHTML = `<div dir="rtl" style="direction:rtl; text-align:right; font-family:'Amiri',serif; font-size:12pt; font-weight:bold; color:#1e1b4b; line-height:1.6;">${teksKosaKata || '-'}</div>`;
+              } else {
+                tdBaru.innerHTML = tdAsal.innerHTML;
+              }
+              tdBaru.style.cssText = 'background-color:#ffffff; border:1px solid #64748b; padding:5px 9px; text-align:right; vertical-align:top; color:#0f172a; font-family:"Plus Jakarta Sans",Arial,sans-serif; font-size:9.5pt; line-height:1.45;';
               tdBaru.querySelectorAll('.rtl-arabic').forEach(elAr => {
                 elAr.setAttribute('dir', 'rtl');
-                elAr.style.display = 'block';
-                elAr.style.width = '100%';
                 elAr.style.fontFamily = "'Amiri', serif";
                 elAr.style.fontSize = '12pt';
-                elAr.style.lineHeight = '1.6';
+                elAr.style.lineHeight = '1.55';
                 elAr.style.textAlign = 'right';
                 elAr.style.direction = 'rtl';
-                elAr.style.margin = '1px 0';
               });
-
-              // Papar dwi-bahasa Melayu di bawah tulisan Arab HANYA bagi Tema, Kemahiran, SK, SP, Karakter & EMK, PBD, dan Refleksi
-              tdBaru.querySelectorAll('p:not(.rtl-arabic), span:not(.rtl-arabic)').forEach(elBm => {
-                if (elBm.closest('.rtl-arabic')) return;
-                const teks = (elBm.textContent || '').trim();
-                if (!teks) return;
-                const adaArab = /[\u0600-\u06FF]/.test(teks);
-                if (!adaArab && !benarkanDwiMelayu) {
-                  elBm.remove();
-                  return;
-                }
-                elBm.setAttribute('dir', adaArab ? 'rtl' : 'ltr');
-                elBm.style.display = 'block';
-                elBm.style.width = '100%';
-                elBm.style.textAlign = 'right';
-                elBm.style.fontFamily = adaArab ? "'Amiri', serif" : "'Plus Jakarta Sans', Arial, sans-serif";
-                elBm.style.fontSize = adaArab ? '11.5pt' : '8.8pt';
-                elBm.style.lineHeight = '1.45';
-                elBm.style.color = adaArab ? '#0f172a' : '#334155';
-                elBm.style.margin = '2px 0 0 0';
-              });
-
               if (tdAsal.classList.contains('rtl-arabic')) {
-                tdBaru.setAttribute('dir', 'rtl');
-                tdBaru.style.direction = 'rtl';
                 tdBaru.style.fontFamily = "'Amiri', serif";
                 tdBaru.style.fontSize = '12pt';
-                tdBaru.style.lineHeight = '1.6';
+                tdBaru.style.lineHeight = '1.55';
               }
               tdBaru.querySelectorAll('.border-dashed').forEach(divGaris => {
-                divGaris.style.cssText = 'margin-top:5px; padding-top:5px; border-top:1px dashed #94a3b8; display:block;';
+                divGaris.style.cssText = 'margin-top:4px; padding-top:4px; border-top:1px dashed #94a3b8;';
               });
               trBaru.appendChild(tdBaru);
             }
 
             if (thAsal) {
               const thBaru = document.createElement('th');
-              thBaru.style.cssText = 'background-color:#f1f5f9; border:1px solid #64748b; padding:6px 8px; font-weight:bold; text-align:right; vertical-align:top; color:#1e293b; font-family:"Plus Jakarta Sans",Arial,sans-serif; font-size:9pt; line-height:1.4;';
-
-              // Papar tajuk lajur kanan dalam Bahasa Arab sahaja (tanpa dwi-bahasa Melayu)
-              const elArabTh = thAsal.querySelector('.rtl-arabic');
-              const teksTajukArab = elArabTh
-                ? elArabTh.textContent.trim()
-                : thAsal.innerText.split('\n').map(b => b.trim()).find(b => /[\u0600-\u06FF]/.test(b)) || thAsal.innerText.trim();
-
-              thBaru.innerHTML = `<div dir="rtl" style="display:block; text-align:right; font-family:'Amiri',serif; font-size:11.5pt; font-weight:bold; color:#0f172a; line-height:1.45;">${teksTajukArab}</div>`;
+              thBaru.setAttribute('dir', 'rtl');
+              thBaru.innerHTML = thAsal.innerHTML;
+              thBaru.style.cssText = 'background-color:#f1f5f9; border:1px solid #64748b; padding:5px 8px; font-weight:bold; text-align:right; vertical-align:top; color:#1e293b; font-family:"Plus Jakarta Sans",Arial,sans-serif; font-size:9pt; line-height:1.4;';
+              thBaru.querySelectorAll('.rtl-arabic').forEach(elAr => {
+                elAr.setAttribute('dir', 'rtl');
+                elAr.style.fontFamily = "'Amiri', serif";
+                elAr.style.fontSize = '11.5pt';
+                elAr.style.lineHeight = '1.45';
+                elAr.style.textAlign = 'right';
+                elAr.style.direction = 'rtl';
+              });
               trBaru.appendChild(thBaru);
             }
 
